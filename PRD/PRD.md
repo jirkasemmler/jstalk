@@ -1,6 +1,6 @@
 # PRD · From an inbound call to a resolved customer question
 
-Draft 0.6 · 19 December 2026 · [Shape Up pitch](https://basecamp.com/shapeup/1.5-chapter-06)
+Draft 0.7 · 19 December 2026 · [Shape Up pitch](https://basecamp.com/shapeup/1.5-chapter-06)
 
 ## 1. Problem
 
@@ -14,7 +14,7 @@ The entire assignment has a time budget of about four hours. The priority is to 
 
 ## 3. Solution · Six core use cases
 
-1. **Capture inbound calls.** Every inbound call, answered or missed, opens a case for a new customer need or becomes part of an existing case for the same need.
+1. **Capture inbound calls.** The first call about a new need automatically opens a case, whether answered or missed. If nobody answers, the case appears in the owner’s pipeline for human follow-up, even when the caller leaves no message. Repeat calls about the same need belong to the existing case.
 2. **Maintain ownership.** Every open case has one owner, a next action and a deadline. The case appears in the owner’s personal pipeline.
 3. **Track the case lifecycle.** Team members can see where a case stands, from trying to reach the customer through waiting for information to resolving the question.
 4. **Review case events.** A chronological history shows repeat calls, unsuccessful contact attempts, conversation outcomes, information received and changes in case status.
@@ -26,7 +26,11 @@ The entire assignment has a time budget of about four hours. The priority is to 
 - **Premature closure.** A conversation can create a new commitment. Reaching the customer alone does not close the case.
 - **Mixing up customer needs.** One customer may have several unrelated questions. Each transcript must remain linked to the correct call and case.
 
-## 5. No-gos
+## 5. No-gos · Out of scope for this prototype
 
-- **Other channels.** The first version covers phone calls only. Chat, social media, email and SMS are outside its scope.
-- **Detailed operating rules.** The next analysis phase will define how to assign cases, handle handoffs and match repeat calls to existing cases.
+- **AI answering and automated call handling.** Voice agents, virtual receptionists and interactive phone menus.
+- **Automated follow-up.** Automatic callbacks, scheduled redial attempts and automated replies to customers.
+- **Workflow automation.** Bots or rules that decide the next action, advance a case or close it on the team’s behalf.
+- **Other communication channels.** Chat, social media, email and SMS.
+
+The system captures missed calls automatically and transcribes conversations when they occur. Team members speak to customers and decide how to proceed.

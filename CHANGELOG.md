@@ -55,3 +55,7 @@ We reorganized [PRD 0.6](PRD/PRD.md) around the five elements of a Shape Up pitc
 ## 9. Switch to English · 19 December 2026
 
 We switched the project conversation to English and translated the PRD into English. Future discussions and changelog entries will use English. Entries 1–7 preserve the original Czech project history.
+
+## 10. Define automation boundaries · 19 December 2026
+
+[PRD 0.7](PRD/PRD.md) makes automatic case creation for missed calls explicit, including calls without a message. The team handles follow-up. AI answering, automated call handling, automatic outreach and workflow decisions are out of scope. Transcripts preserve the context of conversations. Detailed operating rules remain a topic for later analysis.
