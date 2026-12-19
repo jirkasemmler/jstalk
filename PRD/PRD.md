@@ -1,6 +1,6 @@
 # PRD · From an inbound call to a resolved customer question
 
-Draft 0.8 · 19 December 2026 · [Shape Up pitch](https://basecamp.com/shapeup/1.5-chapter-06)
+Draft 0.9 · 19 December 2026 · [Shape Up pitch](https://basecamp.com/shapeup/1.5-chapter-06)
 
 ## 1. Problem
 
@@ -14,9 +14,13 @@ The entire assignment has a time budget of about four hours. The priority is to 
 
 ## 3. Solution
 
-### Demo entry point · Run a simulation
+### Demo entry point · Simulation control center
 
-The presenter starts a simulation from the app using a sample dataset of call events. Each event goes through the app’s normal call handling logic. The presenter sees the case appear in the owner’s pipeline and works on it as the scenario unfolds.
+The presenter uses a control center to send individual call events from a sample dataset directly to the application. The control center supplies the inputs. The application processes each request, creates or updates the case and shows the result in the owner’s pipeline.
+
+- **Audio input** — The application transcribes the supplied recording and attaches the transcript to the call.
+- **Text input** — The supplied text represents a simulated call transcript. It goes directly into the same call history.
+- **Missed call without a message** — The event alone triggers case handling. No audio or text is required.
 
 **Example dataset**
 
@@ -25,6 +29,7 @@ The presenter starts a simulation from the app using a sample dataset of call ev
 | A new customer calls and nobody answers. | A case opens in the owner’s pipeline. |
 | The customer calls again about the same purchase. The team misses the call. | The same case now shows both attempts. |
 | A connected call includes sample audio of the customer asking whether the chairs fit under a table. | The app transcribes the audio and links the transcript to that call in the case history. |
+| The presenter sends a follow-up call as text. The customer clarifies that the chairs have armrests. | The same case shows the clarification under the new call, alongside the earlier conversation. |
 
 The presenter records the next action, enters the supplier’s answer manually and closes the case once the customer has received the answer.
 
@@ -44,7 +49,8 @@ The presenter records the next action, enters the supplier’s answer manually a
 
 ## 5. No-gos · Out of scope for this prototype
 
-- **Live telephony and supplier integrations.** The demo uses simulated call events, sample audio and manually entered supplier information.
+- **Telephony infrastructure.** The demo runs without a VoIP server, live phone numbers or a telephony provider.
+- **Supplier integrations.** The presenter enters supplier information manually.
 - **AI answering and automated call handling.** Voice agents, virtual receptionists and interactive phone menus.
 - **Automated follow-up.** Automatic callbacks, scheduled redial attempts and automated replies to customers.
 - **Workflow automation.** Bots or rules that decide the next action, advance a case or close it on the team’s behalf.

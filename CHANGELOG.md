@@ -63,3 +63,7 @@ We switched the project conversation to English and translated the PRD into Engl
 ## 11. Start the demo from a dataset · 19 December 2026
 
 [PRD 0.8](PRD/PRD.md) adds an in-app simulation that feeds sample calls into the case workflow. The example shows a missed call opening a case, a repeat call extending its history and a recorded conversation triggering transcription. The presenter handles the next action and resolution.
+
+## 12. Define the simulation control center · 19 December 2026
+
+[PRD 0.9](PRD/PRD.md) specifies a control center that sends sample call events directly to the application without a VoIP server. The presenter can supply audio for transcription, text representing a conversation, or a missed call without a message. The application owns case creation and updates.
