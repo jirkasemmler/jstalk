@@ -37,3 +37,9 @@ Po verzi 0.2 zůstávalo otevřené, zda případy zakládat také u přijatých
 V [PRD verze 0.3](PRD/PRD.md) jsme do rozsahu zahrnuli **každý příchozí telefonní hovor**. I při okamžitém spojení může vzniknout závazek, například ověřit rozměr u výrobce. Nová potřeba založí případ, další pokusy o vyřešení stejné potřeby rozšíří jeho historii.
 
 Chat, sociální sítě a další kanály jsme odložili, abychom v prototypu prošli celý životní cyklus na telefonních hovorech. Doplnili jsme čtyři kontrolní scénáře. Způsob přiřazování opakovaných hovorů ke konkrétní potřebě zůstává otevřený.
+
+## 6. Odpovědnost za další krok a párování hovorů · 19. 12. 2026
+
+Na příkladu předání mezi Evou a Petrem jsme v [PRD verze 0.4](PRD/PRD.md) upřesnili, kdo rozhoduje o propojení hovoru s jediným otevřeným případem. Stejný zákazník může volat s jinou potřebou. Rozhodnutí proto patří vlastníkovi rozpracovaného kroku a přechází na kolegu okamžikem potvrzeného převzetí.
+
+Oddělili jsme zadání dalšího kroku od odpovědnosti za jeho provedení. Krok může zapsat kolega. Každý otevřený případ musí mít po každé změně konkrétního vlastníka, další krok a termín.

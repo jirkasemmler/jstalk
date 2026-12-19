@@ -1,6 +1,6 @@
 # PRD · Od příchozího hovoru k vyřešenému dotazu
 
-Pracovní verze 0.3 · 19. prosince 2026
+Pracovní verze 0.4 · 19. prosince 2026
 
 ## 1. Vznik a životní cyklus případu
 
@@ -70,15 +70,35 @@ Pokud Eva dokáže odpovědět už při prvním rozhovoru, může případ rovno
 ## 4. Pravidla pro práci s případem
 
 1. Jeden případ představuje jednu potřebu zákazníka. Opakované pokusy vyřešit stejný dotaz patří do jeho historie. Jeden zákazník může mít více různých potřeb.
-2. Každý otevřený případ má právě jednoho vlastníka, konkrétní další krok a termín.
+2. **Každý otevřený případ musí mít vždy určené, kdo udělá co a do kdy.** Za další krok odpovídá právě jeden vlastník případu. Krok může formulovat nebo aktualizovat i jiný pracovník týmu. Zápis kroku sám o sobě vlastnictví nemění.
 3. Neúspěšné volání zachová dosavadního vlastníka i získané podklady. Uskutečněný rozhovor může dotaz vyřešit nebo vytvořit další závazek.
 4. Vlastník může požádat kolegu o převzetí. Odpovědnost přechází až po potvrzení kolegou. Přechází s ní historie, další krok a původní termín.
 5. Dokud kolega převzetí nepotvrdí, vedoucí směny vidí čekající předání i současného vlastníka. Samotný konec směny případ neuzavírá.
 
+### Kontrolní příklad odpovědnosti
+
+| Situace | Další krok | Odpovídá |
+| --- | --- | --- |
+| Eva vlastní případ. Petr od výrobce zjistí rozměr a zapíše další krok. | Sdělit rozměr Anně do 16.00. | Eva |
+| Eva požádá Petra o převzetí. | Sdělit rozměr Anně do 16.00. | Eva |
+| Petr převzetí potvrdí. | Sdělit rozměr Anně do 16.00. | Petr |
+
+Při dokončení kroku musí být součástí téže změny buď určení dalšího kroku, vlastníka a termínu, nebo uzavření případu. Otevřený případ bez dalšího kroku je neplatný stav.
+
+### Kdo rozhoduje o propojení dalšího hovoru
+
+Pokud má zákazník jeden otevřený případ, o přiřazení dalšího hovoru rozhoduje aktuální vlastník rozpracovaného kroku. Shoda telefonního čísla sama o sobě nestačí. Při stejné potřebě vlastník připojí hovor k případu. Při jiné potřebě založí samostatný případ.
+
+| Anna volá znovu kvůli neznámému dotazu | Kdo rozhoduje o propojení |
+| --- | --- |
+| Eva řeší rozměry stolu a požádala Petra o převzetí. Petr zatím nepotvrdil. | Eva |
+| Petr už převzetí potvrdil. | Petr |
+
 ## 5. K doplnění při další definici PRD
 
 - Jak určíme prvního vlastníka a termín, když hovor nikdo nezvedl?
-- Jak přiřadíme další kontakt ke správnému případu, zejména když volající nezanechal vzkaz?
+- Jak evidujeme hovor do rozhodnutí o propojení, zejména když volající nezanechal vzkaz?
+- Kdo rozhodne o propojení, pokud má zákazník více otevřených případů s různými vlastníky?
 - Jak odlišíme interní termín dalšího kroku od času slíbeného zákazníkovi?
 - Co má vedoucí udělat, když kolega převzetí odmítne nebo vlastníkovi skončí směna před potvrzením?
 - Podle čeho lze případ uzavřít, když zákazník zůstává nedostupný nebo už o odpověď nestojí?
