@@ -1,6 +1,6 @@
 # PRD · Od příchozího hovoru k vyřešenému dotazu
 
-Pracovní verze 0.4 · 19. prosince 2026
+Pracovní verze 0.5 · 19. prosince 2026
 
 ## 1. Vznik a životní cyklus případu
 
@@ -39,6 +39,7 @@ Na celé zadání máme přibližně čtyři hodiny. Pro prototyp proto navrhuje
 | --- | --- |
 | Pracovník přijme první hovor a rovnou odpoví. | Vznikne jeden případ, který lze vyřešit během prvního hovoru. |
 | Pracovník přijme první hovor a slíbí ověřit rozměr. | Případ zůstane otevřený s vlastníkem, dalším krokem a termínem. |
+| Eva i Petr ze vstupní skupiny telefonují. Nový zákazník se nedovolá a nezanechá vzkaz. | Systém ihned zaeviduje jeden případ. Vybere-li Evu, případ se objeví v její osobní pipeline s krokem „Zavolat zpět“ a termínem. Eva ho uvidí i bez ručního převzetí. |
 | Zákazník se dvakrát nedovolá kvůli stejnému dotazu a nezvedne zpětné volání. | Po přiřazení ke stejné potřebě má jeden otevřený případ v historii tři pokusy o spojení. |
 | Tentýž zákazník se ozve s jinou potřebou. | Vznikne samostatný případ. Původní závazek dál platí. |
 
@@ -75,6 +76,15 @@ Pokud Eva dokáže odpovědět už při prvním rozhovoru, může případ rovno
 4. Vlastník může požádat kolegu o převzetí. Odpovědnost přechází až po potvrzení kolegou. Přechází s ní historie, další krok a původní termín.
 5. Dokud kolega převzetí nepotvrdí, vedoucí směny vidí čekající předání i současného vlastníka. Samotný konec směny případ neuzavírá.
 
+### První vlastník po zmeškaném hovoru
+
+| Pravidlo | Očekávané chování |
+| --- | --- |
+| Vstupní skupina | Za nové zmeškané hovory na směně odpovídá předem určená skupina jednoho nebo více pracovníků. |
+| Vznik případu | Když nový zákazník volá a nikdo hovor nepřijme, systém hned založí případ ve stavu „Čeká na kontakt“ a uloží zmeškaný hovor do historie. Obsazenost pracovníků založení případu neodkládá. |
+| Přidělení | Při založení systém automaticky přiřadí právě jednoho vlastníka ze vstupní skupiny. Přípustný je předem určený pracovník i výběr ze skupiny. |
+| Osobní pipeline | Nový případ se rovnou zobrazí mezi otevřenými případy vlastníka s úkolem „Zavolat zpět“ a termínem. Odpovědnost vzniká přidělením. Potvrzení převzetí je potřeba až při následném předání mezi kolegy. |
+
 ### Kontrolní příklad odpovědnosti
 
 | Situace | Další krok | Odpovídá |
@@ -96,7 +106,7 @@ Pokud má zákazník jeden otevřený případ, o přiřazení dalšího hovoru 
 
 ## 5. K doplnění při další definici PRD
 
-- Jak určíme prvního vlastníka a termín, když hovor nikdo nezvedl?
+- Jak nastavíme termín prvního zpětného volání a kdo odpovídá za případ, když na směně chybí vstupní skupina?
 - Jak evidujeme hovor do rozhodnutí o propojení, zejména když volající nezanechal vzkaz?
 - Kdo rozhodne o propojení, pokud má zákazník více otevřených případů s různými vlastníky?
 - Jak odlišíme interní termín dalšího kroku od času slíbeného zákazníkovi?

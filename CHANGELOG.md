@@ -43,3 +43,7 @@ Chat, sociální sítě a další kanály jsme odložili, abychom v prototypu pr
 Na příkladu předání mezi Evou a Petrem jsme v [PRD verze 0.4](PRD/PRD.md) upřesnili, kdo rozhoduje o propojení hovoru s jediným otevřeným případem. Stejný zákazník může volat s jinou potřebou. Rozhodnutí proto patří vlastníkovi rozpracovaného kroku a přechází na kolegu okamžikem potvrzeného převzetí.
 
 Oddělili jsme zadání dalšího kroku od odpovědnosti za jeho provedení. Krok může zapsat kolega. Každý otevřený případ musí mít po každé změně konkrétního vlastníka, další krok a termín.
+
+## 7. První vlastník zmeškaného hovoru · 19. 12. 2026
+
+V [PRD verze 0.5](PRD/PRD.md) jsme prošli situaci, kdy všichni na směně telefonují. Nový zmeškaný hovor se ihned zaeviduje jako případ a systém přidělí odpovědnost jednomu člověku ze vstupní skupiny. Případ se objeví v jeho osobní pipeline s dalším krokem a termínem. Konkrétní způsob výběru vlastníka zůstává otevřený.
