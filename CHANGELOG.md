@@ -59,3 +59,7 @@ We switched the project conversation to English and translated the PRD into Engl
 ## 10. Define automation boundaries · 19 December 2026
 
 [PRD 0.7](PRD/PRD.md) makes automatic case creation for missed calls explicit, including calls without a message. The team handles follow-up. AI answering, automated call handling, automatic outreach and workflow decisions are out of scope. Transcripts preserve the context of conversations. Detailed operating rules remain a topic for later analysis.
+
+## 11. Start the demo from a dataset · 19 December 2026
+
+[PRD 0.8](PRD/PRD.md) adds an in-app simulation that feeds sample calls into the case workflow. The example shows a missed call opening a case, a repeat call extending its history and a recorded conversation triggering transcription. The presenter handles the next action and resolution.
