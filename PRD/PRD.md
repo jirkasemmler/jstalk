@@ -1,6 +1,6 @@
 # PRD · From an inbound call to a resolved customer question
 
-Draft 0.10 · 19 December 2026 · [Shape Up pitch](https://basecamp.com/shapeup/1.5-chapter-06)
+Draft 0.11 · 19 December 2026 · [Shape Up pitch](https://basecamp.com/shapeup/1.5-chapter-06)
 
 ## 1. Problem
 
@@ -19,7 +19,7 @@ The entire assignment has a time budget of about four hours. The priority is to 
 1. **Capture inbound calls.** The first call about a new need automatically opens a case, whether answered or missed. If nobody answers, the case appears in the owner’s pipeline for human follow-up, even when the caller leaves no message. Repeat calls about the same need belong to the existing case.
 2. **Maintain ownership.** Every open case has one owner, a next action and a deadline. The case appears in the owner’s personal pipeline.
 3. **Track the case lifecycle.** Team members can see where a case stands, from trying to reach the customer through waiting for information to resolving the question.
-4. **Review case events.** A chronological history shows repeat calls, unsuccessful contact attempts, conversation outcomes, information received and changes in case status.
+4. **Review case and caller history.** Each case stores the caller’s contact details and a timeline of calls, contact attempts, outcomes, information received and status changes. Team members use the phone number as the primary way to find related open and closed cases.
 5. **Act on a case.** Team members can add information, change the status, set the next action and deadline, transfer ownership or close the case.
 6. **Preserve call context.** The system automatically transcribes conversations and links each transcript to its call. From the case history, team members can open a specific transcript to verify the customer’s original question, agreed actions and promised deadlines.
 
@@ -28,10 +28,11 @@ The entire assignment has a time budget of about four hours. The priority is to 
 ## 4. Rabbit holes
 
 - **Premature closure.** A conversation can create a new commitment. Reaching the customer alone does not close the case.
-- **Mixing up customer needs.** One customer may have several unrelated questions. Each transcript must remain linked to the correct call and case.
+- **Mixing up customer needs.** A matching phone number helps staff find prior cases. Different requests from the same number stay separate, each with its own call history and transcripts.
 
 ## 5. No-gos · Out of scope for this prototype
 
+- **Customer accounts and profiles.** Callers can receive help without registering or maintaining a separate profile.
 - **Telephony infrastructure.** The demo runs without a VoIP server, live phone numbers or a telephony provider.
 - **Supplier integrations.** The presenter enters supplier information manually.
 - **AI answering and automated call handling.** Voice agents, virtual receptionists and interactive phone menus.

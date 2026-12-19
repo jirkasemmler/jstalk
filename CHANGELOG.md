@@ -71,3 +71,7 @@ We switched the project conversation to English and translated the PRD into Engl
 ## 13. Clarify the purpose of the demo · 19 December 2026
 
 [PRD 0.10](PRD/PRD.md) replaces the detailed simulation specification with one requirement. Both the presenter and assignment evaluators must be able to use a mock control center to explore realistic cases and assess the value of the follow-up process. The design is open.
+
+## 14. Find related cases by phone number · 19 December 2026
+
+[PRD 0.11](PRD/PRD.md) keeps contact details on each case. Staff can look up open and closed cases by phone number without creating a customer profile. Distinct requests retain separate histories.
