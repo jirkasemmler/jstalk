@@ -1,50 +1,52 @@
-# PRD · Kdo dluží zákazníkovi odpověď?
+# PRD · Od příchozího hovoru k vyřešenému dotazu
 
-Pracovní verze 0.1 · 19. prosince 2026
+Pracovní verze 0.2 · 19. prosince 2026
 
-## Problém a cílový uživatel
+## 1. Vznik a životní cyklus případu
 
-V malém e-shopu s nábytkem na míru jeden tým radí s výběrem a řeší stávající objednávky. Když se zákazník před nákupem nedovolá, může se do dalších pokusů o spojení zapojit několik lidí. Pracovník přebírající směnu potřebuje poznat, co kupující ještě potřebuje, kdo mu odpoví a do kdy. Jinak může poptávka zapadnout nebo zákazníka zbytečně kontaktují dva kolegové.
+V malém e-shopu s nábytkem na míru jeden tým radí s výběrem a řeší stávající objednávky. Zákazník se před nákupem nedovolá, zkouší to znovu a po rozhovoru může ještě čekat, až prodejce získá potřebné podklady. Pracovník potřebuje na jednom místě vidět, co se zatím stalo, co zákazník potřebuje a kdo má udělat další krok do kdy.
 
-**Cílem je dovést předprodejní dotaz od prvního zmeškaného hovoru až k odpovědi zákazníkovi a po celou dobu zachovat jasnou odpovědnost.** Hlavním okamžikem prototypu je předání rozpracovaného případu mezi směnami.
+**Příchozím hovorem k nové potřebě zákazníka vzniká případ.** Případ zůstává v systému i po ukončení hovoru. Každý další kontakt nebo získaný podklad může změnit jeho stav a další postup. Celý případ může vyřešit jeden pracovník během jedné směny.
 
-U prodejce Meble Furnio odhalila kontrola přibližně 800 příchozích hovorů 37 nedostatečně vyřízených. Část se v historii jevila jako přijatá. Ztráta slíbené odpovědi při změně směny je naše pracovní hypotéza. [Případová studie Meble Furnio](https://www.cloudtalk.io/customer-stories/meble-furnio/)
+U prodejce Meble Furnio odhalila kontrola přibližně 800 příchozích hovorů 37 nedostatečně vyřízených. Část se v historii jevila jako přijatá. Naší hypotézou je, že tým může ztratit přehled o nevyřízeném dotazu i po navázání kontaktu. [Případová studie Meble Furnio](https://www.cloudtalk.io/customer-stories/meble-furnio/)
 
-## Dohodnutá pravidla
+### Co se u případu mění
 
-Jeden **případ** představuje jednu potřebu zákazníka. Opakované pokusy vyřešit stejný dotaz patří do jeho historie. Jeden zákazník může mít více různých potřeb.
+- **Historie** zachycuje jednotlivé události v pořadí, v jakém nastaly. Další pokus o kontakt zachová výsledek toho předchozího.
+- **Stav** popisuje, kde je vyřízení zákazníkovy potřeby. Nová událost může doplnit historii a ponechat stav stejný.
+- **Další krok** říká, co má vlastník udělat a do kdy. Mění se například ze zpětného zavolání na ověření rozměrů u výrobce.
+- **Odpovědnost** patří konkrétnímu pracovníkovi. I když dodává podklady někdo jiný, vlastník dál odpovídá za to, že se zákazník dočká odpovědi.
 
-1. Každý otevřený případ má právě jednoho vlastníka, konkrétní další krok a termín.
-2. Když zákazník volá znovu nebo tým při zpětném volání zákazníka nezastihne, případ zůstává otevřený. Odpovědnost zůstává vlastníkovi.
-3. I při úspěšném spojení může vzniknout další závazek. Pokud pracovník slíbil něco ověřit, případ pokračuje až do předání odpovědi zákazníkovi.
-4. Vlastník může požádat kolegu o převzetí. Odpovědnost přechází až v okamžiku, kdy kolega převzetí potvrdí. Spolu s případem přebírá historii, další krok a původní termín.
+### Modelový průchod jedním případem
+
+Zákaznice před objednáním jídelní sestavy potřebuje ověřit, zda se židle s područkami zasunou pod vybraný stůl. Eva vyřídí celý případ sama. Názvy stavů, časy a způsob zadání podkladů jsou pracovní návrh.
+
+| Událost | Stav po události | Další krok Evy |
+| --- | --- | --- |
+| 13.00 · Příchozí hovor zůstane bez odpovědi. Vzniká případ, důvod volání je zatím neznámý. | Čeká na kontakt | Zavolat zpět do 13.15. |
+| 13.05 · Zákaznice volá znovu ke stejnému dotazu. Tým hovor opět zmešká. | Čeká na kontakt | Původní termín 13.15 stále platí. Oba pokusy jsou v historii jednoho případu. |
+| 13.10 · Eva volá zpět, zákaznice telefon nezvedá. | Čeká na kontakt | Zkusit spojení znovu do 13.30. |
+| 13.20 · Zákaznice se dovolá a vysvětlí dotaz. Eva slíbí odpověď do 16.00. | Čeká na podklady | Zjistit u výrobce světlou výšku pod stolem do 15.30. |
+| 14.40 · Výrobce potvrdí rozměr. Eva údaj zaznamená. | Připraven k odpovědi | Sdělit zákaznici výsledek do slíbených 16.00. |
+| 14.45 · Eva se zákaznici nedovolá. | Připraven k odpovědi | Zkusit to znovu do 16.00. Rozměr už Eva zná. |
+| 15.10 · Zákaznice volá znovu. Eva jí potvrdí, že židle se pod stůl vejdou, a zaznamená výsledek. | Vyřešený | Dotaz je uzavřený. Výsledek nákupu zatím neznáme. |
+
+Pokud Eva dokáže odpovědět už při prvním rozhovoru, může případ rovnou vyřešit. Čekání na podklady i předání mezi kolegy jsou volitelné odbočky.
+
+## Pravidla pro práci s případem
+
+1. Jeden případ představuje jednu potřebu zákazníka. Opakované pokusy vyřešit stejný dotaz patří do jeho historie. Jeden zákazník může mít více různých potřeb.
+2. Každý otevřený případ má právě jednoho vlastníka, konkrétní další krok a termín.
+3. Neúspěšné volání zachová dosavadního vlastníka i získané podklady. Uskutečněný rozhovor může dotaz vyřešit nebo vytvořit další závazek.
+4. Vlastník může požádat kolegu o převzetí. Odpovědnost přechází až po potvrzení kolegou. Přechází s ní historie, další krok a původní termín.
 5. Dokud kolega převzetí nepotvrdí, vedoucí směny vidí čekající předání i současného vlastníka. Samotný konec směny případ neuzavírá.
-
-## Životní cyklus
-
-| Co sledujeme | Příklad | Význam pro tým |
-| --- | --- | --- |
-| Stav případu | Otevřený, vyřešený | Dlužíme zákazníkovi ještě odpověď? |
-| Událost v historii | Zmeškaný příchozí hovor, nezastižen při zpětném volání, uskutečněný rozhovor | Co se skutečně stalo při kontaktu? |
-| Předání odpovědnosti | Požádáno o převzetí, převzetí potvrzeno | Kdo má nyní udělat další krok? |
-
-## Modelový průchod prototypem
-
-Zákaznice vybírá jídelní sestavu. Ve vzkazu se ptá, zda se židle s područkami zasunou pod vybraný stůl.
-
-| Událost | Vlastník po události | Co zbývá udělat |
-| --- | --- | --- |
-| Tým zmešká hovor. Případ dostává Eva. | Eva | Zavolat zákaznici do 14.00. |
-| Eva volá zpět, zákaznice telefon nezvedá. | Eva | Zkusit spojení znovu do 14.30. |
-| Zákaznice se dovolá. Eva slíbí ověřit rozměry a odpovědět do 16.00. | Eva | Přeměřit stůl a sdělit výsledek. |
-| Evě končí směna. Požádá Petra o převzetí. | Eva | Vedoucí vidí čekající předání. Termín je stále 16.00. |
-| Petr převzetí potvrdí. | Petr | Přeměřit stůl a odpovědět do 16.00. |
-| Petr zákaznici sdělí výsledek a zaznamená vyřízení dotazu. | Petr jako poslední vlastník | Případ je vyřešený. Výsledek nákupu zatím neznáme. |
 
 ## K doplnění při další definici PRD
 
+- Vzniká případ při každém novém příchozím hovoru, nebo až při prvním zmeškaném hovoru k dané potřebě?
 - Jak určíme prvního vlastníka a termín, když hovor nikdo nezvedl?
 - Jak přiřadíme další kontakt ke správnému případu, zejména když volající nezanechal vzkaz?
+- Jak odlišíme interní termín dalšího kroku od času slíbeného zákazníkovi?
 - Co má vedoucí udělat, když kolega převzetí odmítne nebo vlastníkovi skončí směna před potvrzením?
 - Podle čeho lze případ uzavřít, když zákazník zůstává nedostupný nebo už o odpověď nestojí?
 - Jak poznáme, že se snížil počet zapomenutých dotazů, a jak ověříme dopad na dokončené objednávky?
