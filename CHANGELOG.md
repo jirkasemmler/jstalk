@@ -75,3 +75,7 @@ We switched the project conversation to English and translated the PRD into Engl
 ## 14. Find related cases by phone number · 19 December 2026
 
 [PRD 0.11](PRD/PRD.md) keeps contact details on each case. Staff can look up open and closed cases by phone number without creating a customer profile. Distinct requests retain separate histories.
+
+## 15. Link related cases in the staff workspace · 19 December 2026
+
+[PRD 0.12](PRD/PRD.md) adds explicit links between cases alongside phone-number lookup. Staff can review related history from either case while each retains its own owner, status and timeline. Customer accounts, logins and a support portal are outside the scope.

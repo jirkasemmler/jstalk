@@ -1,6 +1,6 @@
 # PRD · From an inbound call to a resolved customer question
 
-Draft 0.11 · 19 December 2026 · [Shape Up pitch](https://basecamp.com/shapeup/1.5-chapter-06)
+Draft 0.12 · 19 December 2026 · [Shape Up pitch](https://basecamp.com/shapeup/1.5-chapter-06)
 
 ## 1. Problem
 
@@ -19,7 +19,7 @@ The entire assignment has a time budget of about four hours. The priority is to 
 1. **Capture inbound calls.** The first call about a new need automatically opens a case, whether answered or missed. If nobody answers, the case appears in the owner’s pipeline for human follow-up, even when the caller leaves no message. Repeat calls about the same need belong to the existing case.
 2. **Maintain ownership.** Every open case has one owner, a next action and a deadline. The case appears in the owner’s personal pipeline.
 3. **Track the case lifecycle.** Team members can see where a case stands, from trying to reach the customer through waiting for information to resolving the question.
-4. **Review case and caller history.** Each case stores the caller’s contact details and a timeline of calls, contact attempts, outcomes, information received and status changes. Team members use the phone number as the primary way to find related open and closed cases.
+4. **Link cases and review history.** Each case stores the caller’s contact details and a timeline of calls, contact attempts, outcomes, information received and status changes. Staff use the phone number as the primary way to find open and closed cases. They can explicitly link related cases and open the other case’s history from either side. Each case keeps its own owner, status and timeline.
 5. **Act on a case.** Team members can add information, change the status, set the next action and deadline, transfer ownership or close the case.
 6. **Preserve call context.** The system automatically transcribes conversations and links each transcript to its call. From the case history, team members can open a specific transcript to verify the customer’s original question, agreed actions and promised deadlines.
 
@@ -32,7 +32,7 @@ The entire assignment has a time budget of about four hours. The priority is to 
 
 ## 5. No-gos · Out of scope for this prototype
 
-- **Customer accounts and profiles.** Callers can receive help without registering or maintaining a separate profile.
+- **Customer accounts and self-service.** The case workspace is for staff only. The system creates no customer accounts or profiles from case data. Customer logins and a customer-facing support portal are out of scope.
 - **Telephony infrastructure.** The demo runs without a VoIP server, live phone numbers or a telephony provider.
 - **Supplier integrations.** The presenter enters supplier information manually.
 - **AI answering and automated call handling.** Voice agents, virtual receptionists and interactive phone menus.
