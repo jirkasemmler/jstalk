@@ -67,3 +67,7 @@ We switched the project conversation to English and translated the PRD into Engl
 ## 12. Define the simulation control center · 19 December 2026
 
 [PRD 0.9](PRD/PRD.md) specifies a control center that sends sample call events directly to the application without a VoIP server. The presenter can supply audio for transcription, text representing a conversation, or a missed call without a message. The application owns case creation and updates.
+
+## 13. Clarify the purpose of the demo · 19 December 2026
+
+[PRD 0.10](PRD/PRD.md) replaces the detailed simulation specification with one requirement. Both the presenter and assignment evaluators must be able to use a mock control center to explore realistic cases and assess the value of the follow-up process. The design is open.

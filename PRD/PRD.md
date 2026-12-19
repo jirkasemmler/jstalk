@@ -1,6 +1,6 @@
 # PRD · From an inbound call to a resolved customer question
 
-Draft 0.9 · 19 December 2026 · [Shape Up pitch](https://basecamp.com/shapeup/1.5-chapter-06)
+Draft 0.10 · 19 December 2026 · [Shape Up pitch](https://basecamp.com/shapeup/1.5-chapter-06)
 
 ## 1. Problem
 
@@ -14,25 +14,6 @@ The entire assignment has a time budget of about four hours. The priority is to 
 
 ## 3. Solution
 
-### Demo entry point · Simulation control center
-
-The presenter uses a control center to send individual call events from a sample dataset directly to the application. The control center supplies the inputs. The application processes each request, creates or updates the case and shows the result in the owner’s pipeline.
-
-- **Audio input** — The application transcribes the supplied recording and attaches the transcript to the call.
-- **Text input** — The supplied text represents a simulated call transcript. It goes directly into the same call history.
-- **Missed call without a message** — The event alone triggers case handling. No audio or text is required.
-
-**Example dataset**
-
-| Simulated input | Expected result |
-| --- | --- |
-| A new customer calls and nobody answers. | A case opens in the owner’s pipeline. |
-| The customer calls again about the same purchase. The team misses the call. | The same case now shows both attempts. |
-| A connected call includes sample audio of the customer asking whether the chairs fit under a table. | The app transcribes the audio and links the transcript to that call in the case history. |
-| The presenter sends a follow-up call as text. The customer clarifies that the chairs have armrests. | The same case shows the clarification under the new call, alongside the earlier conversation. |
-
-The presenter records the next action, enters the supplier’s answer manually and closes the case once the customer has received the answer.
-
 ### Six core use cases
 
 1. **Capture inbound calls.** The first call about a new need automatically opens a case, whether answered or missed. If nobody answers, the case appears in the owner’s pipeline for human follow-up, even when the caller leaves no message. Repeat calls about the same need belong to the existing case.
@@ -41,6 +22,8 @@ The presenter records the next action, enters the supplier’s answer manually a
 4. **Review case events.** A chronological history shows repeat calls, unsuccessful contact attempts, conversation outcomes, information received and changes in case status.
 5. **Act on a case.** Team members can add information, change the status, set the next action and deadline, transfer ownership or close the case.
 6. **Preserve call context.** The system automatically transcribes conversations and links each transcript to its call. From the case history, team members can open a specific transcript to verify the customer’s original question, agreed actions and promised deadlines.
+
+**Demo requirement.** The prototype must include a mock control center that lets the presenter or an assignment evaluator simulate realistic cases and see how the team keeps track of follow-up from a missed call through resolution.
 
 ## 4. Rabbit holes
 
