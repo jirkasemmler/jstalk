@@ -1,0 +1,33 @@
+# CloudTalk · Průběh práce na zadání
+
+Záznamy řadíme od začátku projektu. Při každém významném kroku doplníme datum, co jsme udělali, proč jsme se tak rozhodli a jaký výstup vznikl. Pokud se rozhodnutí změní, zachytíme změnu v dalším záznamu.
+
+## 1. Výzkumný prompt · 19. 12. 2026
+
+Zadání jsme zúžili na první výzkumnou otázku. Ve kterém odvětví a v jaké konkrétní situaci může malý tým přijít o zakázku kvůli zmeškanému hovoru?
+
+Do promptu jsme zahrnuli porovnání odvětví i hledání méně zřejmých příčin ztráty. Z metodiky Opportunity Solution Tree jsme použili obchodní výsledek a potřeby uživatelů. Cílem této fáze bylo vybrat problém pro prototyp. Výstupem byl výzkumný prompt v souboru `product-research-prompt.md`.
+
+## 2. Analýzy čtyř agentů · 19. 12. 2026
+
+Ve [výzkumných podkladech](research/) se sešly čtyři pohledy na stejnou otázku.
+
+- **Claude** sledoval, zda se kupující po několika pokusech skutečně spojil s člověkem.
+- **Codex** zkoumal, zda kupující dostal odpověď potřebnou k nákupu i v případě, že se dovolal.
+- **Grok** porovnal odvětví a popsal, jak se na společné lince mísí předprodejní dotazy s podporou stávajících zákazníků.
+- **Vibe** se zaměřil na rychlost reakce, odpovědnost za další krok a ověření výsledku zpětného volání.
+
+## 3. Společná metaanalýza a výběr problému · 19. 12. 2026
+
+S Codexem jsme porovnali závěry agentů a jejich zdroje. Claude i Codex čerpali ze stejné [případové studie Meble Furnio](https://www.cloudtalk.io/customer-stories/meble-furnio/), takže jsme ji započítali jako jediný zdroj. Grok upřednostnil B2B prodej. Pro náš prototyp rozhodla konkrétní zkušenost malého týmu a možnost ukázat obchodní riziko na jednom dotazu.
+
+Vybrali jsme **předprodejní poradenství v malém e-shopu s nábytkem na míru**. I po zpětném zavolání může zákazník dál čekat na informaci, která rozhodne o nákupu. Tým potřebuje vědět, co ještě zbývá vyřídit, kdo za to odpovídá a do kdy. Výběr jsme založili na potřebě zákazníka a týmu. Rozsah funkcí CloudTalku jsme jako kritérium vyřadili.
+
+## 4. Definice PRD · od 19. 12. 2026 · rozpracováno
+
+Pro vedení produktového rozhovoru jsme vybrali [hack-prd](https://github.com/jirkasemmler/prd-vibe-kit/blob/main/.claude/commands/hack-prd.md). Pro vymezení rozsahu v rámci přibližně čtyř hodin na celé zadání jsme navrhli využít [Shape Up](https://basecamp.com/shapeup/1.5-chapter-06).
+
+- **Verze 0.1** popsala odpovědnost za jednu potřebu zákazníka. Hlavním scénářem bylo potvrzené předání rozpracovaného dotazu mezi dvěma směnami.
+- **Verze 0.2** přesunula těžiště na vznik a životní cyklus případu. Celý dotaz může vyřešit jeden pracovník. Opakované hovory, neúspěšné pokusy o spojení a získávání podkladů tvoří historii případu. Předání je jednou z možných odboček.
+
+V [pracovním PRD](PRD/PRD.md) zbývá mimo jiné upřesnit, kdy přesně případ vzniká, jak přiřadíme další kontakt ke stejné potřebě a za jakých podmínek lze případ uzavřít.
