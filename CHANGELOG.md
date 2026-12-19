@@ -30,4 +30,10 @@ Pro vedení produktového rozhovoru jsme vybrali [hack-prd](https://github.com/j
 - **Verze 0.1** popsala odpovědnost za jednu potřebu zákazníka. Hlavním scénářem bylo potvrzené předání rozpracovaného dotazu mezi dvěma směnami.
 - **Verze 0.2** přesunula těžiště na vznik a životní cyklus případu. Celý dotaz může vyřešit jeden pracovník. Opakované hovory, neúspěšné pokusy o spojení a získávání podkladů tvoří historii případu. Předání je jednou z možných odboček.
 
-V [pracovním PRD](PRD/PRD.md) zbývá mimo jiné upřesnit, kdy přesně případ vzniká, jak přiřadíme další kontakt ke stejné potřebě a za jakých podmínek lze případ uzavřít.
+Po verzi 0.2 zůstávalo otevřené, zda případy zakládat také u přijatých hovorů.
+
+## 5. Vymezení první verze · 19. 12. 2026
+
+V [PRD verze 0.3](PRD/PRD.md) jsme do rozsahu zahrnuli **každý příchozí telefonní hovor**. I při okamžitém spojení může vzniknout závazek, například ověřit rozměr u výrobce. Nová potřeba založí případ, další pokusy o vyřešení stejné potřeby rozšíří jeho historii.
+
+Chat, sociální sítě a další kanály jsme odložili, abychom v prototypu prošli celý životní cyklus na telefonních hovorech. Doplnili jsme čtyři kontrolní scénáře. Způsob přiřazování opakovaných hovorů ke konkrétní potřebě zůstává otevřený.
