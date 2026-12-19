@@ -47,3 +47,11 @@ Oddělili jsme zadání dalšího kroku od odpovědnosti za jeho provedení. Kro
 ## 7. První vlastník zmeškaného hovoru · 19. 12. 2026
 
 V [PRD verze 0.5](PRD/PRD.md) jsme prošli situaci, kdy všichni na směně telefonují. Nový zmeškaný hovor se ihned zaeviduje jako případ a systém přidělí odpovědnost jednomu člověku ze vstupní skupiny. Případ se objeví v jeho osobní pipeline s dalším krokem a termínem. Konkrétní způsob výběru vlastníka zůstává otevřený.
+
+## 8. Focus the PRD on product scope · 19 December 2026
+
+We reorganized [PRD 0.6](PRD/PRD.md) around the five elements of a Shape Up pitch. The six core use cases include automatic call transcription so the team can revisit the original question and any commitments. We deferred detailed assignment, handoff and call matching rules to the next analysis phase.
+
+## 9. Switch to English · 19 December 2026
+
+We switched the project conversation to English and translated the PRD into English. Future discussions and changelog entries will use English. Entries 1–7 preserve the original Czech project history.
