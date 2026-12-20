@@ -11,6 +11,9 @@ loadEnvConfig(repoRoot, process.env.NODE_ENV !== 'production');
 const mockUrl = process.env.API_MOCK_URL?.trim().replace(/\/$/, '');
 
 const nextConfig: NextConfig = {
+  // Next generates AGENTS.md files for agents by default; this repo's AGENTS.md is the only one.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   output: 'standalone',
   outputFileTracingRoot: repoRoot,
   outputFileTracingIncludes: {
