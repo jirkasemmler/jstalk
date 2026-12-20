@@ -1,0 +1,34 @@
+# Documentation
+
+JSTalk answers one question for the support operators of a small online store: **who called us and is still waiting for an answer?**
+
+## How the apps fit together
+
+- **`apps/web`**: the operator app (Next.js). Operators sign in, see the work list of waiting customers, open a customer timeline and act on the open case. It also serves the REST API under `/api/v1`, which holds all the behaviour.
+- **`apps/control-center`**: a separate demo app that plays the phone system. It records calls through `POST /api/v1/calls` with an API key, like a real call log feed would.
+- **`packages/ui`**: the design system both apps are built from.
+
+## Architecture decision records
+
+| # | Decision |
+| --- | --- |
+| [0001](adr/0001-standalone-tool.md) | Standalone tool instead of building inside CloudTalk |
+| [0002](adr/0002-case-is-a-waiting-customer.md) | A case means a waiting customer, one open case per customer |
+| [0003](adr/0003-nextjs-better-auth-sqlite.md) | Next.js, Better Auth and SQLite |
+| [0004](adr/0004-api-first-openapi-from-zod.md) | API first, OpenAPI generated from Zod |
+| [0005](adr/0005-control-center-separate-app.md) | Control center as a separate app on a subdomain with an API key |
+| [0006](adr/0006-compute-engine-vm.md) | Compute Engine VM instead of Cloud Run |
+| [0007](adr/0007-integration-and-e2e-tests.md) | Integration and end-to-end tests over many unit tests |
+
+## API
+
+- OpenAPI 3.1 specification: committed as [`openapi.json`](../openapi.json), served at `/api/openapi.json`.
+- Swagger UI: `/api/docs` in the running operator app.
+
+## Deployment
+
+- Deployment manual: [`deploy/README.md`](../deploy/README.md).
+
+## Working specs
+
+Task specs used during the build live in [`specs/`](specs/). They are kept for history and are not the final documentation.
