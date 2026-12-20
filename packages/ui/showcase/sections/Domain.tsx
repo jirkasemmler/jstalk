@@ -324,6 +324,18 @@ export function Domain() {
             customer={marek}
             lastClosed={{
               closedAt: '2026-12-19T15:10:00+01:00',
+              closedBy: null,
+              outcome: null,
+            }}
+            canLogPromise
+            canReopen
+            {...handlers}
+          />
+          <CaseBox
+            state="none"
+            customer={marek}
+            lastClosed={{
+              closedAt: '2026-12-19T15:10:00+01:00',
               closedBy: tomas,
               outcome: 'Delivery date confirmed by phone',
             }}

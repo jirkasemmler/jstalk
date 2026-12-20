@@ -39,7 +39,11 @@ export type CaseBoxProps = Common &
       }
     | {
         state: 'none';
-        lastClosed: { closedAt: string; closedBy: OperatorRef; outcome: string | null } | null;
+        lastClosed: {
+          closedAt: string;
+          closedBy: OperatorRef | null;
+          outcome: string | null;
+        } | null;
         canLogPromise: boolean;
         canReopen: boolean;
       }
@@ -152,8 +156,8 @@ function NoneBox(p: Extract<CaseBoxProps, { state: 'none' }> & Common) {
       <p className="text-md font-semibold text-text-primary">No open case</p>
       {p.lastClosed ? (
         <p className="max-w-prose text-base text-text-secondary">
-          Last case closed {formatWhen(p.lastClosed.closedAt, ctx, p.now)} by{' '}
-          {p.lastClosed.closedBy.name}
+          Last case closed {formatWhen(p.lastClosed.closedAt, ctx, p.now)}
+          {p.lastClosed.closedBy ? ` by ${p.lastClosed.closedBy.name}` : ''}
           {p.lastClosed.outcome ? `. Outcome: ${p.lastClosed.outcome}` : '.'}
         </p>
       ) : null}

@@ -210,3 +210,26 @@ describe('AC7b CaseRow call count', () => {
     expect(screen.getAllByText('Voicemail').length).toBeGreaterThan(0);
   });
 });
+
+describe('CaseBox last closed summary', () => {
+  const closed = (closedBy: typeof eva | null) => (
+    <TimeProvider now="2026-12-20T10:00:00+01:00">
+      <CaseBox
+        state="none"
+        customer={anna}
+        lastClosed={{ closedAt: '2026-12-20T09:00:00+01:00', closedBy, outcome: null }}
+        canLogPromise
+        canReopen
+        {...h}
+      />
+    </TimeProvider>
+  );
+  it('names who closed it', () => {
+    render(closed(eva));
+    expect(screen.getByText(/Last case closed 09:00 by Eva Nováková\./)).toBeInTheDocument();
+  });
+  it('leaves out "by" when closedBy is null', () => {
+    render(closed(null));
+    expect(screen.getByText('Last case closed 09:00.')).toBeInTheDocument();
+  });
+});
