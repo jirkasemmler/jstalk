@@ -224,7 +224,7 @@ The call-log strip is **one joined panel with two unequal halves**, not two card
    slate 2 px rail, plain wait cell
 ```
 
-- Columns at 1280 (content 1152 wide): wait 120, customer 1fr, reason or promise 1.4fr, calls 80, owner and action 150. Each row is at least 56 px high. Rows are square with a 1 px `border-subtle` between them; the whole block has radius 10 and a 1 px outline. Blocks are separated by 32 px; each starts with a sentence-case heading and a count.
+- Columns at 1280 (content 1152 wide): wait 144, customer 1fr, reason or promise 1.4fr, calls 80, owner and action 150. Each row is at least 56 px high. Rows are square with a 1 px `border-subtle` between them; the whole block has radius 10 and a 1 px outline. Blocks are separated by 32 px; each starts with a sentence-case heading and a count.
 - Sort inside every block: longest wait first (the API sorts; the UI keeps the order given).
 - Click anywhere on a row opens the timeline (a stretched link on the customer name); **Take** is a separate button above the link.
 - An empty block shows `EmptyState` (for example "Nobody is waiting without an owner.").
@@ -236,7 +236,7 @@ Changes at 1024 (gutter 24, content 976 wide):
 - The "Calls" column is folded into the customer line (`+48601234567, 3 calls`).
 - The reason or promise column keeps one line with an ellipsis and the full text on hover and on focus (title and an accessible description).
 - The strip keeps both halves; "Reality" numbers drop from `text-xl` to `text-lg`.
-- Wait 120 (the same as at 1280, so the widest wait value `9 h 59 min` fits without wrapping), customer 200, reason 1fr, owner and action 150.
+- Wait 144 (the same as at 1280, so the widest wait value `9 h 59 min` fits without wrapping), customer 200, reason 1fr, owner and action 150.
 
 ```
   ┌──────────────────────────┬────────────────────────────────────────────────────┐
@@ -466,7 +466,7 @@ Reopen has no dialog (build task section 7 describes it as an action; 2.2.4 foll
 
 - A small Vite app inside the package: `packages/ui/showcase/` (`index.html`, `main.tsx`), started with `npm run showcase` from `packages/ui` (dev server on fixed port 6006). It is dev-only: not imported by the apps and not in the Docker images. `npm run showcase:build` builds it statically for the Playwright and axe runs (criteria 9 to 14, 18).
 - Layout: a left nav with the sections below, one scrolling page. Every state is a block with an id like `#caserow--unowned-urgent` and a visible label, so a reviewer can link to it.
-- All time-dependent states use a **fixed clock**: `TimeProvider now="2026-12-20T12:00:00+01:00"`, `timeZone="Europe/Prague"`, `locale="en-GB"`, and `live={false}`. Fixtures live in `showcase/fixtures.ts`; Ola's case reproduces the wireframe in section 2.3 (opened 09:49, 11 min at the fixed clock of 10:00, 0 calls in the case, the answered call 09:48 under the divider). They use the seed names (Eva Nováková, Tomáš Svoboda, Anna Kowalska, Petr Dvořák, Marek Novák, Ola Wiśniewska) and the seed numbers, so diacritics are exercised.
+- All time-dependent states use a **fixed clock**: `TimeProvider now="2026-12-20T10:00:00+01:00"`, `timeZone="Europe/Prague"`, `locale="en-GB"`, and `live={false}`. Fixtures live in `showcase/fixtures.ts`; Ola's case reproduces the wireframe in section 2.3 (opened 09:49, 11 min at the fixed clock of 10:00, 0 calls in the case, the answered call 09:48 under the divider). They use the seed names (Eva Nováková, Tomáš Svoboda, Anna Kowalska, Petr Dvořák, Marek Novák, Ola Wiśniewska) and the seed numbers, so diacritics are exercised.
 - Sections:
   1. **Tokens:** swatches with hex and the computed ratio against their partner, the wait scale at 10, 29, 30, 119, 120 min, the type scale, spacing, radii, elevation, motion durations.
   2. **Base components:** every row of 4.1 with its states, keyboard focus forced with a `data-force-focus` attribute so it can be screenshotted.
@@ -495,13 +495,12 @@ Reopen has no dialog (build task section 7 describes it as an action; 2.2.4 foll
 - **Utility classes in screens are allowed** (orchestrator decision), but only token-based ones. The foundation's lint forbids `style=` and arbitrary values (`[...]`) in `apps/**`. Each app's own CSS entry adds a `@source` line for its own source, so its utilities are generated. The package still exports `PageShell`, `Stack`, `Cluster` and `SectionHeading` so common layout needs no classes.
 - **Client and server components:** files that use Radix, state, effects or handlers start with `"use client"`: `Dialog`, `Select`, `Tooltip`, `Toast`, the four dialogs, `WaitTime`, `CaseRow`, `CaseBox`, `Button`, `TimeProvider`, `LinkProvider`. Pure display pieces (`Badge`, `Skeleton`, `EmptyState`, `SectionHeading`, `PageHeader`, `Stack`, `Cluster`) have no directive. The barrel `index.ts` has none.
 - **Time and hydration:** time-formatting components read `now`, `locale` and `timeZone` from `TimeProvider`. `apps/web` passes the server's clock and `APP_TIME_ZONE` (contract default `Europe/Prague`), and `en-GB`. Formatting uses `Intl.DateTimeFormat` with the given zone, so server and browser agree.
-- **Scripts in `packages/ui/package.json`:** `showcase`, `showcase:build`, `showcase:shots`, `typecheck`, `lint`, `test` (Vitest: unit tests and the two checks), `test:a11y` (Playwright with axe, and the other e2e criteria, against the built showcase).
+- **Scripts in `packages/ui/package.json`:** `showcase`, `showcase:build`, `showcase:shots`, `typecheck`, `test` (Vitest: unit tests and the two checks), `test:a11y` (Playwright with axe, and the other e2e criteria, against the built showcase).
 - **Dev dependencies local to the package:** vite, `@vitejs/plugin-react`, vitest, `@testing-library/react`, `@playwright/test`, `@axe-core/playwright`, `@tailwindcss/vite`.
-- **Standalone in wave 0.** This task changes only `packages/ui/`. There is no root `package.json` on `main` yet, so the package works on its own: dependencies are installed with `npm install` inside `packages/ui`, and all scripts run from there (`npm run showcase`, `npm run test`, `npm run test:a11y`). The lockfile that `npm install` writes inside `packages/ui` is not committed (git-ignored in that folder) so it cannot collide with the root lockfile.
+- **Root workspace.** Once the foundation was on `main`, this pull request also did the root work the orchestrator authorised: it adds `package-lock.json` entries by running `npm install` at the root, the root scripts `showcase` and `test:a11y` (pointing at `-w @jstalk/ui`) with their `AGENTS.md` rows, and drops the package's own lint and prettier config, because the root ESLint and Prettier now cover `packages/ui`. The package has no `lint` script of its own. Its dependency versions match the other workspaces (Vite 8, Vitest 5, plugin-react 6).
 - **Hand-offs by owner** (the design agent edits none of these):
   - **Foundation (step 1):** `transpilePackages: ['@jstalk/ui']` in `next.config`; the Tailwind PostCSS setup in `apps/web` and `@tailwindcss/vite` in `apps/control-center`; the ESLint rule forbidding `style=` and arbitrary values (`[...]`) in `apps/**`.
   - **2.2.1 and 2.3:** add `@jstalk/ui` as a dependency, import `@jstalk/ui/styles.css` in the app root, add the app's `@source` lines so Tailwind scans the app's own source and `packages/ui`, and render `TimeProvider` and `LinkProvider` (2.2.1 checks the Next.js wiring). A Server Component cannot pass Next's `Link` function to a client context, so 2.2.1 wraps it in its own small client component (`'use client'`) that renders `LinkProvider` with it.
-  - **Orchestrator, one pull request after the foundation and 1D both merge (contract section 5):** regenerate the root `package-lock.json` with `npm install`, add the root `showcase` and `test:a11y` scripts, and add their `AGENTS.md` commands table rows. Neither the foundation nor 1D creates these.
   - **2.4.3 (CI):** run the package's `test` and `test:a11y` scripts (needs Playwright browsers installed).
 
 ---

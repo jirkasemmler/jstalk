@@ -1,0 +1,6 @@
+node_modules
+dist
+showcase/dist
+test-results
+playwright-report
+smoke/dist

@@ -1,0 +1,109 @@
+/*
+ * Design tokens for JSTalk. The only file in the package that may contain raw
+ * colour values (checked by scripts/check-source.mjs). See docs/specs/1D-design-system.md.
+ */
+@theme static {
+  --color-*: initial;
+
+  /* Surfaces */
+  --color-surface-canvas: #f4f6f8;
+  --color-surface-raised: #ffffff;
+  --color-surface-sunken: #e8ecf0;
+  --color-surface-hover: #eef3f6;
+  --color-surface-selected: #ddeef1;
+  --color-surface-inverse: #16202b;
+
+  /* Text */
+  --color-text-primary: #16202b;
+  --color-text-secondary: #44525f;
+  --color-text-muted: #5c6b7a;
+  --color-text-on-accent: #ffffff;
+  --color-text-inverse: #e6ecf1;
+  --color-text-inverse-muted: #a9b6c3;
+
+  /* Lines */
+  --color-border-subtle: #d3dae1;
+  --color-border-strong: #7a8896;
+
+  /* Action and focus */
+  --color-accent: #0e5a6b;
+  --color-accent-hover: #0a4757;
+  --color-focus-ring: #0a4fb3;
+  --color-focus-ring-inverse: #9cc9ff;
+
+  /* Wait-time scale: the only place red and amber exist */
+  --color-wait-neutral-bar: #6b7b8c;
+  --color-wait-warning-bg: #ffefc2;
+  --color-wait-warning-text: #6b4200;
+  --color-wait-warning-bar: #b37000;
+  --color-wait-urgent-solid: #b3202a;
+  --color-wait-urgent-tint: #fbe1e3;
+  --color-wait-urgent-tint-text: #8f1420;
+
+  /* Call types (always shown with an icon and a word) */
+  --color-call-answered: #2d6a4f;
+  --color-call-answered-bg: #e1f0e8;
+  --color-call-missed: #5b3f8c;
+  --color-call-missed-bg: #ece6f6;
+  --color-call-voicemail: #3f5568;
+  --color-call-voicemail-bg: #e3e9ef;
+
+  /* Demo vocabulary (control center only) */
+  --color-demo-hatch: #c9d1d9;
+  --color-demo-bg: #eef1f4;
+
+  /* Overlay */
+  --color-scrim: rgb(22 32 43 / 0.45);
+
+  /* Type */
+  --font-sans: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --text-*: initial;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.125rem;
+  --text-base: 0.9375rem;
+  --text-base--line-height: 1.375rem;
+  --text-md: 1.0625rem;
+  --text-md--line-height: 1.5rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.75rem;
+  --text-xl--line-height: 2rem;
+  --text-wait: 1.25rem;
+  --text-wait--line-height: 1.5rem;
+  --text-wait-lg: 2rem;
+  --text-wait-lg--line-height: 2.25rem;
+
+  /* Space, radii, elevation */
+  --spacing: 0.25rem;
+  --radius-*: initial;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --shadow-*: initial;
+  --shadow-elev-1: 0 1px 2px rgb(22 32 43 / 0.08), 0 4px 12px rgb(22 32 43 / 0.1);
+  --shadow-elev-2: 0 12px 40px rgb(22 32 43 / 0.2);
+
+  /* Container sizes drive layout, so framed screens match real windows */
+  --container-wide: 75rem;
+  --container-prose: 68ch;
+}
+
+:root {
+  --duration-fast: 100ms;
+  --duration-base: 160ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gutter: 1.5rem;
+  --control-height: 2.25rem;
+  --row-height: 3.5rem;
+  --block-gap: 2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+  }
+}
