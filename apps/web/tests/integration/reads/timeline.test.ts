@@ -46,6 +46,24 @@ describe('timeline', () => {
       startedAt: openedAt - 1,
       operatorId: eva.id,
     });
+    const olderClosed = fixtures.event({
+      caseId: older,
+      type: 'closed',
+      createdAt: T0 - 4000,
+      operatorId: eva.id,
+    });
+    const closed = fixtures.event({
+      caseId: open,
+      type: 'closed',
+      createdAt: T0 + 500,
+      operatorId: eva.id,
+    });
+    const reopened = fixtures.event({
+      caseId: open,
+      type: 'reopened',
+      createdAt: T0 + 2000,
+      operatorId: eva.id,
+    });
     const body = await timeline(customerId);
     const section = (id: string) => body.items.find((i: { id: string }) => i.id === id).section;
     expect(body.openCaseId).toBe(open);
@@ -53,6 +71,9 @@ describe('timeline', () => {
     expect(section(exact)).toBe('open_case');
     expect(section(before)).toBe('earlier');
     expect(section(olderCall)).toBe('earlier');
+    expect(section(olderClosed)).toBe('earlier');
+    expect(section(closed)).toBe('open_case');
+    expect(section(reopened)).toBe('open_case');
   });
 
   it('AC17 · no open case: everything is earlier', async () => {

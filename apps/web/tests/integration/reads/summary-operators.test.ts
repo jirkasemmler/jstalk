@@ -107,6 +107,10 @@ describe('summary', () => {
 describe('operators', () => {
   beforeAll(async () => {
     await fixtures.operator('Adam Malý');
+    await fixtures.operator('Tomáš Svoboda');
+    await fixtures.operator('šárka Černá');
+    await fixtures.operator('Čeněk Dvořák');
+    await fixtures.operator('zdeněk Žák');
   });
 
   it('AC19 · sorted, id and name only, session or key', async () => {
@@ -115,8 +119,15 @@ describe('operators', () => {
       expect(response.status).toBe(200);
       const { operators } = await response.json();
       const names = operators.map((o: { name: string }) => o.name);
-      expect(names).toEqual([...names].sort((a: string, b: string) => a.localeCompare(b, 'en')));
-      expect(names).toEqual(expect.arrayContaining(['Adam Malý', 'Eva Nováková']));
+      // Czech order: C < Č < S < Š < T < Z < Ž, and case does not matter.
+      expect(names).toEqual([
+        'Adam Malý',
+        'Čeněk Dvořák',
+        'Eva Nováková',
+        'šárka Černá',
+        'Tomáš Svoboda',
+        'zdeněk Žák',
+      ]);
       for (const o of operators) expect(Object.keys(o).sort()).toEqual(['id', 'name']);
     }
   });
