@@ -188,3 +188,7 @@ This reverses the "every call is a case" decision from PRD 0.16.
 ## 25. No business-increase estimate · 20 December 2026
 
 [PRD 0.18](PRD/PRD.md) now says explicitly why we don't model how much more business the product brings: without real store data, any number would be a wild guess. We rely instead on how the market sees companies known for excellent customer service, such as Rohlík, Alza and Prusa Research, which are also seen as commercially successful.
+
+## 26. Breadboard and fat-marker sketches · 20 December 2026
+
+Instead of a formal specification, we shaped the main flows in the Shape Up way. The [breadboard](PRD/breadboard.md) shows the places, what an operator can do there, and where each action leads, as a Mermaid diagram. The [fat-marker sketches](PRD/sketches.md) show the rough layout of the work list, the customer timeline, closing a case and the demo control center. A voicemail behaves like a missed call. The work list shows unowned, my and colleagues' waiting customers under a "call log vs. reality" strip.
