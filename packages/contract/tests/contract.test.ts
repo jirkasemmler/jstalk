@@ -80,6 +80,17 @@ describe('OpenAPI document', () => {
     expect(serializeOpenApiDocument()).toBe(serializeOpenApiDocument());
   });
 
+  it('lists 400 validation_error on every endpoint that takes a body', () => {
+    const doc = generateOpenApiDocument();
+    for (const item of Object.values(doc.paths ?? {})) {
+      for (const op of Object.values(
+        item as Record<string, { requestBody?: unknown; responses: object }>,
+      )) {
+        if (op.requestBody) expect(Object.keys(op.responses)).toContain('400');
+      }
+    }
+  });
+
   it('has the 13 operations, no 501 and OpenAPI 3.1', () => {
     const doc = generateOpenApiDocument();
     expect(doc.openapi).toMatch(/^3\.1/);

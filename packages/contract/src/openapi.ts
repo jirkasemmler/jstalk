@@ -182,7 +182,7 @@ register({
   body: EmptyRequestSchema,
   bodyRequired: false,
   success: { status: 200, schema: CaseResponseSchema, description: 'The case, now owned' },
-  errors: [401, 404, 409],
+  errors: [400, 401, 404, 409],
 });
 register({
   method: 'post',
@@ -239,7 +239,7 @@ register({
   body: EmptyRequestSchema,
   bodyRequired: false,
   success: { status: 200, schema: CaseResponseSchema, description: 'The reopened case' },
-  errors: [401, 404, 409],
+  errors: [400, 401, 404, 409],
 });
 register({
   method: 'get',
