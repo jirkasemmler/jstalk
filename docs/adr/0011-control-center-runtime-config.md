@@ -1,4 +1,4 @@
-# 0010 · Control center reads its API URL and key at container start
+# 0011 · Control center reads its API URL and key at container start
 
 Status: accepted · Date: 2026-12-21
 
