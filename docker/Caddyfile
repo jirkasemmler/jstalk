@@ -1,0 +1,8 @@
+# Reverse proxy for both apps. PUBLIC_SCHEME is http locally and https on the VM.
+{$PUBLIC_SCHEME}://{$DOMAIN} {
+	reverse_proxy web:3000
+}
+
+{$PUBLIC_SCHEME}://control.{$DOMAIN} {
+	reverse_proxy control-center:8080
+}
