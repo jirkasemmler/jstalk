@@ -2,23 +2,23 @@
 
 Live progress of the build. Only the orchestrator edits this file, right after each event, in its main checkout, so you can watch it change. It's committed at each checkpoint. Legend per task: **spec** written · **spec ok** reviewed · **code** pull request open · **review ok** · **merged**.
 
-Status: before code · Last update: 23:26
+Status: checkpoint 1, waiting for Jiri · Last update: 23:41
 
 ## Before code
 
 - [x] Frontend-design skill installed
 - [x] Initial ADRs written (7)
-- [ ] Contract spec written
-- [ ] Contract spec reviewed
-- [ ] Design token plan reviewed
+- [x] Contract spec written
+- [x] Contract spec reviewed
+- [x] Design token plan reviewed
 - [ ] **Checkpoint 1: Jiri approved specs and token plan**
 
 ## Step 1 · Foundation and design system
 
 | Task | spec | spec ok | code | review ok | merged |
 | --- | --- | --- | --- | --- | --- |
-| 1 Foundation | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 1D Design system | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 1 Foundation | [x] | [x] | [ ] | [ ] | [ ] |
+| 1D Design system | [x] | [x] | [ ] | [ ] | [ ] |
 
 ## Step 2 · Work tree
 
@@ -54,8 +54,17 @@ Status: before code · Last update: 23:26
 
 Newest first, one line per event: time, task, what happened, link.
 
+- 23:41 · checkpoint 1 · reached, waiting for Jiri's approval of contract spec and token plan
+- 23:41 · 1D design · token plan approved by reviewer after 3 rounds
+- 23:40 · 1D design · re-review: all 8 majors resolved, 2 small ones left (text limits from contract, Ola timeline wireframe); sent back
+- 23:39 · 1D design · token plan revised (allowedActions, contract types, live WaitTime, testable criteria, standalone package); re-review dispatched
+- 23:39 · 1 contract · spec approved by reviewer after 3 rounds
+- 23:37 · 1 contract · spec revised (draft 2: seq ordering, allowedActions R27, TEXT_LIMITS, lint rule, ownership table); re-review dispatched
+- 23:35 · 1D design · review: direction approved, changes needed (8 major: fit with contract, allowed actions, live wait ticking, testable criteria); sent back to designer, contract gets allowedActions
+- 23:33 · 1 contract · review: changes needed (7 major: timeline tie-break, promise on unowned case, test ownership, mock reachability, file ownership gaps); sent back to spec-writer
+- 23:30 · 1D design · token plan written: `docs/specs/1D-design-system.md` (petrol action colour, red only for long waits, Atkinson Hyperlegible Next + Bricolage Grotesque); reviewer dispatched
+- 23:29 · 1 contract · spec written: `docs/specs/1-contract.md` (Drizzle, `packages/contract`, rules R1–R32, 14 open questions); reviewer dispatched
 - 23:26 · ADRs · seven initial ADRs written in `docs/adr/` (0001–0007), index in `docs/README.md`
 - 23:26 · 1 contract · spec-writer dispatched for `docs/specs/1-contract.md`
 - 23:26 · 1D design · designer dispatched for the token plan `docs/specs/1D-design-system.md`
-
 - 23:22 · orchestrator · build started, frontend-design skill verified in `.claude/skills/frontend-design/`
