@@ -169,3 +169,7 @@ The analysis ends with an alignment check against PRD 0.16. Two PRD claims need 
 The README's CloudTalk row now says CloudTalk has Automatic Callback but does not track whether the customer was answered.
 
 This commit also includes the uncommitted history from entries 16 to 21, the earlier reviews by Vibe and Grok, and the research prompt moved into `research/`.
+
+## 24. Second Codex review of PRD 0.17 · 20 December 2026
+
+The [second review](research/codex/prd-oponentura-2.md) challenges the proposed advantage over an Aircall conversation left open until the customer gets an answer. It proposes a narrower CloudTalk feature for the moment a missed caller gets through. The proposal is open for discussion. The PRD remains unchanged.
