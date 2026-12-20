@@ -107,16 +107,6 @@ export function apiRoute<
   };
 }
 
-/** A route not built yet: authenticates, then answers `501 not_implemented`. */
-export function stubRoute(options: { auth: 'session' | 'sessionOrApiKey'; cors?: boolean }) {
-  return apiRoute({
-    ...options,
-    handler: () => {
-      throw new ApiError('not_implemented', 'This endpoint is not implemented yet.');
-    },
-  });
-}
-
 export function json(body: unknown, status = 200): Response {
   return Response.json(body, { status });
 }
