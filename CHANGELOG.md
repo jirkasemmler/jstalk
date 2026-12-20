@@ -79,3 +79,15 @@ We switched the project conversation to English and translated the PRD into Engl
 ## 15. Link related cases in the staff workspace · 19 December 2026
 
 [PRD 0.12](PRD/PRD.md) adds explicit links between cases alongside phone-number lookup. Staff can review related history from either case while each retains its own owner, status and timeline. Customer accounts, logins and a support portal are outside the scope.
+
+## 22. Competitor analysis of missed-call handling · 20 December 2026
+
+The [competitor analysis](research/competitors-missed-calls.md) compares how CloudTalk and its competitors make sure a caller eventually gets an answer. We tested CloudTalk (demo), Aircall (trial) and Quo (trial) hands-on with calls from a mobile. Dialpad, JustCall, RingCentral and Zoom Phone come from documentation only.
+- CloudTalk keeps each missed call as a separate row. An answered call from the same number resolves the older missed call automatically, even after 18 seconds.
+- Aircall and Quo already group repeat calls into one conversation per customer. Aircall has one owner per conversation, Quo has a shared inbox.
+- In all three, "done" is a click, a callback or any answered call. None checks whether the customer got an answer.
+- Our differentiators are "done = the customer got an answer" and "who is waiting and for how long". Grouping by customer is a necessary base, and "no setup" is a principle.
+
+The analysis ends with an alignment check against PRD 0.16. Two PRD claims need correcting: the unanswered-callback claim about CloudTalk is unverified, and "three calls appear as three rows" holds for CloudTalk only. The overview should be framed as the operator's work list so it does not clash with the "team lead monitoring" no-go. The PRD is unchanged.
+
+**Resume here:** apply the alignment notes to the PRD and fix the README competitor table.
