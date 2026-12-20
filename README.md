@@ -14,3 +14,25 @@ Based on vendors' public documentation and the hands-on [competitor analysis](pr
 | **Quo (formerly OpenPhone)** | Automatic SMS replies to missed calls and voicemails, plus Sona, an AI receptionist. [Missed call service](https://www.quo.com/features/missed-call-service)                                                                                                               |
 
 **The gap:** all of them react to the missed call itself, with a callback, an SMS or AI. None of them tracks whether the customer actually got an answer to the question they called about.
+
+## Run it locally
+
+Needs Node 22 or newer (`.nvmrc` says 24). No `.env` file is needed; `.env.example` lists the variables and their development defaults.
+
+```bash
+npm install
+npm run dev
+```
+
+This applies the migrations, loads the demo data when the database is empty, and starts the operator app on <http://localhost:3000> and the control center on <http://localhost:5173>. The API documentation is at <http://localhost:3000/api/docs>.
+
+**Demo operators** (created by the seed):
+
+| Name           | Email              | Password          |
+| -------------- | ------------------ | ----------------- |
+| Eva Nováková   | `eva@jstalk.test`   | `eva-demo-2026`   |
+| Tomáš Svoboda  | `tomas@jstalk.test` | `tomas-demo-2026` |
+
+The seed is relative to the time of the first start and never runs again on a non-empty database, so waits keep growing and "today" empties out on an old database. For fresh demo data, delete `apps/web/data/` and start again.
+
+To build the UI without the backend, run `npm run mock` (Prism, port 4010) and start the web app with `API_MOCK_URL=http://localhost:4010`. Sign-in stays real; `/api/v1` is answered from the examples in `openapi.json`.

@@ -19,6 +19,8 @@ JSTalk answers one question for the support operators of a small online store: *
 | [0005](adr/0005-control-center-separate-app.md) | Control center as a separate app on a subdomain with an API key |
 | [0006](adr/0006-compute-engine-vm.md) | Compute Engine VM instead of Cloud Run |
 | [0007](adr/0007-integration-and-e2e-tests.md) | Integration and end-to-end tests over many unit tests |
+| [0008](adr/0008-drizzle-ids-seq-time.md) | Drizzle on SQLite, ids, sequence numbers and time |
+| [0009](adr/0009-contract-package.md) | `packages/contract` holds the API contract |
 
 ## API
 

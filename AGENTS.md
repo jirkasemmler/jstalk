@@ -30,6 +30,10 @@ The foundation step defines these as npm scripts in the root `package.json`. Kee
 | `npm run test` | Unit and integration tests (Vitest) |
 | `npm run test:e2e` | Playwright end-to-end tests |
 | `npm run openapi` | Generate `openapi.json` from the Zod schemas |
+| `npm run openapi:check` | Fail when `openapi.json` differs from the Zod schemas (CI) |
+| `npm run mock` | Prism mock server from `openapi.json` on port 4010 |
+| `npm run db:migrate` | Apply Drizzle migrations to `DATABASE_PATH` |
+| `npm run db:seed` | Load the demo data if the database is empty |
 | `docker compose up` | Run the production images locally |
 
 ## Rules for all agents
