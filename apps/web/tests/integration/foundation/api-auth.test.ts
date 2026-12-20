@@ -172,6 +172,21 @@ describe('the shared route wrapper', () => {
     expect((await call(route, { method: 'POST', body: '{"text":"x"}', id: 'a' })).status).toBe(400);
   });
 
+  it('answers validation_error for a repeated query key', async () => {
+    const response = await route(
+      new Request('http://localhost:3000/x?n=2&n=3', {
+        method: 'POST',
+        body: '{"text":"hi"}',
+        headers: { cookie, 'content-type': 'application/json' },
+      }),
+      { params: Promise.resolve({ id: 'abc' }) } as never,
+    );
+    expect(response.status).toBe(400);
+    const body = await response.json();
+    expect(body.error.code).toBe('validation_error');
+    expect(body.error.details.issues[0].path).toEqual(['n']);
+  });
+
   it('answers invalid_json', async () => {
     const response = await call(route, { method: 'POST', body: '{nope' });
     expect(response.status).toBe(400);

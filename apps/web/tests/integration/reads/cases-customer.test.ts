@@ -60,11 +60,14 @@ describe('work list', () => {
     });
   });
 
-  it.each(['?owner=all', '?owner='])('AC7 · %s is a validation error', async (q) => {
-    const response = await get(`/api/v1/cases${q}`);
-    expect(response.status).toBe(400);
-    expect((await response.json()).error.code).toBe('validation_error');
-  });
+  it.each(['?owner=all', '?owner=', '?owner=me&owner=none'])(
+    'AC7 · %s is a validation error',
+    async (q) => {
+      const response = await get(`/api/v1/cases${q}`);
+      expect(response.status).toBe(400);
+      expect((await response.json()).error.code).toBe('validation_error');
+    },
+  );
 });
 
 describe('customer', () => {

@@ -74,7 +74,12 @@ export function apiRoute<
       }
       let query: unknown;
       if (options.query) {
-        const raw = Object.fromEntries(new URL(request.url).searchParams);
+        // A repeated key becomes an array, so the schema rejects it instead of keeping one value.
+        const raw: Record<string, string | string[]> = {};
+        for (const [key, value] of new URL(request.url).searchParams) {
+          const seen = raw[key];
+          raw[key] = seen === undefined ? value : [...[seen].flat(), value];
+        }
         const parsed = options.query.safeParse(raw);
         if (!parsed.success) throw validationError('query', parsed.error);
         query = parsed.data;
