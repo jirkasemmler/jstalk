@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   ErrorResponseExample,
@@ -7,6 +8,7 @@ import {
   PromiseRequestSchema,
   CloseRequestSchema,
   RecordCallRequestSchema,
+  CONTRACT_VERSION,
   TEXT_LIMITS,
   generateOpenApiDocument,
   schemaExamples,
@@ -68,6 +70,12 @@ describe('AC23 · text limits', () => {
 });
 
 describe('OpenAPI document', () => {
+  it('takes its version from package.json', () => {
+    const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+    expect(CONTRACT_VERSION).toBe(pkg.version);
+    expect(generateOpenApiDocument().info.version).toBe(pkg.version);
+  });
+
   it('is deterministic', () => {
     expect(serializeOpenApiDocument()).toBe(serializeOpenApiDocument());
   });

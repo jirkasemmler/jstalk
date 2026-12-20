@@ -3,8 +3,8 @@ import {
   OpenApiGeneratorV31,
   type RouteConfig,
 } from '@asteasolutions/zod-to-openapi';
-import pkg from '../package.json';
-import { ErrorResponseSchema } from './errors';
+import { CONTRACT_VERSION } from './version';
+import { ErrorResponseSchema, type ErrorCode, type ErrorResponse } from './errors';
 import {
   CaseResponseSchema,
   CasesQuerySchema,
@@ -50,6 +50,18 @@ const errorDescriptions: Record<number, string> = {
   422: 'The request is well formed but cannot be applied',
 };
 
+const errorExamples: Record<number, ErrorResponse> = {
+  400: errorExample('validation_error', 'The body is not valid.'),
+  401: errorExample('unauthenticated', 'Sign in to use this endpoint.'),
+  404: errorExample('not_found', 'Not found.'),
+  409: errorExample('case_closed', 'The case is closed.'),
+  422: errorExample('unknown_operator', 'No operator with this id.'),
+};
+
+function errorExample(code: ErrorCode, message: string): ErrorResponse {
+  return { error: { code, message, details: {} } };
+}
+
 type Method = 'get' | 'post';
 
 interface OperationSpec {
@@ -88,7 +100,9 @@ function register(spec: OperationSpec) {
   for (const status of spec.errors) {
     responses[status] = {
       description: errorDescriptions[status] ?? 'Error',
-      content: { 'application/json': { schema: ErrorResponseSchema } },
+      content: {
+        'application/json': { schema: ErrorResponseSchema, example: errorExamples[status] },
+      },
     };
   }
 
@@ -253,7 +267,7 @@ export function generateOpenApiDocument() {
     openapi: '3.1.0',
     info: {
       title: 'JSTalk API',
-      version: pkg.version,
+      version: CONTRACT_VERSION,
       description: 'Who called us and is still waiting for an answer?',
     },
     servers: [{ url: '/' }],
