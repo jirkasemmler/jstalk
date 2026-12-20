@@ -1,8 +1,9 @@
-import { and, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 import type { AllowedActions, CaseDetail, CasePromise, OperatorRef } from '@jstalk/contract';
 import type { Db } from '../db/client';
 import * as schema from '../db/schema';
 import type { Tx } from '../db/sequence';
+import { findOpenCase } from '../case-core/cases';
 import { ApiError } from '../http/errors';
 
 /** A database or a transaction handle, so the queries also run inside a write. */
@@ -56,16 +57,6 @@ export function findLastClosedCase(db: DbLike, customerId: string): schema.CaseR
       )
       .orderBy(desc(schema.cases.closedAt), desc(schema.cases.id))
       .limit(1)
-      .get() ?? null
-  );
-}
-
-export function findOpenCase(db: DbLike, customerId: string): schema.CaseRow | null {
-  return (
-    db
-      .select()
-      .from(schema.cases)
-      .where(and(eq(schema.cases.customerId, customerId), isNull(schema.cases.closedAt)))
       .get() ?? null
   );
 }

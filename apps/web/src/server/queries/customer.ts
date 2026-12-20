@@ -3,7 +3,8 @@ import type { CustomerResponse } from '@jstalk/contract';
 import type { Db } from '../db/client';
 import * as schema from '../db/schema';
 import { ApiError } from '../http/errors';
-import { detailOfRow, findLastClosedCase, findOpenCase } from './case-detail';
+import { findOpenCase } from '../case-core/cases';
+import { detailOfRow, findLastClosedCase } from './case-detail';
 
 export function loadCustomer(db: Db, customerId: string): CustomerResponse {
   const customer = db

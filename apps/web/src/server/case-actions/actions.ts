@@ -1,11 +1,11 @@
 import { and, eq, isNull } from 'drizzle-orm';
 import type { CaseResponse } from '@jstalk/contract';
-import { appendCaseEvent, isOpenCaseConflict, openCase } from '@/server/case-core';
+import { appendCaseEvent, findOpenCase, isOpenCaseConflict, openCase } from '@/server/case-core';
 import type { Db } from '@/server/db/client';
 import { cases, customers, user, type CaseRow } from '@/server/db/schema';
 import { writeTransaction, type Tx } from '@/server/db/sequence';
 import { ApiError } from '@/server/http/errors';
-import { findLastClosedCase, findOpenCase, loadCaseDetail } from '@/server/queries/case-detail';
+import { findLastClosedCase, loadCaseDetail } from '@/server/queries/case-detail';
 
 /** The signed-in operator who acts. */
 export interface ActingOperator {

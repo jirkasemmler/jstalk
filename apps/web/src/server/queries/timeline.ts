@@ -3,7 +3,8 @@ import type { TimelineItem, TimelineResponse } from '@jstalk/contract';
 import type { Db } from '../db/client';
 import * as schema from '../db/schema';
 import { ApiError } from '../http/errors';
-import { findOpenCase, isoOf, operatorRefs } from './case-detail';
+import { findOpenCase } from '../case-core/cases';
+import { isoOf, operatorRefs } from './case-detail';
 
 /** R24 and R25 · The customer's calls and case events, newest first, split at the open case. */
 export function loadTimeline(db: Db, customerId: string): TimelineResponse {

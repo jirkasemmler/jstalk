@@ -1,6 +1,7 @@
 import { and, eq, isNull } from 'drizzle-orm';
 import { newId } from '@/server/db/ids';
 import { caseEvents, cases, customers, type CaseEventRow, type CaseRow } from '@/server/db/schema';
+import type { Db } from '@/server/db/client';
 import { nextSeq, type Tx } from '@/server/db/sequence';
 
 /** R1 · Finds a customer by normalised number, or creates it on first sight. */
@@ -12,10 +13,10 @@ export function findOrCreateCustomer(tx: Tx, phoneNumber: string, now: number) {
   return row;
 }
 
-/** The customer's case with `closedAt` null, or null. */
-export function findOpenCase(tx: Tx, customerId: string): CaseRow | null {
+/** The customer's case with `closedAt` null, or null. Runs on the database or in a transaction. */
+export function findOpenCase(db: Db | Tx, customerId: string): CaseRow | null {
   return (
-    tx
+    db
       .select()
       .from(cases)
       .where(and(eq(cases.customerId, customerId), isNull(cases.closedAt)))
