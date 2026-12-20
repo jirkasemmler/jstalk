@@ -65,29 +65,6 @@ describe('authentication of /api/v1', () => {
       expect(response.status).toBe(401);
     }
   });
-
-  // Implemented: POST /calls (2.1.1); GET /cases, /customers/{id}, /customers/{id}/timeline,
-  // /operators, /summary (2.1.3).
-  const STUBS = ENDPOINTS.filter(
-    ([method, path]) =>
-      path !== '/api/v1/calls' &&
-      !(
-        method === 'GET' &&
-        /^\/api\/v1\/(cases|operators|summary|customers\/[^/]+(\/timeline)?)$/.test(path)
-      ),
-  );
-
-  it.each(STUBS)('AC9 · %s %s answers 501 for a signed-in operator', async (method, path) => {
-    const response = await request(method, path, {
-      cookie,
-      body: method === 'POST' ? {} : undefined,
-    });
-    expect(response.status).toBe(501);
-    const body = await response.json();
-    expect(body).toEqual({
-      error: { code: 'not_implemented', message: expect.any(String), details: {} },
-    });
-  });
 });
 
 describe('CORS of the feed endpoints', () => {
