@@ -1,4 +1,4 @@
-# NNNN · Design system as a source-only workspace package
+# 0010 · Design system as a source-only workspace package
 
 Status: accepted · Date: 2026-12-21
 
