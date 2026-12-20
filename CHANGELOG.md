@@ -173,3 +173,14 @@ This commit also includes the uncommitted history from entries 16 to 21, the ear
 ## 24. Second Codex review of PRD 0.17 · 20 December 2026
 
 The [second review](research/codex/prd-oponentura-2.md) challenges the proposed advantage over an Aircall conversation left open until the customer gets an answer. It proposes a narrower CloudTalk feature for the moment a missed caller gets through. The proposal is open for discussion. The PRD remains unchanged.
+
+## 24. A case means a waiting customer · 20 December 2026
+
+The second-round reviews by [Codex](research/codex/prd-oponentura-2.md) and [Grok](research/grok/prd-oponentura-2.md) both recommended changing the slice, not killing it. Most of their points belong to the specification. We kept the slice and changed its model in [PRD 0.18](PRD/PRD.md):
+- The prototype stays a standalone tool on top of a simulated call log, with operator accounts provided by the framework's built-in authentication. Building inside the CloudTalk platform is a promising idea for the future, but a no-go for this assignment.
+- Every call lands on the customer's timeline, including calls solved on the first touch. The timeline is the main view.
+- A case means a waiting customer. It opens only on a missed call or an operator's promise, with at most one open case per customer. Repeat calls join it.
+- A conversation does not close a case. Closing is the operator's action, confirming the customer got an answer.
+- The CloudTalk claim now states only what we observed: an 18-second answered call resolved an earlier miss.
+
+This reverses the "every call is a case" decision from PRD 0.16.
