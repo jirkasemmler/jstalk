@@ -1,0 +1,35 @@
+{
+  "name": "jstalk",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run db:migrate && npm run db:seed && concurrently -k -n web,cc -c blue,magenta \"npm run dev -w @jstalk/web\" \"npm run dev -w @jstalk/control-center\"",
+    "lint": "eslint . && prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "npm run test:e2e -w @jstalk/web",
+    "openapi": "npm run openapi -w @jstalk/contract",
+    "openapi:check": "npm run openapi:check -w @jstalk/contract",
+    "mock": "prism mock openapi.json --port 4010",
+    "db:migrate": "npm run db:migrate -w @jstalk/web",
+    "db:seed": "npm run db:seed -w @jstalk/web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@stoplight/prism-cli": "^5.16.0",
+    "concurrently": "^10.1.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.5.3",
+    "prettier": "^3.10.0",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.56.0"
+  }
+}

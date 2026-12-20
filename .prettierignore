@@ -1,0 +1,16 @@
+node_modules
+.next
+dist
+coverage
+data
+package-lock.json
+openapi.json
+**/migrations
+playwright-report
+test-results
+# Documents and agent setup are not code
+docs
+product
+.claude
+.obsidian
+*.md
