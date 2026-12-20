@@ -80,6 +80,73 @@ We switched the project conversation to English and translated the PRD into Engl
 
 [PRD 0.12](PRD/PRD.md) adds explicit links between cases alongside phone-number lookup. Staff can review related history from either case while each retains its own owner, status and timeline. Customer accounts, logins and a support portal are outside the scope.
 
+## 16. Handoff · 19 December 2026
+
+**Current stage:** Product discovery is complete. [PRD 0.12](PRD/PRD.md) is the working English Shape Up pitch. The [hack-prd](https://github.com/jirkasemmler/prd-vibe-kit/blob/main/.claude/commands/hack-prd.md) discussion has reached the data model. Implementation has not started.
+
+| Area | Handoff |
+| --- | --- |
+| Target | A small furniture e-commerce team needs to keep track of unanswered purchase questions after missed calls. The demo should show one case from first contact through resolution. |
+| Agreed scope | Every new need opens a case, including a missed call without voicemail. Each open case has one owner, a next action and a deadline. Calls, transcripts and other events preserve context. Staff decide what to do next. |
+| Latest decision | Keep contact details on cases. Use phone numbers for lookup and explicit links between related cases. Each case retains its own history. No customer accounts or portal. |
+| Demo | A presenter or evaluator can simulate realistic cases through a mock control center. Its design is open. Live telephony, AI answering, automated outreach and additional channels are out of scope. |
+| Resume here | Decide whether staff can maintain a short, editable description of the current customer need alongside individual call transcripts. Then review a minimal model for team members, cases, events, transcripts and case links. The schema and technical stack are still open. |
+| Documentation | Continue in English, one decision at a time. Keep the PRD concise. Reserve detailed routing, matching and handoff rules for implementation analysis. Update this log as decisions change. |
+| Delivery | The [assignment](Product_Builder_Assignment_December_2026.pdf) allows about four hours overall. Remaining deliverables include a working UI, one-command setup, a public repository, a one-page README covering three competitors, scope and metrics, an AI-use note, time spent and a product demo. |
+
+## 17. PRD review and grill-me pass · 19 December 2026
+
+We reviewed [PRD 0.12](PRD/PRD.md) against the four researches and added an **Open TODOs** section listing the gaps to resolve before data modeling: personas, user stories, expected usage and performance, the current-need field, metrics, case type, overdue cases, the key assumption, scope cuts for the four-hour appetite and competitors.
+
+In the grill-me pass we decided on a single persona, the support operator. The team lead is out of scope for now. The main user story for the demo is written as a proposal.
+
+**Resume here:** confirm the main user story, then continue the grill-me pass one question at a time: expected usage and performance, solution edges, rabbit holes, no-gos and metrics.
+
+## 18. Close the PRD gaps · 19 December 2026
+
+In the grill-me pass we resolved most open TODOs in [PRD 0.13](PRD/PRD.md):
+- five user stories for the support operator
+- expected workload for the prototype
+- the main metric, average time to first response, with a filter for unanswered callback attempts
+- case types, pre-sale or existing order
+- the untested key assumption
+- value framed as customer experience, with Rohlík, Alza and Prusa Research as examples
+- unassigned missed-call cases taken with one click
+- scope cuts: no explicit case links, typed transcripts, and a new Version 2 chapter for speech-to-text
+- assignment and scheduling as a rabbit hole
+- competitors moved out of the PRD into the README
+
+**Resume here:** confirm the PRD is complete, then move to the data model and technical stack.
+
+## 19. Restructure and close the PRD gaps · 19 December 2026
+
+[PRD 0.15](PRD/PRD.md) moves the decisions from the TODO list into their chapters. It now has persona and user stories under Problem, workload under Appetite, and a new Metrics chapter. Each use case lists the stories it serves. The remaining gaps are resolved:
+- a call solved on the spot opens and closes a case
+- closing is the operator's judgement, can be reopened, and the outcome note is optional
+- a new seventh use case adds simple operator accounts: register, log in, log out and reset password
+- authentication scope is listed as a rabbit hole
+
+**Resume here:** independent review of the PRD by other agents, then data model and technical stack.
+
+## 20. Independent review of PRD 0.15 · 19 December 2026
+
+The [Codex review](research/codex/prd-oponentura.md) compares two cases with identical scores on all three proposed metrics. Only one customer received the promised answer. It flags four decisions for discussion before data modeling — what counts as an answer, how a customer promise survives rescheduling, how to capture an unknown need and who can see outstanding work. The review leaves the PRD unchanged.
+
+## 21. Re-anchor on missed calls · 20 December 2026
+
+The reviews by [Vibe](research/vibe/oponentura-prd.md), [Grok](research/grok/prd-oponentura.md) and [Codex](research/codex/prd-oponentura.md) raised three themes: metrics, too much detail for a PRD, and drift from the CloudTalk assignment towards a mini helpdesk. We addressed the drift first.
+
+[PRD 0.16](PRD/PRD.md) re-anchors the product as a thin layer on top of the call log: who called us and is still waiting for an answer.
+- A missed call never slips, and repeat calls join one waiting customer.
+- Every call is a case for the full history. A call solved on the spot closes automatically.
+- One operator owns an open case until the customer gets an answer.
+- The overview contrasts the call log with reality.
+- Case types, the lifecycle, detailed rules and metric formulas move to the specification. Metrics keep only their direction.
+- Version 2 adds an AI summary of the transcript next to speech-to-text.
+- Rabbit holes and no-gos have short notes explaining each chapter.
+
+**Resume here:** fix the CloudTalk row in the README (it does have Automatic Callback), then write the specification using the review points parked there.
+
 ## 22. Competitor analysis of missed-call handling · 20 December 2026
 
 The [competitor analysis](research/competitors-missed-calls.md) compares how CloudTalk and its competitors make sure a caller eventually gets an answer. We tested CloudTalk (demo), Aircall (trial) and Quo (trial) hands-on with calls from a mobile. Dialpad, JustCall, RingCentral and Zoom Phone come from documentation only.
@@ -91,3 +158,14 @@ The [competitor analysis](research/competitors-missed-calls.md) compares how Clo
 The analysis ends with an alignment check against PRD 0.16. Two PRD claims need correcting: the unanswered-callback claim about CloudTalk is unverified, and "three calls appear as three rows" holds for CloudTalk only. The overview should be framed as the operator's work list so it does not clash with the "team lead monitoring" no-go. The PRD is unchanged.
 
 **Resume here:** apply the alignment notes to the PRD and fix the README competitor table.
+
+## 23. Align PRD and README with the competitor analysis · 20 December 2026
+
+[PRD 0.17](PRD/PRD.md) applies the corrections from section 11 of the [competitor analysis](research/competitors-missed-calls.md):
+- The CloudTalk claim now states what we observed: a missed call counts as resolved after a callback or any answered call from the same number, however short, whether or not the customer got an answer.
+- "Three missed calls appear as three rows" is limited to CloudTalk and a plain call log. Aircall and Quo group calls per contact.
+- The overview is described as the operator's own work list, not a team lead's monitoring screen, so it fits the no-gos.
+
+The README's CloudTalk row now says CloudTalk has Automatic Callback but does not track whether the customer was answered.
+
+This commit also includes the uncommitted history from entries 16 to 21, the earlier reviews by Vibe and Grok, and the research prompt moved into `research/`.
