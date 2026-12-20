@@ -192,3 +192,11 @@ This reverses the "every call is a case" decision from PRD 0.16.
 ## 26. Breadboard and fat-marker sketches · 20 December 2026
 
 Instead of a formal specification, we shaped the main flows in the Shape Up way. The [breadboard](PRD/breadboard.md) shows the places, what an operator can do there, and where each action leads, as a Mermaid diagram. The [fat-marker sketches](PRD/sketches.md) show the rough layout of the work list, the customer timeline, closing a case and the demo control center. A voicemail behaves like a missed call. The work list shows unowned, my and colleagues' waiting customers under a "call log vs. reality" strip.
+
+## 27. Build task, agent setup and new folder layout · 20 December 2026
+
+We turned the PRD into a single [build task](PRD/build-task.md) that an AI orchestrator can build in one go. It fixes the decisions taken in the review: Next.js with Better Auth and SQLite, no password reset, seed data without a reset button, the call log vs. reality strip, and reopening the last closed case. It adds the operational parts: one Docker image per app on a GCP Compute Engine VM with Terraform and a deployment manual, GitHub Actions for checks before merge and deploy on merge, integration and end-to-end tests first, an API-first design with OpenAPI and Swagger, a separate control center app on a subdomain, a design system in code built first with Anthropic's frontend-design skill, specs before code, and architecture decision records as the final documentation.
+
+The build runs as a work tree of agents along a dependency graph: Opus orchestrates, writes specs and reviews in standalone sessions, Sonnet implements. The rules live in `AGENTS.md`, five skills and five agent definitions in `.claude/`. The [orchestrator prompt](PRD/orchestrator-prompt.md) starts the build, and [build progress](PRD/build-progress.md) shows it live.
+
+All discovery material (PRD, research, reviews, this changelog and the assignment) moved into `product/`, so it stays apart from the code.

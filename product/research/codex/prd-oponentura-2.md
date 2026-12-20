@@ -20,7 +20,7 @@ Codex · Round 2 · [PRD 0.17](../../PRD/PRD.md) · [Trial evidence](../competit
 
 > “The owner marks the customer as answered when they actually got their answer.” (§3)
 
-**Trial evidence, §§7–10, and inference.** Aircall grouped nine events and offered Assign and Close. Quo grouped repeat calls and offered Done and tasks. The [README](../../README.md) compares callbacks and automation, omitting this direct challenge. An Aircall team can agree to leave a conversation open until it delivers the answer. The trial never tested that practice. A native CloudTalk improvement is credible. A reason to maintain a separate tool is missing.
+**Trial evidence, §§7–10, and inference.** Aircall grouped nine events and offered Assign and Close. Quo grouped repeat calls and offered Done and tasks. The [README](../../../README.md) compares callbacks and automation, omitting this direct challenge. An Aircall team can agree to leave a conversation open until it delivers the answer. The trial never tested that practice. A native CloudTalk improvement is credible. A reason to maintain a separate tool is missing.
 
 **What would change my mind.** Replay the same interruption with an assigned Aircall conversation left open. Identify one missed follow-up that JSTalk prevents under equal operator effort.
 
