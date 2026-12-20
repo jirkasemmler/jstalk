@@ -7,7 +7,8 @@ Draft 0.18 · 20 December 2026 · [Shape Up pitch](https://basecamp.com/shapeup/
 - **User** — A small online store selling made-to-order furniture, where one or two busy people handle the phone for both sales and support.
 - **Situation** — A customer calls while everyone is on another call. They try again, reach a colleague for a few seconds, or get a callback they don't pick up. The call log shows these calls as answered or resolved, yet nobody has taken ownership of the customer's question.
 - **Impact** — The question slips. A missed call is often new business, a buyer asking something before ordering, so the store can lose the order without noticing. [Meble Furnio case study](https://www.cloudtalk.io/customer-stories/meble-furnio/)
-- **Value** — Every caller who is owed an answer has an owner until they get it. That protects the customer experience and the new business hidden in missed calls. Illustrative examples of companies known for both good customer service and business success: Rohlík, Alza and Prusa Research.
+- **Value** — Every caller who is owed an answer has an owner until they get it. That protects the customer experience and the new business hidden in missed calls.
+- **Why we don't model a business increase** — We don't focus on estimating how much more business this brings. Without real data from the store, any number would be invented, a wild guess. Instead we rely on how the market sees companies known for excellent customer service, such as Rohlík, Alza and Prusa Research: they are also seen as commercially successful. Good follow-through on customer questions is the part we can build and show.
 - **Key assumption (untested)** — A caller whose question stays unanswered does not order, or orders only part of the set. We do not claim a measured sales increase. The metrics in chapter 7 are how we would test it.
 
 ### Why the call log is not enough

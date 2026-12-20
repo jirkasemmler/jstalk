@@ -184,3 +184,7 @@ The second-round reviews by [Codex](research/codex/prd-oponentura-2.md) and [Gro
 - The CloudTalk claim now states only what we observed: an 18-second answered call resolved an earlier miss.
 
 This reverses the "every call is a case" decision from PRD 0.16.
+
+## 25. No business-increase estimate · 20 December 2026
+
+[PRD 0.18](PRD/PRD.md) now says explicitly why we don't model how much more business the product brings: without real store data, any number would be a wild guess. We rely instead on how the market sees companies known for excellent customer service, such as Rohlík, Alza and Prusa Research, which are also seen as commercially successful.
