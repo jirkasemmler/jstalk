@@ -2,7 +2,6 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 import { getConfig } from '@/server/config';
 import { request } from '../../helpers';
 import {
-  NOW,
   advance,
   allCaseCount,
   allEventCount,
@@ -317,7 +316,8 @@ describe('texts (R15, AC16, AC17)', () => {
     ] as const) {
       const c = await (name === 'customer promise' ? closedCase(null) : missedCall());
       const id = name === 'customer promise' ? c.customerId : c.caseId;
-      const response = await post(target.path(id), eva, { text });
+      const send = () => post(target.path(id), eva, { text });
+      const response = status === 400 ? await writesNothing(send) : await send();
       expect(response.status).toBe(status);
       if (status === 400) expect((await response.json()).error.code).toBe('validation_error');
     }
@@ -589,6 +589,5 @@ describe('journey (AC32)', () => {
       'closed',
       'reopened',
     ]);
-    expect(NOW).toBeGreaterThan(0);
   });
 });
