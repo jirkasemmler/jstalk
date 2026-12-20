@@ -1,0 +1,2047 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "JSTalk API",
+    "version": "0.1.0",
+    "description": "Who called us and is still waiting for an answer?"
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "better-auth.session_token",
+        "description": "Better Auth session cookie, set by POST /api/auth/sign-in/email."
+      },
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Control center API key. Accepted only on POST /calls and GET /operators."
+      }
+    },
+    "schemas": {
+      "RecordCallResponse": {
+        "type": "object",
+        "properties": {
+          "call": {
+            "$ref": "#/components/schemas/Call"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/CustomerRef"
+          },
+          "caseEffect": {
+            "type": "string",
+            "enum": [
+              "opened",
+              "joined",
+              "none"
+            ]
+          },
+          "caseId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "call",
+          "customer",
+          "caseEffect",
+          "caseId"
+        ],
+        "example": {
+          "call": {
+            "id": "call_1",
+            "customerId": "cus_anna",
+            "type": "missed",
+            "startedAt": "2026-12-21T07:15:00.000Z",
+            "durationSeconds": null,
+            "operator": null,
+            "note": null,
+            "caseId": "case_anna"
+          },
+          "customer": {
+            "id": "cus_anna",
+            "phoneNumber": "+48601234567",
+            "name": "Anna Kowalska"
+          },
+          "caseEffect": "opened",
+          "caseId": "case_anna"
+        }
+      },
+      "Call": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "customerId": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "answered",
+              "missed",
+              "voicemail"
+            ]
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "durationSeconds": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "operator": {
+            "$ref": "#/components/schemas/OperatorRef"
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "caseId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "customerId",
+          "type",
+          "startedAt",
+          "durationSeconds",
+          "operator",
+          "note",
+          "caseId"
+        ],
+        "example": {
+          "id": "call_1",
+          "customerId": "cus_anna",
+          "type": "missed",
+          "startedAt": "2026-12-21T07:15:00.000Z",
+          "durationSeconds": null,
+          "operator": null,
+          "note": null,
+          "caseId": "case_anna"
+        }
+      },
+      "OperatorRef": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "example": {
+          "id": "op_eva",
+          "name": "Eva Nováková"
+        }
+      },
+      "CustomerRef": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "phoneNumber": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "phoneNumber",
+          "name"
+        ],
+        "example": {
+          "id": "cus_anna",
+          "phoneNumber": "+48601234567",
+          "name": "Anna Kowalska"
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "validation_error",
+                  "invalid_json",
+                  "unauthenticated",
+                  "not_found",
+                  "case_closed",
+                  "case_already_open",
+                  "case_already_owned",
+                  "case_unowned",
+                  "case_not_closed",
+                  "other_case_open",
+                  "not_last_closed_case",
+                  "unknown_operator",
+                  "already_owner",
+                  "handover_to_self",
+                  "internal_error",
+                  "not_implemented"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object",
+                "additionalProperties": {}
+              }
+            },
+            "required": [
+              "code",
+              "message"
+            ]
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "example": {
+          "error": {
+            "code": "case_closed",
+            "message": "The case is closed.",
+            "details": {}
+          }
+        }
+      },
+      "RecordCallRequest": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MissedCallRequest"
+          },
+          {
+            "$ref": "#/components/schemas/AnsweredCallRequest"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "missed": "#/components/schemas/MissedCallRequest",
+            "voicemail": "#/components/schemas/MissedCallRequest",
+            "answered": "#/components/schemas/AnsweredCallRequest"
+          }
+        },
+        "example": {
+          "type": "missed",
+          "from": "+48 601 234 567"
+        }
+      },
+      "MissedCallRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "missed",
+              "voicemail"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "type",
+          "from"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "type": "missed",
+          "from": "+48 601 234 567"
+        }
+      },
+      "AnsweredCallRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "answered"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operatorId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "durationSeconds": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 86400
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "type",
+          "from",
+          "operatorId",
+          "durationSeconds"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "type": "answered",
+          "from": "+48 601 234 567",
+          "operatorId": "op_eva",
+          "durationSeconds": 120,
+          "note": "Delivery date confirmed"
+        }
+      },
+      "CasesResponse": {
+        "type": "object",
+        "properties": {
+          "cases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CaseListItem"
+            }
+          }
+        },
+        "required": [
+          "cases"
+        ],
+        "example": {
+          "cases": [
+            {
+              "id": "case_anna",
+              "customer": {
+                "id": "cus_anna",
+                "phoneNumber": "+48601234567",
+                "name": "Anna Kowalska"
+              },
+              "waitingSince": "2026-12-21T07:15:00.000Z",
+              "callCount": 3,
+              "latestPromise": null,
+              "openReason": "missed",
+              "owner": null,
+              "allowedActions": {
+                "take": true,
+                "handOver": false,
+                "close": true,
+                "addNote": true,
+                "logPromise": true,
+                "reopen": false
+              }
+            }
+          ]
+        }
+      },
+      "CaseListItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "customer": {
+            "$ref": "#/components/schemas/CustomerRef"
+          },
+          "waitingSince": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "callCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "latestPromise": {
+            "$ref": "#/components/schemas/CasePromise"
+          },
+          "openReason": {
+            "type": "string",
+            "enum": [
+              "missed",
+              "voicemail",
+              "promise"
+            ]
+          },
+          "owner": {
+            "$ref": "#/components/schemas/OperatorRef"
+          },
+          "allowedActions": {
+            "$ref": "#/components/schemas/AllowedActions"
+          }
+        },
+        "required": [
+          "id",
+          "customer",
+          "waitingSince",
+          "callCount",
+          "latestPromise",
+          "openReason",
+          "owner",
+          "allowedActions"
+        ],
+        "example": {
+          "id": "case_anna",
+          "customer": {
+            "id": "cus_anna",
+            "phoneNumber": "+48601234567",
+            "name": "Anna Kowalska"
+          },
+          "waitingSince": "2026-12-21T07:15:00.000Z",
+          "callCount": 3,
+          "latestPromise": null,
+          "openReason": "missed",
+          "owner": null,
+          "allowedActions": {
+            "take": true,
+            "handOver": false,
+            "close": true,
+            "addNote": true,
+            "logPromise": true,
+            "reopen": false
+          }
+        }
+      },
+      "CasePromise": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "operator": {
+            "$ref": "#/components/schemas/OperatorRef"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "text",
+          "operator",
+          "createdAt"
+        ],
+        "example": {
+          "text": "Check whether the fabric sample is in stock, by tomorrow",
+          "operator": {
+            "id": "op_tomas",
+            "name": "Tomáš Svoboda"
+          },
+          "createdAt": "2026-12-21T09:30:00.000Z"
+        }
+      },
+      "AllowedActions": {
+        "type": "object",
+        "properties": {
+          "take": {
+            "type": "boolean"
+          },
+          "handOver": {
+            "type": "boolean"
+          },
+          "close": {
+            "type": "boolean"
+          },
+          "addNote": {
+            "type": "boolean"
+          },
+          "logPromise": {
+            "type": "boolean"
+          },
+          "reopen": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "take",
+          "handOver",
+          "close",
+          "addNote",
+          "logPromise",
+          "reopen"
+        ],
+        "example": {
+          "take": false,
+          "handOver": true,
+          "close": true,
+          "addNote": true,
+          "logPromise": true,
+          "reopen": false
+        }
+      },
+      "CustomerResponse": {
+        "type": "object",
+        "properties": {
+          "customer": {
+            "$ref": "#/components/schemas/CustomerRef"
+          },
+          "openCase": {
+            "$ref": "#/components/schemas/CaseDetail"
+          },
+          "lastClosedCase": {
+            "$ref": "#/components/schemas/CaseDetail"
+          },
+          "canLogPromise": {
+            "type": "boolean"
+          },
+          "canReopen": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "customer",
+          "openCase",
+          "lastClosedCase",
+          "canLogPromise",
+          "canReopen"
+        ],
+        "example": {
+          "customer": {
+            "id": "cus_anna",
+            "phoneNumber": "+48601234567",
+            "name": "Anna Kowalska"
+          },
+          "openCase": {
+            "id": "case_anna",
+            "customerId": "cus_anna",
+            "status": "open",
+            "openReason": "missed",
+            "openedAt": "2026-12-21T07:15:00.000Z",
+            "owner": null,
+            "closedAt": null,
+            "closedBy": null,
+            "outcome": null,
+            "callCount": 3,
+            "latestPromise": null,
+            "allowedActions": {
+              "take": true,
+              "handOver": false,
+              "close": true,
+              "addNote": true,
+              "logPromise": true,
+              "reopen": false
+            }
+          },
+          "lastClosedCase": null,
+          "canLogPromise": false,
+          "canReopen": false
+        }
+      },
+      "CaseDetail": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "customerId": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "open",
+              "closed"
+            ]
+          },
+          "openReason": {
+            "type": "string",
+            "enum": [
+              "missed",
+              "voicemail",
+              "promise"
+            ]
+          },
+          "openedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "owner": {
+            "$ref": "#/components/schemas/OperatorRef"
+          },
+          "closedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "closedBy": {
+            "$ref": "#/components/schemas/OperatorRef"
+          },
+          "outcome": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "callCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "latestPromise": {
+            "$ref": "#/components/schemas/CasePromise"
+          },
+          "allowedActions": {
+            "$ref": "#/components/schemas/AllowedActions"
+          }
+        },
+        "required": [
+          "id",
+          "customerId",
+          "status",
+          "openReason",
+          "openedAt",
+          "owner",
+          "closedAt",
+          "closedBy",
+          "outcome",
+          "callCount",
+          "latestPromise",
+          "allowedActions"
+        ],
+        "example": {
+          "id": "case_anna",
+          "customerId": "cus_anna",
+          "status": "open",
+          "openReason": "missed",
+          "openedAt": "2026-12-21T07:15:00.000Z",
+          "owner": null,
+          "closedAt": null,
+          "closedBy": null,
+          "outcome": null,
+          "callCount": 3,
+          "latestPromise": null,
+          "allowedActions": {
+            "take": true,
+            "handOver": false,
+            "close": true,
+            "addNote": true,
+            "logPromise": true,
+            "reopen": false
+          }
+        }
+      },
+      "TimelineResponse": {
+        "type": "object",
+        "properties": {
+          "openCaseId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineItem"
+            }
+          }
+        },
+        "required": [
+          "openCaseId",
+          "items"
+        ],
+        "example": {
+          "openCaseId": "case_anna",
+          "items": [
+            {
+              "kind": "call",
+              "id": "call_1",
+              "at": "2026-12-21T07:15:00.000Z",
+              "caseId": "case_anna",
+              "section": "open_case",
+              "call": {
+                "type": "missed",
+                "durationSeconds": null,
+                "operator": null,
+                "note": null
+              }
+            }
+          ]
+        }
+      },
+      "TimelineItem": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/TimelineCallItem"
+          },
+          {
+            "$ref": "#/components/schemas/TimelineEventItem"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "call": "#/components/schemas/TimelineCallItem",
+            "event": "#/components/schemas/TimelineEventItem"
+          }
+        },
+        "example": {
+          "kind": "event",
+          "id": "evt_1",
+          "at": "2026-12-21T07:15:00.000Z",
+          "caseId": "case_anna",
+          "section": "open_case",
+          "event": {
+            "type": "opened",
+            "operator": null,
+            "targetOperator": null,
+            "callId": "call_1",
+            "text": null
+          }
+        }
+      },
+      "TimelineCallItem": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "call"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "caseId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "open_case",
+              "earlier"
+            ]
+          },
+          "call": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "answered",
+                  "missed",
+                  "voicemail"
+                ]
+              },
+              "durationSeconds": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "operator": {
+                "$ref": "#/components/schemas/OperatorRef"
+              },
+              "note": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "durationSeconds",
+              "operator",
+              "note"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "at",
+          "caseId",
+          "section",
+          "call"
+        ],
+        "example": {
+          "kind": "call",
+          "id": "call_1",
+          "at": "2026-12-21T07:15:00.000Z",
+          "caseId": "case_anna",
+          "section": "open_case",
+          "call": {
+            "type": "missed",
+            "durationSeconds": null,
+            "operator": null,
+            "note": null
+          }
+        }
+      },
+      "TimelineEventItem": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "event"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "caseId": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string",
+            "enum": [
+              "open_case",
+              "earlier"
+            ]
+          },
+          "event": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "opened",
+                  "call_joined",
+                  "taken",
+                  "promise",
+                  "note",
+                  "handed_over",
+                  "closed",
+                  "reopened"
+                ]
+              },
+              "operator": {
+                "$ref": "#/components/schemas/OperatorRef"
+              },
+              "targetOperator": {
+                "$ref": "#/components/schemas/OperatorRef"
+              },
+              "callId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "text": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "type",
+              "operator",
+              "targetOperator",
+              "callId",
+              "text"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "at",
+          "caseId",
+          "section",
+          "event"
+        ],
+        "example": {
+          "kind": "event",
+          "id": "evt_1",
+          "at": "2026-12-21T07:15:00.000Z",
+          "caseId": "case_anna",
+          "section": "open_case",
+          "event": {
+            "type": "opened",
+            "operator": null,
+            "targetOperator": null,
+            "callId": "call_1",
+            "text": null
+          }
+        }
+      },
+      "CaseResponse": {
+        "type": "object",
+        "properties": {
+          "case": {
+            "$ref": "#/components/schemas/CaseDetail"
+          }
+        },
+        "required": [
+          "case"
+        ],
+        "example": {
+          "case": {
+            "id": "case_anna",
+            "customerId": "cus_anna",
+            "status": "open",
+            "openReason": "missed",
+            "openedAt": "2026-12-21T07:15:00.000Z",
+            "owner": null,
+            "closedAt": null,
+            "closedBy": null,
+            "outcome": null,
+            "callCount": 3,
+            "latestPromise": null,
+            "allowedActions": {
+              "take": true,
+              "handOver": false,
+              "close": true,
+              "addNote": true,
+              "logPromise": true,
+              "reopen": false
+            }
+          }
+        }
+      },
+      "PromiseRequest": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "text": "Call back before noon"
+        }
+      },
+      "EmptyRequest": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false,
+        "example": {}
+      },
+      "NoteRequest": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "text": "Customer prefers email."
+        }
+      },
+      "HandoverRequest": {
+        "type": "object",
+        "properties": {
+          "operatorId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "operatorId"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "operatorId": "op_tomas"
+        }
+      },
+      "CloseRequest": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "maxLength": 1000
+          }
+        },
+        "additionalProperties": false,
+        "example": {
+          "outcome": "Sample shipped"
+        }
+      },
+      "SummaryResponse": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "timeZone": {
+            "type": "string"
+          },
+          "callLog": {
+            "type": "object",
+            "properties": {
+              "answeredCalls": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "missedCalls": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "resolvedMissedCalls": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "answeredCalls",
+              "missedCalls",
+              "resolvedMissedCalls"
+            ]
+          },
+          "reality": {
+            "type": "object",
+            "properties": {
+              "waitingCustomers": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "unownedCustomers": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "waitingCustomers",
+              "unownedCustomers"
+            ]
+          }
+        },
+        "required": [
+          "date",
+          "timeZone",
+          "callLog",
+          "reality"
+        ],
+        "example": {
+          "date": "2026-12-21",
+          "timeZone": "Europe/Prague",
+          "callLog": {
+            "answeredCalls": 3,
+            "missedCalls": 4,
+            "resolvedMissedCalls": 1
+          },
+          "reality": {
+            "waitingCustomers": 3,
+            "unownedCustomers": 1
+          }
+        }
+      },
+      "OperatorsResponse": {
+        "type": "object",
+        "properties": {
+          "operators": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OperatorRef"
+            }
+          }
+        },
+        "required": [
+          "operators"
+        ],
+        "example": {
+          "operators": [
+            {
+              "id": "op_eva",
+              "name": "Eva Nováková"
+            },
+            {
+              "id": "op_tomas",
+              "name": "Tomáš Svoboda"
+            }
+          ]
+        }
+      }
+    },
+    "parameters": {}
+  },
+  "paths": {
+    "/api/v1/calls": {
+      "post": {
+        "operationId": "recordCall",
+        "summary": "Record a call (R3-R5)",
+        "tags": [
+          "Calls"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordCallRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The call was recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordCallResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error or invalid JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is well formed but cannot be applied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases": {
+      "get": {
+        "operationId": "listCases",
+        "summary": "Work list: open cases, longest wait first (R22)",
+        "tags": [
+          "Cases"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "me",
+                "none",
+                "others"
+              ]
+            },
+            "required": false,
+            "name": "owner",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Open cases",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CasesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error or invalid JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customers/{id}": {
+      "get": {
+        "operationId": "getCustomer",
+        "summary": "Customer with the open case and the last closed case (R23, R27)",
+        "tags": [
+          "Customers"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The customer",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customers/{id}/timeline": {
+      "get": {
+        "operationId": "getCustomerTimeline",
+        "summary": "Customer timeline, newest first (R24, R25)",
+        "tags": [
+          "Customers"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The timeline",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customers/{id}/promises": {
+      "post": {
+        "operationId": "logCustomerPromise",
+        "summary": "Log a promise for a customer with no open case; opens a case (R8)",
+        "tags": [
+          "Customers"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromiseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The new case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error or invalid JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The action conflicts with the state of the case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{id}/take": {
+      "post": {
+        "operationId": "takeCase",
+        "summary": "Take an unowned case (R10)",
+        "tags": [
+          "Cases"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The case, now owned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The action conflicts with the state of the case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{id}/promises": {
+      "post": {
+        "operationId": "logCasePromise",
+        "summary": "Log a promise on an open case (R9)",
+        "tags": [
+          "Cases"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PromiseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The updated case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error or invalid JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The action conflicts with the state of the case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{id}/notes": {
+      "post": {
+        "operationId": "addCaseNote",
+        "summary": "Add a note to an open case (R11)",
+        "tags": [
+          "Cases"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The updated case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error or invalid JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The action conflicts with the state of the case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{id}/handover": {
+      "post": {
+        "operationId": "handOverCase",
+        "summary": "Hand an owned case to another operator (R12)",
+        "tags": [
+          "Cases"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HandoverRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The updated case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error or invalid JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The action conflicts with the state of the case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "The request is well formed but cannot be applied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{id}/close": {
+      "post": {
+        "operationId": "closeCase",
+        "summary": "Close a case (R13)",
+        "tags": [
+          "Cases"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The closed case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error or invalid JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The action conflicts with the state of the case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{id}/reopen": {
+      "post": {
+        "operationId": "reopenCase",
+        "summary": "Reopen the customer's last closed case (R14)",
+        "tags": [
+          "Cases"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmptyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The reopened case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The action conflicts with the state of the case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/summary": {
+      "get": {
+        "operationId": "getSummary",
+        "summary": "Call log versus reality for today (R30-R32)",
+        "tags": [
+          "Summary"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Summary for today",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/operators": {
+      "get": {
+        "operationId": "listOperators",
+        "summary": "Operators, sorted by name",
+        "tags": [
+          "Operators"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          },
+          {
+            "apiKey": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Operators",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperatorsResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "webhooks": {}
+}
