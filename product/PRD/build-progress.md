@@ -2,12 +2,12 @@
 
 Live progress of the build. Only the orchestrator edits this file, right after each event, in its main checkout, so you can watch it change. It's committed at each checkpoint. Legend per task: **spec** written · **spec ok** reviewed · **code** pull request open · **review ok** · **merged**.
 
-Status: not started · Last update: –
+Status: before code · Last update: 23:26
 
 ## Before code
 
-- [ ] Frontend-design skill installed
-- [ ] Initial ADRs written (7)
+- [x] Frontend-design skill installed
+- [x] Initial ADRs written (7)
 - [ ] Contract spec written
 - [ ] Contract spec reviewed
 - [ ] Design token plan reviewed
@@ -54,3 +54,8 @@ Status: not started · Last update: –
 
 Newest first, one line per event: time, task, what happened, link.
 
+- 23:26 · ADRs · seven initial ADRs written in `docs/adr/` (0001–0007), index in `docs/README.md`
+- 23:26 · 1 contract · spec-writer dispatched for `docs/specs/1-contract.md`
+- 23:26 · 1D design · designer dispatched for the token plan `docs/specs/1D-design-system.md`
+
+- 23:22 · orchestrator · build started, frontend-design skill verified in `.claude/skills/frontend-design/`
