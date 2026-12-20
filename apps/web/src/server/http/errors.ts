@@ -1,4 +1,9 @@
-import { ERROR_CODES, type ErrorCode, type ErrorResponse } from '@jstalk/contract';
+import { ERROR_CODES, type ErrorCode } from '@jstalk/contract';
+
+/** The wire format. Wider than the documented `ErrorResponse`: stubs also send `not_implemented`. */
+export interface ErrorBody {
+  error: { code: ErrorCode; message: string; details: Record<string, unknown> };
+}
 
 /** Thrown by handlers; the route wrapper turns it into an `ErrorResponse`. */
 export class ApiError extends Error {
@@ -19,7 +24,7 @@ export function errorBody(
   code: ErrorCode,
   message: string,
   details: Record<string, unknown> = {},
-): ErrorResponse {
+): ErrorBody {
   return { error: { code, message, details } };
 }
 

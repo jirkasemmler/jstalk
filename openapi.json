@@ -213,8 +213,7 @@
                   "unknown_operator",
                   "already_owner",
                   "handover_to_self",
-                  "internal_error",
-                  "not_implemented"
+                  "internal_error"
                 ]
               },
               "message": {

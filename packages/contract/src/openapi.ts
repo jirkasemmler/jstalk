@@ -4,7 +4,7 @@ import {
   type RouteConfig,
 } from '@asteasolutions/zod-to-openapi';
 import { CONTRACT_VERSION } from './version';
-import { ErrorResponseSchema, type ErrorCode, type ErrorResponse } from './errors';
+import { ErrorResponseSchema, type DocumentedErrorCode, type ErrorResponse } from './errors';
 import {
   CaseResponseSchema,
   CasesQuerySchema,
@@ -58,7 +58,7 @@ const errorExamples: Record<number, ErrorResponse> = {
   422: errorExample('unknown_operator', 'No operator with this id.'),
 };
 
-function errorExample(code: ErrorCode, message: string): ErrorResponse {
+function errorExample(code: DocumentedErrorCode, message: string): ErrorResponse {
   return { error: { code, message, details: {} } };
 }
 

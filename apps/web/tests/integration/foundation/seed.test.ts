@@ -34,10 +34,10 @@ const counts = (db: Db) =>
     ]),
   );
 
-describe('seed', () => {
-  // 12:00 local (CET, UTC+1) on 21 Dec 2026
-  const noon = Date.UTC(2026, 11, 21, 11, 0, 0);
+// 12:00 local (CET, UTC+1) on 21 Dec 2026
+const noon = Date.UTC(2026, 11, 21, 11, 0, 0);
 
+describe('seed', () => {
   it('AC3 · loads the rows of section 2.7 into an empty database', async () => {
     const db = freshDb();
     const result = await seed({ db, now: noon, timeZone: TZ, auth: createAuth(db) });
@@ -198,6 +198,27 @@ describe('seed', () => {
     expect(messages.join(' ')).toContain('not empty');
     expect(counts(db)).toEqual(before);
     expect(before).toMatchObject({ user: 2, customers: 4, calls: 7, cases: 3, case_events: 7 });
+  });
+});
+
+describe('seed failure', () => {
+  it('leaves an empty database when the data transaction fails, so a retry works', async () => {
+    const db = freshDb();
+    // A customer with Anna's number makes the data transaction fail (unique phone number).
+    db.insert(schema.customers)
+      .values({ id: 'cus_clash', phoneNumber: '+48601234567', createdAt: 1 })
+      .run();
+
+    await expect(seed({ db, now: noon, timeZone: TZ, auth: createAuth(db) })).rejects.toThrow();
+    expect(db.select().from(schema.user).all()).toEqual([]);
+    expect(db.select().from(schema.account).all()).toEqual([]);
+    expect(db.select().from(schema.calls).all()).toEqual([]);
+    expect(db.select().from(schema.cases).all()).toEqual([]);
+
+    db.delete(schema.customers).run();
+    await expect(seed({ db, now: noon, timeZone: TZ, auth: createAuth(db) })).resolves.toEqual({
+      seeded: true,
+    });
   });
 });
 

@@ -31,6 +31,10 @@ describe('openapi.json', () => {
       );
       expect(Object.keys(op.responses)).not.toContain('501');
     }
+    const codes = served.components.schemas.ErrorResponse.properties.error.properties.code.enum;
+    expect(codes).toContain('unauthenticated');
+    expect(codes).not.toContain('not_implemented');
+    expect(JSON.stringify(served)).not.toContain('not_implemented');
     expect(served.components.securitySchemes.sessionCookie).toMatchObject({
       type: 'apiKey',
       in: 'cookie',

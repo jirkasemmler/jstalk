@@ -63,156 +63,164 @@ export async function seed(options: SeedOptions): Promise<SeedResult> {
   const windowStart = now - span;
   const at = (minute: number) => Math.round(windowStart + (minute / WINDOW_MINUTES) * span);
 
-  writeTransaction(db, (tx) => {
-    const addCustomer = (name: string, phoneNumber: string, createdAt: number) => {
-      const id = newId('cus');
-      tx.insert(schema.customers).values({ id, phoneNumber, name, createdAt }).run();
-      return id;
-    };
-    const addCall = (call: {
-      customerId: string;
-      type: 'answered' | 'missed' | 'voicemail';
-      startedAt: number;
-      durationSeconds?: number;
-      operatorId?: string;
-      note?: string;
-      caseId?: string;
-    }) => {
-      const id = newId('call');
-      tx.insert(schema.calls)
-        .values({
-          id,
-          seq: nextSeq(tx),
-          customerId: call.customerId,
-          type: call.type,
-          startedAt: call.startedAt,
-          durationSeconds: call.durationSeconds ?? null,
-          operatorId: call.operatorId ?? null,
-          note: call.note ?? null,
-          caseId: call.caseId ?? null,
-          createdAt: call.startedAt,
-        })
-        .run();
-      return id;
-    };
-    const addCase = (c: {
-      customerId: string;
-      openReason: 'missed' | 'voicemail' | 'promise';
-      ownerId?: string;
-      openedAt: number;
-    }) => {
-      const id = newId('case');
-      tx.insert(schema.cases)
-        .values({ id, ownerId: null, ...c })
-        .run();
-      return id;
-    };
-    const addEvent = (e: {
-      caseId: string;
-      type: (typeof schema.caseEvents.$inferInsert)['type'];
-      createdAt: number;
-      operatorId?: string;
-      callId?: string;
-      text?: string;
-    }) => {
-      tx.insert(schema.caseEvents)
-        .values({
-          id: newId('evt'),
-          seq: nextSeq(tx),
-          caseId: e.caseId,
-          type: e.type,
-          operatorId: e.operatorId ?? null,
-          targetOperatorId: null,
-          callId: e.callId ?? null,
-          text: e.text ?? null,
-          createdAt: e.createdAt,
-        })
-        .run();
-    };
+  try {
+    writeTransaction(db, (tx) => {
+      const addCustomer = (name: string, phoneNumber: string, createdAt: number) => {
+        const id = newId('cus');
+        tx.insert(schema.customers).values({ id, phoneNumber, name, createdAt }).run();
+        return id;
+      };
+      const addCall = (call: {
+        customerId: string;
+        type: 'answered' | 'missed' | 'voicemail';
+        startedAt: number;
+        durationSeconds?: number;
+        operatorId?: string;
+        note?: string;
+        caseId?: string;
+      }) => {
+        const id = newId('call');
+        tx.insert(schema.calls)
+          .values({
+            id,
+            seq: nextSeq(tx),
+            customerId: call.customerId,
+            type: call.type,
+            startedAt: call.startedAt,
+            durationSeconds: call.durationSeconds ?? null,
+            operatorId: call.operatorId ?? null,
+            note: call.note ?? null,
+            caseId: call.caseId ?? null,
+            createdAt: call.startedAt,
+          })
+          .run();
+        return id;
+      };
+      const addCase = (c: {
+        customerId: string;
+        openReason: 'missed' | 'voicemail' | 'promise';
+        ownerId?: string;
+        openedAt: number;
+      }) => {
+        const id = newId('case');
+        tx.insert(schema.cases)
+          .values({ id, ownerId: null, ...c })
+          .run();
+        return id;
+      };
+      const addEvent = (e: {
+        caseId: string;
+        type: (typeof schema.caseEvents.$inferInsert)['type'];
+        createdAt: number;
+        operatorId?: string;
+        callId?: string;
+        text?: string;
+      }) => {
+        tx.insert(schema.caseEvents)
+          .values({
+            id: newId('evt'),
+            seq: nextSeq(tx),
+            caseId: e.caseId,
+            type: e.type,
+            operatorId: e.operatorId ?? null,
+            targetOperatorId: null,
+            callId: e.callId ?? null,
+            text: e.text ?? null,
+            createdAt: e.createdAt,
+          })
+          .run();
+      };
 
-    // Customers are created at their first call, in script order.
-    const anna = addCustomer('Anna Kowalska', '+48601234567', at(5));
-    const petr = addCustomer('Petr Dvořák', '+420602345678', at(20));
-    const marek = addCustomer('Marek Novák', '+48698111222', at(60));
-    const ola = addCustomer('Ola Wiśniewska', '+48733444555', at(120));
+      // Customers are created at their first call, in script order.
+      const anna = addCustomer('Anna Kowalska', '+48601234567', at(5));
+      const petr = addCustomer('Petr Dvořák', '+420602345678', at(20));
+      const marek = addCustomer('Marek Novák', '+48698111222', at(60));
+      const ola = addCustomer('Ola Wiśniewska', '+48733444555', at(120));
 
-    // Anna: three missed calls, one case, nobody owns it (R3, R4).
-    const annaCall1 = at(5);
-    const annaCase = addCase({ customerId: anna, openReason: 'missed', openedAt: annaCall1 });
-    const annaFirst = addCall({
-      customerId: anna,
-      type: 'missed',
-      startedAt: annaCall1,
-      caseId: annaCase,
-    });
-    addEvent({ caseId: annaCase, type: 'opened', createdAt: annaCall1, callId: annaFirst });
+      // Anna: three missed calls, one case, nobody owns it (R3, R4).
+      const annaCall1 = at(5);
+      const annaCase = addCase({ customerId: anna, openReason: 'missed', openedAt: annaCall1 });
+      const annaFirst = addCall({
+        customerId: anna,
+        type: 'missed',
+        startedAt: annaCall1,
+        caseId: annaCase,
+      });
+      addEvent({ caseId: annaCase, type: 'opened', createdAt: annaCall1, callId: annaFirst });
 
-    // Petr: missed, Eva takes the case, then an answered call linked to the open case (R3, R10, R5).
-    const petrMissedAt = at(20);
-    const petrCase = addCase({ customerId: petr, openReason: 'missed', openedAt: petrMissedAt });
-    const petrMissed = addCall({
-      customerId: petr,
-      type: 'missed',
-      startedAt: petrMissedAt,
-      caseId: petrCase,
-    });
-    addEvent({ caseId: petrCase, type: 'opened', createdAt: petrMissedAt, callId: petrMissed });
-    tx.update(schema.cases).set({ ownerId: eva }).where(eq(schema.cases.id, petrCase)).run();
-    addEvent({ caseId: petrCase, type: 'taken', createdAt: at(25), operatorId: eva });
-    addCall({
-      customerId: petr,
-      type: 'answered',
-      startedAt: at(30),
-      durationSeconds: 18,
-      operatorId: eva,
-      note: 'call me in 15 min',
-      caseId: petrCase,
-    });
+      // Petr: missed, Eva takes the case, then an answered call linked to the open case (R3, R10, R5).
+      const petrMissedAt = at(20);
+      const petrCase = addCase({ customerId: petr, openReason: 'missed', openedAt: petrMissedAt });
+      const petrMissed = addCall({
+        customerId: petr,
+        type: 'missed',
+        startedAt: petrMissedAt,
+        caseId: petrCase,
+      });
+      addEvent({ caseId: petrCase, type: 'opened', createdAt: petrMissedAt, callId: petrMissed });
+      tx.update(schema.cases).set({ ownerId: eva }).where(eq(schema.cases.id, petrCase)).run();
+      addEvent({ caseId: petrCase, type: 'taken', createdAt: at(25), operatorId: eva });
+      addCall({
+        customerId: petr,
+        type: 'answered',
+        startedAt: at(30),
+        durationSeconds: 18,
+        operatorId: eva,
+        note: 'call me in 15 min',
+        caseId: petrCase,
+      });
 
-    // Anna's later missed calls join her case (R4). Rows are inserted in time order.
-    const annaJoins = (minute: number) => {
-      const startedAt = at(minute);
-      const callId = addCall({ customerId: anna, type: 'missed', startedAt, caseId: annaCase });
-      addEvent({ caseId: annaCase, type: 'call_joined', createdAt: startedAt, callId });
-    };
-    annaJoins(40);
+      // Anna's later missed calls join her case (R4). Rows are inserted in time order.
+      const annaJoins = (minute: number) => {
+        const startedAt = at(minute);
+        const callId = addCall({ customerId: anna, type: 'missed', startedAt, caseId: annaCase });
+        addEvent({ caseId: annaCase, type: 'call_joined', createdAt: startedAt, callId });
+      };
+      annaJoins(40);
 
-    // Marek: solved on first touch, opens nothing (R5).
-    addCall({
-      customerId: marek,
-      type: 'answered',
-      startedAt: at(60),
-      durationSeconds: 120,
-      operatorId: tomas,
-      note: 'delivery date confirmed',
-    });
+      // Marek: solved on first touch, opens nothing (R5).
+      addCall({
+        customerId: marek,
+        type: 'answered',
+        startedAt: at(60),
+        durationSeconds: 120,
+        operatorId: tomas,
+        note: 'delivery date confirmed',
+      });
 
-    annaJoins(95);
+      annaJoins(95);
 
-    // Ola: answered call with no case, then Tomáš logs a promise one minute later (R5, R8).
-    addCall({
-      customerId: ola,
-      type: 'answered',
-      startedAt: at(120),
-      durationSeconds: 180,
-      operatorId: tomas,
+      // Ola: answered call with no case, then Tomáš logs a promise one minute later (R5, R8).
+      addCall({
+        customerId: ola,
+        type: 'answered',
+        startedAt: at(120),
+        durationSeconds: 180,
+        operatorId: tomas,
+      });
+      const promiseAt = at(121);
+      const olaCase = addCase({
+        customerId: ola,
+        openReason: 'promise',
+        ownerId: tomas,
+        openedAt: promiseAt,
+      });
+      addEvent({ caseId: olaCase, type: 'opened', createdAt: promiseAt, operatorId: tomas });
+      addEvent({
+        caseId: olaCase,
+        type: 'promise',
+        createdAt: promiseAt,
+        operatorId: tomas,
+        text: SEED_PROMISE_TEXT,
+      });
     });
-    const promiseAt = at(121);
-    const olaCase = addCase({
-      customerId: ola,
-      openReason: 'promise',
-      ownerId: tomas,
-      openedAt: promiseAt,
-    });
-    addEvent({ caseId: olaCase, type: 'opened', createdAt: promiseAt, operatorId: tomas });
-    addEvent({
-      caseId: olaCase,
-      type: 'promise',
-      createdAt: promiseAt,
-      operatorId: tomas,
-      text: SEED_PROMISE_TEXT,
-    });
-  });
+  } catch (error) {
+    // Atomic as a whole: the data rolled back, so remove the operators sign-up created.
+    for (const { email } of SEED_OPERATORS) {
+      db.delete(schema.user).where(eq(schema.user.email, email)).run();
+    }
+    throw error;
+  }
 
   log('Seed loaded: 2 operators, 4 customers, 7 calls, 3 open cases.');
   return { seeded: true };
