@@ -1,0 +1,6 @@
+node_modules
+dist
+showcase/screenshots
+test-results
+playwright-report
+package-lock.json

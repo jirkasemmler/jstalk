@@ -1,0 +1,121 @@
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background: var(--color-surface-canvas);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+  }
+  body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    min-width: 64rem;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .font-display-num {
+    font-family: var(--font-display);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Focus: 2px gap in the surface colour, then a 2px ring. The transparent
+     outline is what forced-colours modes draw. */
+  :root {
+    --ring-gap: var(--color-surface-raised);
+    --ring-color: var(--color-focus-ring);
+  }
+  [data-surface='inverse'] {
+    --ring-gap: var(--color-surface-inverse);
+    --ring-color: var(--color-focus-ring-inverse);
+  }
+  :where(
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    summary,
+    [tabindex],
+    [role='combobox'],
+    [role='option']
+  ):focus-visible,
+  [data-force-focus] {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow:
+      0 0 0 2px var(--ring-gap),
+      0 0 0 4px var(--ring-color);
+  }
+}
+
+@layer components {
+  .ui-hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--color-demo-hatch) 0,
+      var(--color-demo-hatch) 6px,
+      var(--color-demo-bg) 6px,
+      var(--color-demo-bg) 12px
+    );
+  }
+  .ui-skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--color-surface-sunken),
+      var(--color-surface-hover),
+      var(--color-surface-sunken)
+    );
+    background-size: 200% 100%;
+    animation: ui-shimmer 1.4s linear infinite;
+  }
+  .ui-dialog-overlay[data-state='open'] {
+    animation: ui-fade var(--duration-base) var(--ease-out);
+  }
+  .ui-dialog-content[data-state='open'] {
+    animation: ui-pop var(--duration-base) var(--ease-out);
+  }
+  .ui-popover[data-state='open'] {
+    animation: ui-fade var(--duration-base) var(--ease-out);
+  }
+}
+
+@keyframes ui-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes ui-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ui-pop {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-skeleton {
+    animation: none;
+    background: var(--color-surface-sunken);
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

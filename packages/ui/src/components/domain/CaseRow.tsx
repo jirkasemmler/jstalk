@@ -1,0 +1,143 @@
+'use client';
+
+import type { ReactNode } from 'react';
+import { cn } from '../../lib/cn';
+import { useLink } from '../../lib/link';
+import { Button } from '../base/Button';
+import { Table, TableBody, TableCell, TableRow } from '../base/Table';
+import { Tooltip } from '../base/Tooltip';
+import { OwnerBadge } from './OwnerBadge';
+import { WaitTime } from './WaitTime';
+import type {
+  AllowedActions,
+  CasePromise,
+  CustomerRef,
+  OpenReason,
+  OperatorRef,
+} from '../../types';
+
+const reasonText: Record<OpenReason, string> = {
+  missed: 'Missed call',
+  voicemail: 'Voicemail',
+  promise: 'Promise logged',
+};
+
+export function callCountText(n: number): string {
+  return n === 0 ? 'No calls' : n === 1 ? '1 call' : `${n} calls`;
+}
+
+/** Bordered table for one block of cases. Fixed columns keep the wait column aligned. */
+export function CaseTable({
+  children,
+  label,
+  className,
+}: {
+  children: ReactNode;
+  label: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        'overflow-hidden rounded-lg border border-border-subtle bg-surface-raised',
+        className,
+      )}
+    >
+      <Table aria-label={label} className="table-fixed">
+        <colgroup>
+          <col className="w-36" />
+          <col className="w-50 @wide:w-64" />
+          <col />
+          <col className="hidden w-20 @wide:table-column" />
+          <col className="w-44" />
+        </colgroup>
+        <TableBody>{children}</TableBody>
+      </Table>
+    </div>
+  );
+}
+
+export function CaseRow({
+  customer,
+  waitingSince,
+  callCount,
+  latestPromise,
+  openReason,
+  owner,
+  viewerId,
+  allowedActions,
+  href,
+  onOpen,
+  onTake,
+  taking,
+  now,
+  live,
+}: {
+  customer: CustomerRef;
+  waitingSince: string;
+  callCount: number;
+  latestPromise: CasePromise | null;
+  openReason: OpenReason;
+  owner: OperatorRef | null;
+  viewerId: string;
+  /** Only `take` is read. */
+  allowedActions: AllowedActions;
+  href?: string;
+  onOpen?: () => void;
+  onTake?: () => void;
+  taking?: boolean;
+  now?: string;
+  live?: boolean;
+}) {
+  const Link = useLink();
+  const title = customer.name ?? customer.phoneNumber;
+  const detail = latestPromise ? `Promised: ${latestPromise.text}` : reasonText[openReason];
+  const stretch = 'rounded-sm text-md font-semibold text-text-primary after:absolute after:inset-0';
+  return (
+    <TableRow>
+      <TableCell className="p-0">
+        <WaitTime since={waitingSince} now={now} live={live} size="row" />
+      </TableCell>
+      <TableCell className="min-w-0">
+        <div className="truncate">
+          {href ? (
+            <Link href={href} onClick={onOpen} className={stretch}>
+              {title}
+            </Link>
+          ) : (
+            <button type="button" onClick={onOpen} className={cn(stretch, 'text-left')}>
+              {title}
+            </button>
+          )}
+        </div>
+        <div className="num truncate text-sm text-text-muted">
+          {customer.name ? customer.phoneNumber : null}
+          <span className="@wide:hidden">
+            {customer.name ? ', ' : ''}
+            {callCountText(callCount)}
+          </span>
+        </div>
+      </TableCell>
+      <TableCell className="min-w-0">
+        <Tooltip content={detail}>
+          <span className="block truncate text-base text-text-secondary" tabIndex={-1}>
+            {detail}
+          </span>
+        </Tooltip>
+      </TableCell>
+      <TableCell className="num hidden text-base text-text-secondary @wide:table-cell">
+        {callCountText(callCount)}
+      </TableCell>
+      <TableCell>
+        <div className="relative z-10 flex items-center justify-end gap-2">
+          <OwnerBadge owner={owner} viewerId={viewerId} />
+          {allowedActions.take ? (
+            <Button size="sm" loading={taking} onClick={onTake} disabled={!onTake}>
+              Take
+            </Button>
+          ) : null}
+        </div>
+      </TableCell>
+    </TableRow>
+  );
+}
