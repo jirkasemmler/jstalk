@@ -562,7 +562,7 @@ Kinds: **unit** (Vitest), **check** (script or build, run by `npm run test`), **
 
 ### Open questions (with proposed defaults)
 
-1. **Errors without red.** Proposed as in section 1.2 (ink, icon, heavy outline), so red keeps meaning "waited too long". If Jiri wants conventional red errors, red stops being exclusive to wait. Decision for Jiri at the checkpoint.
+1. **Errors without red.** Confirmed by Jiri at checkpoint 1. Proposed as in section 1.2 (ink, icon, heavy outline), so red keeps meaning "waited too long". If Jiri wants conventional red errors, red stops being exclusive to wait. Decision for Jiri at the checkpoint.
 2. **Tailwind scanning from a workspace CSS file.** `@source` in a file imported from a workspace package is expected to work with `@tailwindcss/postcss` and `@tailwindcss/vite`. Criterion 17 tests it with Vite; 2.2.1 tests it with Next.js. If it fails, the fallback is a prebuilt `dist/ui.css` from the Tailwind CLI, which needs a watch process in `npm run dev`.
 3. **Font weight.** Two variable families with latin and latin-ext are 113 KB of woff2 in total (measured on Fontsource 5.3). The browser loads latin-ext only when a character needs it. No action proposed.
 4. **ADR.** One ADR, "Design system as a source-only workspace package with Tailwind v4 and shadcn/ui", in the implementation pull request, if the orchestrator agrees that the decision matters beyond this task.

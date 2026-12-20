@@ -504,7 +504,9 @@ The foundation owns everything marked "foundation" in section 2.6.
 
 The build task is silent on these. The defaults are written into the rules above and hold unless Jiri decides otherwise at the checkpoint.
 
-**Decided by the orchestrator, for Jiri to confirm**
+**Confirmed by Jiri at checkpoint 1 (21 Dec 2026):** Q4, Q13, R26 (30 and 120 minutes), R27, styling, Q10 (public), Q3 and Q12, and all other defaults below.
+
+**Decided by the orchestrator, confirmed by Jiri**
 
 - **Q4 · Promise on an open case nobody owns.** The operator who logs it becomes the owner: `taken`, then `promise` (R9). A case that already has an owner keeps it. This fits PRD user story 3.
 - **Q13 · Answered count in the call log strip.** Kept as `answeredCalls`, because the sketch shows it. 1D adds it to `CallLogVsReality`.

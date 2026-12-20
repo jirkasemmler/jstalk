@@ -2,7 +2,7 @@
 
 Live progress of the build. Only the orchestrator edits this file, right after each event, in its main checkout, so you can watch it change. It's committed at each checkpoint. Legend per task: **spec** written · **spec ok** reviewed · **code** pull request open · **review ok** · **merged**.
 
-Status: checkpoint 1, waiting for Jiri · Last update: 23:41
+Status: step 1 and leaf specs · Last update: 00:23
 
 ## Before code
 
@@ -11,7 +11,7 @@ Status: checkpoint 1, waiting for Jiri · Last update: 23:41
 - [x] Contract spec written
 - [x] Contract spec reviewed
 - [x] Design token plan reviewed
-- [ ] **Checkpoint 1: Jiri approved specs and token plan**
+- [x] **Checkpoint 1: Jiri approved specs and token plan**
 
 ## Step 1 · Foundation and design system
 
@@ -54,6 +54,7 @@ Status: checkpoint 1, waiting for Jiri · Last update: 23:41
 
 Newest first, one line per event: time, task, what happened, link.
 
+- 00:23 · checkpoint 1 · Jiri approved specs, token plan and all proposed defaults
 - 23:41 · checkpoint 1 · reached, waiting for Jiri's approval of contract spec and token plan
 - 23:41 · 1D design · token plan approved by reviewer after 3 rounds
 - 23:40 · 1D design · re-review: all 8 majors resolved, 2 small ones left (text limits from contract, Ola timeline wireframe); sent back
