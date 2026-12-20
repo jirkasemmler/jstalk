@@ -2,7 +2,7 @@
 
 Live progress of the build. Only the orchestrator edits this file, right after each event, in its main checkout, so you can watch it change. It's committed at each checkpoint. Legend per task: **spec** written · **spec ok** reviewed · **code** pull request open · **review ok** · **merged**.
 
-Status: step 1 and leaf specs · Last update: 00:42
+Status: step 1 and leaf specs · Last update: 00:45
 
 ## Before code
 
@@ -18,7 +18,7 @@ Status: step 1 and leaf specs · Last update: 00:42
 | Task | spec | spec ok | code | review ok | merged |
 | --- | --- | --- | --- | --- | --- |
 | 1 Foundation | [x] | [x] | [x] | [x] | [x] |
-| 1D Design system | [x] | [x] | [ ] | [ ] | [ ] |
+| 1D Design system | [x] | [x] | [x] | [ ] | [ ] |
 
 ## Step 2 · Work tree
 
@@ -33,10 +33,10 @@ Status: step 1 and leaf specs · Last update: 00:42
 | 2.2.3 Customer timeline | [x] | [x] | [ ] | [ ] | [ ] |
 | 2.2.4 Dialogs | [x] | [x] | [ ] | [ ] | [ ] |
 | 2.2 Operator UI branch merged | | | | [ ] | [ ] |
-| 2.3 Control center | [x] | [ ] | [ ] | [ ] | [ ] |
-| 2.4.1 Dockerfiles, compose, Caddy | [x] | [ ] | [ ] | [ ] | [ ] |
-| 2.4.2 Terraform and manual | [x] | [ ] | [ ] | [ ] | [ ] |
-| 2.4.3 GitHub Actions | [x] | [ ] | [ ] | [ ] | [ ] |
+| 2.3 Control center | [x] | [x] | [ ] | [ ] | [ ] |
+| 2.4.1 Dockerfiles, compose, Caddy | [x] | [x] | [ ] | [ ] | [ ] |
+| 2.4.2 Terraform and manual | [x] | [x] | [ ] | [ ] | [ ] |
+| 2.4.3 GitHub Actions | [x] | [x] | [ ] | [ ] | [ ] |
 | 2.4 Infra branch merged | | | | [ ] | [ ] |
 
 - [ ] **Checkpoint 2: Jiri approved step 2**
@@ -54,6 +54,9 @@ Status: step 1 and leaf specs · Last update: 00:42
 
 Newest first, one line per event: time, task, what happened, link.
 
+- 00:45 · 2.3 + 2.4.x specs · all four approved after second round
+- 00:45 · 1D design · PR [#3](https://github.com/jirkasemmler/jstalk/pull/3) opened (112 unit + 43 a11y tests, 20 screenshots); reviewer dispatched. 2.3/2.4.x specs revised, re-review dispatched
+- 00:45 · wave 1 · PR #4 (7 leaf specs) merged; implementers dispatched for 2.1.1 and 2.1.3 (PRs into branch/2.1-api); 1D PR #3 opened, waiting for designer's report
 - 00:42 · 1 Foundation · PR #2 merged to main (CI green, review approved); branches branch/2.1-api and branch/2.4-infra created
 - 00:41 · 2.3 + 2.4.x specs · review: 2.3 one major (DemoPanel → added to 1D), 2.4.1 smoke vs stubs, 2.4.2 deploy status per SHA + rollback + own VPC + alphanumeric secrets, 2.4.3 status per SHA; sent back
 - 00:40 · 2.2.x specs · all four approved after second round
