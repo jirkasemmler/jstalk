@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  createElement,
   useContext,
   type AnchorHTMLAttributes,
   type ComponentType,
@@ -27,6 +28,7 @@ export function LinkProvider({
   return <LinkContext.Provider value={component}>{children}</LinkContext.Provider>;
 }
 
-export function useLink(): LinkComponent {
-  return useContext(LinkContext);
+/** A link that renders whatever component the screen registered with `LinkProvider`. */
+export function AppLink(props: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) {
+  return createElement(useContext(LinkContext), props);
 }

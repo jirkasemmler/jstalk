@@ -95,7 +95,9 @@ function OpenBox(p: Extract<CaseBoxProps, { state: 'open' }> & Common) {
         )}
       >
         <div className="flex items-baseline gap-3">
-          <span className="text-base font-semibold text-text-primary">Waiting</span>
+          <span aria-hidden className="text-base font-semibold text-text-primary">
+            Waiting
+          </span>
           <WaitTime since={p.waitingSince} now={p.now} live={p.live} size="box" />
         </div>
         <div className="flex items-center gap-3 text-base text-text-primary">

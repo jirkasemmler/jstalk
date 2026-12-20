@@ -30,6 +30,7 @@ import {
   operators,
   ownedAllowed,
   petr,
+  petrClosedTimeline,
   petrTimeline,
   summary,
   tomas,
@@ -402,7 +403,7 @@ export function Domain() {
       >
         <Stack gap={4}>
           <TimelineList items={petrTimeline} />
-          <TimelineList items={petrTimeline.map((i) => ({ ...i, section: 'earlier' as const }))} />
+          <TimelineList items={petrClosedTimeline} />
           <TimelineList items={[]} />
           <TimelineList items={[]} loading />
           <TimelineList items={[]} error="The server did not answer." onRetry={noop} />
@@ -478,15 +479,23 @@ export function Domain() {
       </State>
       <State
         id="handoverdialog--states"
-        label="HandoverDialog: nothing selected, submitting, error, no one available"
+        label="HandoverDialog: nothing selected, a colleague selected, submitting, error, no one available"
         components="HandoverDialog"
       >
         <Stack gap={4}>
           <HandoverDialog
             {...dialogBase}
             operators={operators}
-            ownerId={tomas.id}
+            ownerId={null}
             viewerId={viewerId}
+            onConfirm={noop}
+          />
+          <HandoverDialog
+            {...dialogBase}
+            operators={operators}
+            ownerId={null}
+            viewerId={viewerId}
+            initialOperatorId={tomas.id}
             onConfirm={noop}
           />
           <HandoverDialog

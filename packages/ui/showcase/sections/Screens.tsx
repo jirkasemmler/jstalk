@@ -29,7 +29,7 @@ import {
   operators,
   ownedAllowed,
   petr,
-  petrTimeline,
+  petrClosedTimeline,
   summary,
   tomas,
   unnamed,
@@ -42,8 +42,12 @@ import { Group, State } from '../State';
 const noop = () => undefined;
 
 export function WorkListScreen() {
+  const [takes, setTakes] = useState(0);
   return (
     <>
+      <output hidden data-testid="take-count">
+        {takes}
+      </output>
       <AppHeader operatorName={eva.name} onSignOut={noop} />
       <PageShell>
         <PageHeader title="Work list" meta="Sun 20 Dec, updated 10:00" />
@@ -61,7 +65,7 @@ export function WorkListScreen() {
               viewerId={viewerId}
               allowedActions={unownedAllowed}
               href="#/screen/timeline"
-              onTake={noop}
+              onTake={() => setTakes((n) => n + 1)}
               live={false}
             />
           </CaseTable>
@@ -159,11 +163,7 @@ export function TimelineScreen({ open = true }: { open?: boolean }) {
         )}
         <Stack gap={3}>
           <SectionHeading title="Timeline" aside="newest first" />
-          <TimelineList
-            items={
-              open ? olaTimeline : petrTimeline.map((i) => ({ ...i, section: 'earlier' as const }))
-            }
-          />
+          <TimelineList items={open ? olaTimeline : petrClosedTimeline} />
         </Stack>
       </PageShell>
     </>

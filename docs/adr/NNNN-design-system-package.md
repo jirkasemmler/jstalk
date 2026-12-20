@@ -17,7 +17,7 @@ Both apps (the Next.js operator app and the Vite control center) must look like 
 - **Wait scale:** the display thresholds (30 and 120 minutes) are a constant exported from the package. The API returns no wait level (contract R26).
 - **Red is reserved** for an urgent wait. Errors use ink, an icon and a heavy outline.
 - **Showcase and checks:** a Vite app inside the package shows every component in every state with a fixed clock. Contrast, source rules and accessibility are checked by the package's own tests.
-- **Standalone in wave 0:** dependencies are installed inside `packages/ui`; the root lockfile and root scripts are added after the foundation merges.
+- **Root workspace:** `packages/ui` is a workspace of the root `package.json`. The root lint, typecheck and test scripts cover it, and the root adds `showcase` and `test:a11y` scripts.
 
 ## Alternatives considered
 

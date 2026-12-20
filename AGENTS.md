@@ -29,6 +29,8 @@ The foundation step defines these as npm scripts in the root `package.json`. Kee
 | `npm run typecheck` | `tsc` in all workspaces |
 | `npm run test` | Unit and integration tests (Vitest) |
 | `npm run test:e2e` | Playwright end-to-end tests |
+| `npm run showcase` | Design system showcase on port 6006 (`packages/ui`) |
+| `npm run test:a11y` | Showcase build, then axe and e2e checks of `packages/ui` (needs `npx playwright install chromium`) |
 | `npm run openapi` | Generate `openapi.json` from the Zod schemas |
 | `npm run openapi:check` | Fail when `openapi.json` differs from the Zod schemas (CI) |
 | `npm run mock` | Prism mock server from `openapi.json` on port 4010 |

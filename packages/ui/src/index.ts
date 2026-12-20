@@ -1,7 +1,7 @@
 export { cn } from './lib/cn';
 export { WAIT_THRESHOLDS, waitLevel, formatWait, minutesBetween, spokenWait } from './lib/wait';
 export { TimeProvider, useTime, formatClock, formatWhen, formatDuration } from './lib/time';
-export { LinkProvider, useLink, type LinkComponent } from './lib/link';
+export { LinkProvider, AppLink, type LinkComponent } from './lib/link';
 export * from './types';
 
 export { Icon, type IconName } from './components/base/Icon';

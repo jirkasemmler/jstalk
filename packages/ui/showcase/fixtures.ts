@@ -214,3 +214,53 @@ export const ownedAllowed = {
   addNote: true,
   logPromise: true,
 };
+
+/** Petr's case, closed on 19 Dec at 15:10 by Tomáš: no open case, every item is earlier. */
+const d19 = (hhmm: string) => `2026-12-19T${hhmm}:00+01:00`;
+export const petrClosedTimeline: TimelineItemView[] = [
+  {
+    kind: 'event',
+    id: 'pc5',
+    at: d19('15:10'),
+    section: 'earlier',
+    event: {
+      type: 'closed',
+      operator: tomas,
+      targetOperator: null,
+      text: 'Delivery date confirmed by phone',
+    },
+  },
+  {
+    kind: 'call',
+    id: 'pc4',
+    at: d19('15:00'),
+    section: 'earlier',
+    call: {
+      type: 'answered',
+      durationSeconds: 120,
+      operator: tomas,
+      note: 'delivery date confirmed',
+    },
+  },
+  {
+    kind: 'event',
+    id: 'pc3',
+    at: d19('14:50'),
+    section: 'earlier',
+    event: { type: 'taken', operator: tomas, targetOperator: null, text: null },
+  },
+  {
+    kind: 'call',
+    id: 'pc2',
+    at: d19('14:40'),
+    section: 'earlier',
+    call: { type: 'missed', durationSeconds: null, operator: null, note: null },
+  },
+  {
+    kind: 'event',
+    id: 'pc1',
+    at: d19('14:40'),
+    section: 'earlier',
+    event: { type: 'opened', operator: null, targetOperator: null, text: null },
+  },
+];

@@ -233,3 +233,31 @@ describe('CaseBox last closed summary', () => {
     expect(screen.getByText('Last case closed 09:00.')).toBeInTheDocument();
   });
 });
+
+describe('CaseRow keyboard access to the full promise', () => {
+  it('describes the row link with the reason or promise text', () => {
+    render(
+      <TimeProvider now="2026-12-20T10:00:00+01:00">
+        <table>
+          <tbody>
+            <CaseRow
+              customer={ola}
+              waitingSince={waits.m11}
+              callCount={0}
+              latestPromise={olaPromise}
+              openReason="promise"
+              owner={tomas}
+              viewerId={viewerId}
+              allowedActions={noneAllowed}
+              href="#x"
+              live={false}
+            />
+          </tbody>
+        </table>
+      </TimeProvider>,
+    );
+    expect(screen.getByRole('link', { name: ola.name! })).toHaveAccessibleDescription(
+      `Promised: ${olaPromise.text}`,
+    );
+  });
+});

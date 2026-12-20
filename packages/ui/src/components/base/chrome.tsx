@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { useLink } from '../../lib/link';
+import { AppLink } from '../../lib/link';
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { Icon } from './Icon';
@@ -19,17 +19,16 @@ export function PageHeader({
   meta?: ReactNode;
   actions?: ReactNode;
 }) {
-  const Link = useLink();
   return (
     <header className="flex flex-col gap-2">
       {backHref ? (
-        <Link
+        <AppLink
           href={backHref}
           className="inline-flex w-fit items-center gap-1.5 rounded-md text-base font-semibold text-accent hover:underline"
         >
           <Icon name="back" />
           {backLabel}
-        </Link>
+        </AppLink>
       ) : null}
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <div className="flex flex-wrap items-baseline gap-x-4">

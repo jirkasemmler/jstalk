@@ -41,12 +41,13 @@ export const waitStyles: Record<
 export function useWaitMinutes(since: string, now?: string, live = true): number {
   const ctx = useTime();
   const [clock, setClock] = useState<number | null>(null);
+  const [mountedAt] = useState(() => Date.now());
   useEffect(() => {
     if (!live) return;
     const id = setInterval(() => setClock(Date.now()), 30_000);
     return () => clearInterval(id);
   }, [live]);
-  const reference = clock ?? now ?? ctx.now ?? Date.now();
+  const reference = clock ?? now ?? ctx.now ?? mountedAt;
   return minutesBetween(since, reference);
 }
 

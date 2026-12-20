@@ -216,15 +216,17 @@ function HandoverBody({
   operators,
   ownerId,
   viewerId,
+  initialOperatorId,
   onConfirm,
 }: {
   props: ShellProps;
   operators: OperatorRef[];
   ownerId: string | null;
   viewerId: string;
+  initialOperatorId?: string;
   onConfirm: (operatorId: string) => void;
 }) {
-  const [selected, setSelected] = useState<string | undefined>();
+  const [selected, setSelected] = useState<string>(initialOperatorId ?? '');
   const options = operators.map((o) => {
     const reason = o.id === ownerId ? ' (current owner)' : o.id === viewerId ? ' (you)' : '';
     return { value: o.id, label: o.name + reason, disabled: reason !== '' };
@@ -259,6 +261,8 @@ export function HandoverDialog(
     operators: OperatorRef[];
     ownerId: string | null;
     viewerId: string;
+    /** Preselect a colleague (the user can still change it). */
+    initialOperatorId?: string;
     onConfirm: (operatorId: string) => void;
   },
 ) {
@@ -270,6 +274,7 @@ export function HandoverDialog(
       operators={props.operators}
       ownerId={props.ownerId}
       viewerId={props.viewerId}
+      initialOperatorId={props.initialOperatorId}
       onConfirm={props.onConfirm}
     />,
   );

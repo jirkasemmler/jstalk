@@ -1,8 +1,8 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
-import { useLink } from '../../lib/link';
+import { AppLink } from '../../lib/link';
 import { Button } from '../base/Button';
 import { Table, TableBody, TableCell, TableRow } from '../base/Table';
 import { Tooltip } from '../base/Tooltip';
@@ -89,7 +89,7 @@ export function CaseRow({
   now?: string;
   live?: boolean;
 }) {
-  const Link = useLink();
+  const detailId = useId();
   const title = customer.name ?? customer.phoneNumber;
   const detail = latestPromise ? `Promised: ${latestPromise.text}` : reasonText[openReason];
   const stretch = 'rounded-sm text-md font-semibold text-text-primary after:absolute after:inset-0';
@@ -101,11 +101,16 @@ export function CaseRow({
       <TableCell className="min-w-0">
         <div className="truncate">
           {href ? (
-            <Link href={href} onClick={onOpen} className={stretch}>
+            <AppLink href={href} onClick={onOpen} className={stretch} aria-describedby={detailId}>
               {title}
-            </Link>
+            </AppLink>
           ) : (
-            <button type="button" onClick={onOpen} className={cn(stretch, 'text-left')}>
+            <button
+              type="button"
+              onClick={onOpen}
+              className={cn(stretch, 'text-left')}
+              aria-describedby={detailId}
+            >
               {title}
             </button>
           )}
@@ -120,7 +125,11 @@ export function CaseRow({
       </TableCell>
       <TableCell className="min-w-0">
         <Tooltip content={detail}>
-          <span className="block truncate text-base text-text-secondary" tabIndex={-1}>
+          <span
+            id={detailId}
+            className="block truncate text-base text-text-secondary"
+            tabIndex={-1}
+          >
             {detail}
           </span>
         </Tooltip>

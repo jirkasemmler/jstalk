@@ -28,6 +28,7 @@ test.describe('AC10 CaseRow link and Take', () => {
   test('Take does not navigate, the rest of the row does', async ({ page }) => {
     await openScreen(page, 'worklist');
     await page.getByRole('button', { name: 'Take' }).click();
+    await expect(page.getByTestId('take-count')).toHaveText('1'); // onTake called once
     expect(new URL(page.url()).hash).toBe('#/screen/worklist');
     // The stretched link covers the whole row, so click by position like a person would.
     const cell = await page.getByRole('cell', { name: 'Missed call' }).first().boundingBox();
