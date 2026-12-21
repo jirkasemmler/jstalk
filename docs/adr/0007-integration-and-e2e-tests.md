@@ -1,6 +1,6 @@
 # 0007 · Integration and end-to-end tests over many unit tests
 
-Status: accepted · Date: 2026-12-20
+Status: accepted · Date: 2026-12-20 · Amended by [0017](0017-component-and-config-unit-tests.md)
 
 ## Context
 
