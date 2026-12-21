@@ -4,7 +4,7 @@ Status: accepted · Date: 2026-12-21
 
 ## Context
 
-The build task asks for sign-up without e-mail verification, and for two seeded operators with known passwords listed in the README, so evaluators can try the handover. The same images run locally and on the hosted VM, and the seed loads into any empty database, also in production.
+The build task asks for open sign-up with no mail service, and for two seeded operators with known passwords listed in the README, so evaluators can try the handover. The same images run locally and on the hosted VM, and the seed loads into any empty database, also in production.
 
 ## Decision
 

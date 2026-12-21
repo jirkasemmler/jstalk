@@ -13,6 +13,7 @@ The focus of ADR 0007 stays: case rules are proven by integration tests, journey
 - **`packages/ui`**: component rules such as the wait levels, which buttons the flags show, dialog limits and token contrast.
 - **`packages/contract`**: schema limits, examples and the generated OpenAPI document.
 - **Configuration and session helpers**: the control center's config order, the page proxy with the production cookie name, and the handling of `401` answers.
+- **The allowed-actions helper**, whose flags every screen relies on.
 - **Branches a request can't force**, such as a write conflict in the case core.
 
 ## Alternatives considered
