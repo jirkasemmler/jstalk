@@ -17,7 +17,7 @@ Calls are simulated by a separate **control center** app that plays the phone sy
 
 ## Run it locally
 
-Needs Node 22 or newer (`. On Node older than 24.18, `npm install` prints `EBADENGINE` warnings for Prism, which only `npm run mock` and some tests use; the app runs fine.nvmrc` says 24). No `.env` file is needed; `.env.example` lists the variables and their development defaults.
+Needs Node 22 or newer (`.nvmrc` says 24). On Node older than 24.18, `npm install` prints `EBADENGINE` warnings for Prism, which only `npm run mock` and some tests use; the app runs fine. No `.env` file is needed; `.env.example` lists the variables and their development defaults.
 
 ```bash
 npm install
