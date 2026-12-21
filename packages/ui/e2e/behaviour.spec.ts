@@ -24,6 +24,44 @@ test.describe('AC9 dialogs', () => {
   }
 });
 
+test.describe('HandoverDialog select', () => {
+  test('keyboard pick keeps focus on the trigger and the open list leaves the footer reachable', async ({
+    page,
+  }) => {
+    await openShowcase(page);
+    await page.getByRole('button', { name: 'Open hand over dialog' }).click();
+    const dialog = page.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await page.keyboard.press('Tab'); // the close button first, then the select
+    const trigger = dialog.getByRole('combobox');
+    if (!(await trigger.evaluate((el) => el === document.activeElement)))
+      await page.keyboard.press('Tab');
+    await expect(trigger).toBeFocused();
+    await page.keyboard.press('Enter');
+    const list = page.getByRole('listbox');
+    await expect(list).toBeVisible();
+
+    // The open list must not cover Cancel or Hand over.
+    const listBox = (await list.boundingBox())!;
+    for (const name of ['Cancel', 'Hand over']) {
+      // The rest of the page is aria-hidden while the list is open, so find the buttons by text.
+      const b = (await page.locator(`[role="dialog"] button:text-is("${name}")`).boundingBox())!;
+      expect(listBox.y + listBox.height, name).toBeLessThanOrEqual(b.y);
+    }
+
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await expect(list).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await expect(trigger).toHaveText('Marta Horáková');
+    // Tab stays inside the dialog and reaches the footer.
+    await page.keyboard.press('Tab');
+    await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(dialog.getByRole('button', { name: 'Hand over' })).toBeFocused();
+  });
+});
+
 test.describe('AC10 CaseRow link and Take', () => {
   test('Take does not navigate, the rest of the row does', async ({ page }) => {
     await openScreen(page, 'worklist');

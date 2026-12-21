@@ -8,7 +8,10 @@ const at = (hhmm: string, date = '2026-12-20') => `${date}T${hhmm}:00+01:00`;
 
 export const eva: OperatorRef = { id: 'u-eva', name: 'Eva Nováková' };
 export const tomas: OperatorRef = { id: 'u-tomas', name: 'Tomáš Svoboda' };
+export const marta: OperatorRef = { id: 'u-marta', name: 'Marta Horáková' };
 export const operators = [eva, tomas];
+/** Three operators, so a handover has someone to pick when the viewer and the owner are greyed out. */
+export const threeOperators = [eva, tomas, marta];
 export const viewerId = eva.id;
 
 export const anna: CustomerRef = {

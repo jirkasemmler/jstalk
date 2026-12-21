@@ -247,6 +247,7 @@ function HandoverBody({
           value={selected}
           onValueChange={setSelected}
           placeholder="Choose a colleague"
+          reserveSpace
           disabled={props.submitting || !available}
         />
       </Field>
