@@ -46,7 +46,7 @@ How many tokens the build used, by role and model: [`ai-usage.md`](ai-usage.md).
 
 ## Dependency overrides
 
-Two development tools have no release without outdated or vulnerable dependencies, so the root `package.json` replaces those. Check whether they are still needed when you upgrade the tools.
+The root `package.json` overrides some dependencies of three development tools. `drizzle-kit` and Prism have no release without outdated or vulnerable packages, and the ESLint plugins lag behind ESLint. Check whether the overrides are still needed when you upgrade the tools.
 
 - **`drizzle-kit`**: `@esbuild-kit/esm-loader` is replaced by `tsx`, its successor.
 - **Prism** (`npm run mock`): `json-schema-ref-parser` is replaced by its maintained successor, and `postman-collection` by the empty stand-in in [`tools/postman-collection`](../tools/postman-collection/index.cjs), because we never read Postman files.
