@@ -1,7 +1,13 @@
+import { getDb } from '@/server/db/client';
 import { corsPreflight } from '@/server/http/cors';
-import { stubRoute } from '@/server/http/route';
+import { apiRoute, json } from '@/server/http/route';
+import { listOperators } from '@/server/queries/operators';
 
 export const dynamic = 'force-dynamic';
 
-export const GET = stubRoute({ auth: 'sessionOrApiKey', cors: true });
+export const GET = apiRoute({
+  auth: 'sessionOrApiKey',
+  cors: true,
+  handler: () => json({ operators: listOperators(getDb()) }),
+});
 export const OPTIONS = corsPreflight;
