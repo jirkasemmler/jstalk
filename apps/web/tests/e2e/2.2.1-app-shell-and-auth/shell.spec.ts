@@ -213,3 +213,17 @@ test('AC17 · signInAs returns the seeded id and name; routeJson checks the body
   expect(answered.status).toBe(200);
   expect(CasesResponseSchema.parse(answered.body)).toEqual({ cases: [] });
 });
+
+test('the links between the sign-in and sign-up pages navigate on the client', async ({ page }) => {
+  await page.goto('/sign-in');
+  // A marker on window survives a client-side navigation and is lost by a full page load.
+  await page.evaluate(() => {
+    (window as unknown as { __softNav: boolean }).__softNav = true;
+  });
+  await page.getByRole('link', { name: 'Create an account' }).click();
+  await expect(page).toHaveURL(/\/sign-up$/);
+  await expect(page.getByRole('heading', { name: 'Create account' })).toBeVisible();
+  expect(await page.evaluate(() => (window as unknown as { __softNav?: boolean }).__softNav)).toBe(
+    true,
+  );
+});
