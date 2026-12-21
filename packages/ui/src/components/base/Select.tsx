@@ -74,9 +74,9 @@ export function Select({
               e.preventDefault();
               trigger.current?.focus({ preventScroll: true });
             }}
-            className="ui-popover z-50 min-w-(--radix-select-trigger-width) overflow-hidden rounded-md border border-border-subtle bg-surface-raised shadow-elev-1"
+            className="ui-popover z-50 min-w-(--radix-select-trigger-width) max-h-(--radix-select-content-available-height) overflow-hidden rounded-md border border-border-subtle bg-surface-raised shadow-elev-1"
           >
-            <S.Viewport className={cn('p-1', reserveSpace && 'max-h-40')}>
+            <S.Viewport className={cn('min-h-0 p-1', reserveSpace && 'max-h-40')}>
               {options.length === 0 ? (
                 <div className="px-3 py-2 text-sm text-text-secondary">
                   {emptyMessage ?? 'Nothing to choose.'}

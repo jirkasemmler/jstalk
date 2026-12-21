@@ -31,6 +31,10 @@ import {
 import { operators } from '../fixtures';
 import { Group, State } from '../State';
 
+const manyOperators = Array.from({ length: 40 }, (_, i) => ({
+  value: `op-${i + 1}`,
+  label: `Operator ${i + 1}`,
+}));
 const opts = operators.map((o) => ({ value: o.id, label: o.name }));
 
 export function Base() {
@@ -134,6 +138,15 @@ export function Base() {
             <Select options={[]} emptyMessage="No operators yet." />
           </Field>
         </Stack>
+      </State>
+      <State
+        id="select--long"
+        label="Select with 40 options: the list stays inside the window and scrolls"
+        components="Select"
+      >
+        <Field label="Operator (40 to choose from)">
+          <Select options={manyOperators} />
+        </Field>
       </State>
       <State
         id="table--states"
