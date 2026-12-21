@@ -49,7 +49,7 @@ export function recordCall(
 
   return writeTransaction(db, (tx) => {
     let operator: { id: string; name: string } | null = null;
-    if (input.type === 'answered') {
+    if (input.type === 'answered' && input.operatorId !== undefined) {
       operator =
         tx
           .select({ id: user.id, name: user.name })
@@ -64,11 +64,12 @@ export function recordCall(
       id: newId('call'),
       seq: nextSeq(tx),
       customerId: customer.id,
+      direction: 'incoming' as const,
       type: input.type,
       startedAt,
       durationSeconds: input.type === 'answered' ? input.durationSeconds : null,
       operatorId: operator?.id ?? null,
-      note: input.type === 'answered' ? (input.note ?? null) : null,
+      note: input.type === 'missed' ? null : (input.note ?? null),
       caseId: null as string | null,
       createdAt: now,
     };
@@ -116,6 +117,7 @@ export function recordCall(
       call: {
         id: call.id,
         customerId: customer.id,
+        direction: call.direction,
         type: call.type,
         startedAt: new Date(startedAt).toISOString(),
         durationSeconds: call.durationSeconds,

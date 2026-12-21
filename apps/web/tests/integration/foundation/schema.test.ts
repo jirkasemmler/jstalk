@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { getDb } from '@/server/db/client';
 import * as schema from '@/server/db/schema';
 import { newId } from '@/server/db/ids';
@@ -31,7 +31,7 @@ describe('migrated schema', () => {
     expect(() => openCase(addCustomer())).not.toThrow();
   });
 
-  it('AC12 · rejects an answered call without an operator', async () => {
+  it('AC12 · accepts only the fields that fit the call type', async () => {
     const operator = await createOperator('Op', 'schema-op@jstalk.test', 'password-1234');
     const customerId = addCustomer();
     const call = (over: Partial<typeof schema.calls.$inferInsert>) =>
@@ -50,7 +50,6 @@ describe('migrated schema', () => {
         })
         .run();
 
-    expect(() => call({ operatorId: null })).toThrow(/CHECK/i);
     expect(() => call({ durationSeconds: null })).toThrow(/CHECK/i);
     expect(() => call({ type: 'missed' })).toThrow(/CHECK/i); // duration and operator only when answered
     expect(() =>
@@ -60,6 +59,62 @@ describe('migrated schema', () => {
     expect(() =>
       call({ type: 'voicemail', durationSeconds: null, operatorId: null }),
     ).not.toThrow();
+  });
+
+  describe('4.0 AC2 · direction, type and fields', () => {
+    let seq = 2e9;
+    let operatorId: string;
+    let customerId: string;
+    beforeAll(async () => {
+      operatorId = (await createOperator('Op', 'calls-op@jstalk.test', 'password-1234')).id;
+      customerId = addCustomer();
+    });
+
+    type Row = Partial<typeof schema.calls.$inferInsert>;
+    const insert = (row: Row & Pick<Row, 'type'>) =>
+      db
+        .insert(schema.calls)
+        .values({
+          id: newId('call'),
+          seq: seq++,
+          customerId,
+          startedAt: 1,
+          createdAt: 1,
+          ...row,
+          type: row.type!,
+        })
+        .run();
+    /** `'op'` stands for the operator, which exists only once the tests run. */
+    const run = (row: Row & Pick<Row, 'type'>) =>
+      insert({ ...row, operatorId: row.operatorId === 'op' ? operatorId : row.operatorId });
+
+    it.each<Row & Pick<Row, 'type'>>([
+      { type: 'answered', durationSeconds: 0 },
+      { type: 'answered', durationSeconds: 5, operatorId: 'op', note: 'x' },
+      { type: 'missed' },
+      { type: 'voicemail' },
+      { type: 'voicemail', note: 'x' },
+      { direction: 'outgoing', type: 'answered', operatorId: 'op' },
+      { direction: 'outgoing', type: 'no_answer', operatorId: 'op', note: 'x' },
+    ])('accepts %o', (row) => {
+      expect(() => run(row)).not.toThrow();
+    });
+
+    it.each<Row & Pick<Row, 'type'>>([
+      { type: 'answered' },
+      { type: 'answered', durationSeconds: -1 },
+      { type: 'missed', note: 'x' },
+      { type: 'missed', operatorId: 'op' },
+      { type: 'voicemail', operatorId: 'op' },
+      { type: 'voicemail', durationSeconds: 5 },
+      { type: 'no_answer' },
+      { type: 'no_answer', operatorId: 'op' },
+      { direction: 'outgoing', type: 'answered' },
+      { direction: 'outgoing', type: 'no_answer', operatorId: 'op', durationSeconds: 5 },
+      { direction: 'outgoing', type: 'missed', operatorId: 'op' },
+    ])('rejects %o', (row) => {
+      expect(() => run(row)).toThrow(/CHECK/i);
+    });
   });
 
   it('has foreign keys on', () => {

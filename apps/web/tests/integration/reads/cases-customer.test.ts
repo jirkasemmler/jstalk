@@ -128,6 +128,7 @@ describe('customer', () => {
       addNote: false,
       logPromise: false,
       reopen: true,
+      callBack: false,
     });
     expect(body.canLogPromise).toBe(true);
     expect(body.canReopen).toBe(true);

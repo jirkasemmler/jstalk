@@ -15,6 +15,13 @@
       "when": 1797809375288,
       "tag": "0001_sequence_row",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797893952027,
+      "tag": "0002_calls_direction",
+      "breakpoints": true
     }
   ]
 }
