@@ -2,7 +2,7 @@
 
 Live progress of the build. Only the orchestrator edits this file, right after each event, in its main checkout, so you can watch it change. It's committed at each checkpoint. Legend per task: **spec** written · **spec ok** reviewed · **code** pull request open · **review ok** · **merged**.
 
-Status: checkpoint 2, waiting for Jiri · Last update: 01:52
+Status: final checks · Last update: 10:33
 
 ## Before code
 
@@ -39,14 +39,14 @@ Status: checkpoint 2, waiting for Jiri · Last update: 01:52
 | 2.4.3 GitHub Actions | [x] | [x] | [x] | [x] | [x] |
 | 2.4 Infra branch merged | | | | [x] | [x] |
 
-- [ ] **Checkpoint 2: Jiri approved step 2**
+- [x] **Checkpoint 2: Jiri approved step 2**
 
 ## Step 3 · Integration and docs
 
-- [ ] End-to-end tests pass
-- [ ] README complete
-- [ ] ADRs checked against the code
-- [ ] `docs/README.md` complete
+- [x] End-to-end tests pass
+- [x] README complete
+- [x] ADRs checked against the code
+- [x] `docs/README.md` complete
 - [ ] "Done when" list checked
 - [ ] **Checkpoint 3: Jiri accepted the build**
 
@@ -54,6 +54,18 @@ Status: checkpoint 2, waiting for Jiri · Last update: 01:52
 
 Newest first, one line per event: time, task, what happened, link.
 
+- 10:33 · final check · merged main verified from a fresh clone (npm run dev, seeded numbers, OpenAPI match) and with docker/smoke.sh; ADRs 0001–0017 match the code; docs PR opened, independent Done-when audit dispatched
+- 10:31 · 3 integration · PR #27 approved (reviewer broke the rules on purpose, tests caught it), CI green, merged to main
+- 10:23 · TextLink · PR #26 fixed (Select list limited to the window, soft navigation on auth pages), approved and merged
+- 10:15 · 3 integration · PR #27 review: changes needed (4 toasts per outage, journey didn't prove reopen keeps the owner, README step 7 unfollowable); sent back
+- 10:11 · 3 integration · PR [#27](https://github.com/jirkasemmler/jstalk/pull/27) opened, CI green: real-API journeys, repeat call, seeded facts, README proven on a fresh clone; reviewer dispatched
+- 10:08 · TextLink · PR #26 review: changes needed (long Select list runs off screen; auth page links do a full reload); designer fixing both
+- 10:07 · contract cleanup · PR #24 approved (2 minors go to integration) and merged
+- 10:07 · step 3 · small PRs [#24](https://github.com/jirkasemmler/jstalk/pull/24) (contract cleanup) and [#26](https://github.com/jirkasemmler/jstalk/pull/26) (TextLink) opened; reviewers dispatched
+- 10:07 · docs · PR #25 approved and merged (ADRs 0014–0017, index, AGENTS.md); 0007 and 0012 to be re-checked after integration
+- 10:02 · docs · PR [#25](https://github.com/jirkasemmler/jstalk/pull/25) review: 3 majors in the orchestrator's ADRs (handover rule, private repo, ADR 0007 outgrown); fixed, ADRs 0016 (open demo access) and 0017 (unit test scope) added; re-review dispatched
+- 10:00 · docs · final ADR check: ADRs 0014 (allowed actions) and 0015 (public API docs) added, index and AGENTS.md updated; PR opened, reviewer dispatched
+- 09:59 · checkpoint 2 · Jiri approved step 2 and the step 3 plan; integration implementer and designer (TextLink) dispatched
 - 01:52 · checkpoint 2 · reached, waiting for Jiri's approval before integration
 - 01:52 · 2.2 Operator UI · branch PR #22 approved (4 minors for step 3) and merged to main. Step 2 complete
 - 01:51 · 2.2 Operator UI · lead opened branch PR [#22](https://github.com/jirkasemmler/jstalk/pull/22), CI green, full journey walked by hand (incl. repeat call joining the case); reviewer dispatched
