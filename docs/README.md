@@ -40,6 +40,10 @@ JSTalk answers one question for the support operators of a small online store: *
 
 - Deployment manual: [`deploy/README.md`](../deploy/README.md).
 
+## AI usage
+
+How many tokens the build used, by role and model: [`ai-usage.md`](ai-usage.md).
+
 ## Working specs
 
 Task specs used during the build live in [`specs/`](specs/). They are kept for history and are not the final documentation.
