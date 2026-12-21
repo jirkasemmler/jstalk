@@ -21,7 +21,7 @@ A standalone tool for support operators of a small online store. It answers one 
 
 ## Commands
 
-The foundation step defines these as npm scripts in the root `package.json`. Keep the names; update this list if a script changes.
+These are npm scripts in the root `package.json`. Keep the names; update this list if a script changes.
 
 | Command | What it does |
 | --- | --- |
@@ -29,7 +29,8 @@ The foundation step defines these as npm scripts in the root `package.json`. Kee
 | `npm run lint` | ESLint and Prettier check |
 | `npm run typecheck` | `tsc` in all workspaces |
 | `npm run test` | Unit and integration tests (Vitest) |
-| `npm run test:e2e` | Playwright end-to-end tests |
+| `npm run test:e2e` | Playwright end-to-end tests of the operator app (needs `npx playwright install chromium`) |
+| `npm run test:e2e -w @jstalk/control-center` | Playwright end-to-end tests of the control center |
 | `npm run showcase` | Design system showcase on port 6006 (`packages/ui`) |
 | `npm run test:a11y` | Showcase build, then axe and e2e checks of `packages/ui` (needs `npx playwright install chromium`) |
 | `npm run openapi` | Generate `openapi.json` from the Zod schemas |
@@ -43,14 +44,14 @@ The foundation step defines these as npm scripts in the root `package.json`. Kee
 
 - **API first.** All behaviour goes through the API. The UI and the control center have no business logic. Every request and response has a Zod schema, and `openapi.json` is generated from those schemas, never edited by hand.
 - **Case rules** are defined in section 2 of the build task. Don't change them without an ADR.
-- **Tests:** integration and end-to-end first. Unit tests only for the critical core. Each acceptance criterion in a spec becomes a test.
+- **Tests:** integration and end-to-end first. Unit tests only for the critical core and the areas named in [ADR 0017](docs/adr/0017-component-and-config-unit-tests.md). Each acceptance criterion in a spec becomes a test.
 - **File ownership.** Change only the files and folders your task owns. Shared files (database schema, Zod contract, `openapi.json`) change only through a small contract pull request.
 - **Spec first.** Code from your reviewed spec in `docs/specs/`. If you must deviate, say so in the pull request description.
 - **ADRs.** A decision that matters beyond your own task gets an architecture decision record in `docs/adr/`, in the same pull request. Use the `write-adr` skill.
 - **Self-review** before every hand-over or pull request. Use the `implement-task` skill.
 - **No-gos** (PRD chapter 5): no helpdesk features, no telephony, no automated follow-up, no integrations, no team lead dashboards, nothing built inside CloudTalk.
 - **UI only from `packages/ui`.** Screens use its components and tokens, with no ad-hoc styling. A missing component goes into `packages/ui` in its own small pull request.
-- **Secrets:** never commit keys or `.env` files. Use `.env.example` for names only.
+- **Secrets:** never commit keys or `.env` files. `.env.example` holds names and development defaults only, never real secrets.
 - **Branches:** `task/<task id>-<short-name>` for leaves, `branch/<branch id>-<name>` for leads, pull requests into `main`.
 - **Commits:** conventional style (`feat:`, `fix:`, `test:`, `docs:`, `chore:`), small and focused.
 
@@ -67,10 +68,4 @@ The foundation step defines these as npm scripts in the root `package.json`. Kee
 
 ## Setup for agents
 
-The `frontend-design` skill comes from Anthropic's public skills repository. Install it once in Claude Code before the build:
-
-```
-/plugin marketplace add anthropics/skills
-```
-
-Then install the plugin that contains `frontend-design` from that marketplace.
+Nothing to install. Anthropic's `frontend-design` skill is part of the repository, in `.claude/skills/frontend-design/`, unchanged and with its Apache 2.0 license.

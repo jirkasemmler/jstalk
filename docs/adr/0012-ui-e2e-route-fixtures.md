@@ -10,7 +10,7 @@ The UI leaves (2.2.1 to 2.2.4) are built while the API leaves (2.1.x) are still 
 
 - **Sign-in is real.** Tests sign in the seeded operators (Eva, Tomáš) through the sign-in page, against the built app with the seed. `signInAs(page, who)` in `apps/web/tests/e2e/support/` does this and returns the operator's `{ id, name }`.
 - **API data is fixed in the browser.** Every `/api/v1` response a test depends on is set with `routeJson(page, path, schema, body, status?)`, which parses the body with the `@jstalk/contract` schema (the error schema for a status of 400 or more) before answering through `page.route`. A fixture that drifts from the contract fails the test before the page loads.
-- **Prism is for manual development only.**
+- **Operator UI tests don't use Prism.** It serves manual development, the control center's own end-to-end tests, and one check that the mock starts and answers.
 - **The real API is tested end to end in step 3**, in the journey tests, with no route fixtures.
 - **One client address per test.** Better Auth rate-limits sign-in and sign-up per address in production mode. The shared `test` in `support/` gives each test its own `x-forwarded-for`, so a run that signs in many times is not throttled.
 
