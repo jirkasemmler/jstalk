@@ -1,0 +1,17 @@
+# Loaded automatically by `docker compose up`: builds the images and sets local, non-production
+# secrets so a fresh clone starts with no .env. The VM runs docker-compose.yml alone.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    environment:
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-local-only-better-auth-secret-do-not-use-in-production}
+      CONTROL_CENTER_API_KEY: ${CONTROL_CENTER_API_KEY:-dev-control-center-key}
+
+  control-center:
+    build:
+      context: .
+      dockerfile: docker/control-center.Dockerfile
+    environment:
+      API_KEY: ${CONTROL_CENTER_API_KEY:-dev-control-center-key}
