@@ -1,29 +1,17 @@
-import type { Browser, Page } from '@playwright/test';
-import { expect, signInAs, test } from '../support';
+import type { Page } from '@playwright/test';
+import { expect, test } from '../support';
+import { block, freshNumber, recordCall, rowsFor, signedIn } from './helpers';
 
-// The full demo journey against the real API, with a screenshot of every dialog. It changes the
-// seeded data (Anna's case), so it runs only with SCREENSHOTS=1, on a freshly seeded database.
-test.skip(!process.env.SCREENSHOTS, 'the journey and its screenshots run only with SCREENSHOTS=1');
+// The full demo journey (build task section 8) against the real API and a seeded database: a
+// missed call arrives, Eva takes it, logs a promise, hands it over, Tomáš closes it, and reopens
+// it. It uses a number of its own, so it leaves the seeded customers alone. With SCREENSHOTS=1 it
+// also takes a screenshot of every dialog.
 
 const dir = 'tests/e2e/2.2.4-dialogs/screenshots';
 
-const API_KEY = process.env.CONTROL_CENTER_API_KEY ?? 'e2e-control-center-key';
-const octet = () => Math.floor(Math.random() * 254) + 1;
-
-/** A fresh missed call from a new number, so every run starts with its own unowned open case. */
-async function newCustomerPath(page: Page): Promise<string> {
-  const from = `+4860${Math.floor(1_000_000 + Math.random() * 8_999_999)}`;
-  const response = await page.request.post('/api/v1/calls', {
-    headers: { 'X-API-Key': API_KEY },
-    data: { type: 'missed', from },
-  });
-  expect(response.ok()).toBeTruthy();
-  const { customer } = (await response.json()) as { customer: { id: string } };
-  return `/customers/${customer.id}`;
-}
-
-/** Waits out the dialog's open animation, then takes the screenshot. */
+/** Waits out the dialog's open animation, then takes the screenshot (only with SCREENSHOTS=1). */
 async function shot(page: Page, name: string) {
+  if (!process.env.SCREENSHOTS) return;
   const dialog = page.getByRole('dialog');
   if (await dialog.count()) {
     await expect.poll(() => dialog.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
@@ -31,24 +19,24 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: `${dir}/${name}-1280.png` });
 }
 
-async function signedIn(browser: Browser, who: 'eva' | 'tomas') {
-  const context = await browser.newContext({
-    viewport: { width: 1280, height: 900 },
-    baseURL: 'http://localhost:3100',
-    extraHTTPHeaders: { 'x-forwarded-for': `10.${octet()}.${octet()}.${octet()}` },
-  });
-  const page = await context.newPage();
-  await signInAs(page, who);
-  return page;
-}
-
 test('journey · take, promise, hand over, close as the colleague, reopen', async ({ browser }) => {
   const eva = await signedIn(browser, 'eva');
-  const path = await newCustomerPath(eva);
 
-  // Eva takes Anna and logs a promise.
-  await eva.goto(path);
-  await eva.getByRole('button', { name: 'Take ownership' }).click();
+  // A missed call from a new number arrives and lands under "Nobody owns".
+  const { customerId } = await recordCall(eva, freshNumber(), 'missed');
+  const path = `/customers/${customerId}`;
+  await eva.goto('/');
+  await expect(rowsFor(eva, customerId)).toHaveCount(1);
+  await expect(block(eva, 'Nobody owns').locator(`a[href="${path}"]`)).toBeVisible();
+
+  // Eva takes it from the work list: the row moves to "Mine".
+  await rowsFor(eva, customerId).getByRole('button', { name: 'Take' }).click();
+  await expect(block(eva, 'Mine').locator(`a[href="${path}"]`)).toBeVisible();
+  await expect(block(eva, 'Nobody owns').locator(`a[href="${path}"]`)).toHaveCount(0);
+
+  // She opens the timeline and logs a promise.
+  await block(eva, 'Mine').locator(`a[href="${path}"]`).click();
+  await expect(eva).toHaveURL(path);
   await expect(eva.getByRole('region', { name: 'Open case' }).getByText('You')).toBeVisible();
   await eva.getByRole('button', { name: 'Log a promise' }).click();
   await eva.getByRole('dialog').getByRole('textbox').fill('Call back with the price');
@@ -75,6 +63,7 @@ test('journey · take, promise, hand over, close as the colleague, reopen', asyn
   await eva.getByRole('dialog').getByRole('button', { name: 'Hand over' }).click();
   await expect(eva).toHaveURL(/\/$/);
   await expect(eva.getByText('Handed over to Tomáš Svoboda')).toBeVisible();
+  await expect(block(eva, 'Colleagues').locator(`a[href="${path}"]`)).toBeVisible();
 
   // Tomáš closes the case.
   const tomas = await signedIn(browser, 'tomas');
