@@ -1,0 +1,102 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy
+    # Skipped (not failed) until the repository variables exist, that is before terraform apply.
+    if: vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      SHA: ${{ github.sha }}
+      REGISTRY: ${{ vars.GCP_ARTIFACT_REPOSITORY }}
+      INSTANCE: ${{ vars.GCE_INSTANCE }}
+      ZONE: ${{ vars.GCP_ZONE }}
+      REGION: ${{ vars.GCP_REGION }}
+      APP_DOMAIN: ${{ vars.APP_DOMAIN }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
+          project_id: ${{ vars.GCP_PROJECT_ID }}
+      - uses: google-github-actions/setup-gcloud@e427ad8a34f8676edf47cf7d7925499adf3eb74f # v2
+      - name: Configure Docker for Artifact Registry
+        run: gcloud auth configure-docker "${REGION}-docker.pkg.dev" --quiet
+      - uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
+      - name: Build and push web
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          file: docker/web.Dockerfile
+          push: true
+          provenance: false
+          tags: ${{ vars.GCP_ARTIFACT_REPOSITORY }}/web:${{ github.sha }}
+          cache-from: type=gha,scope=web
+          cache-to: type=gha,scope=web,mode=max
+      - name: Build and push control center
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
+        with:
+          context: .
+          file: docker/control-center.Dockerfile
+          push: true
+          provenance: false
+          tags: ${{ vars.GCP_ARTIFACT_REPOSITORY }}/control-center:${{ github.sha }}
+          cache-from: type=gha,scope=control-center
+          cache-to: type=gha,scope=control-center,mode=max
+      - name: Set app-version on the VM
+        run: |
+          gcloud compute instances add-metadata "$INSTANCE" --zone "$ZONE" \
+            --metadata "app-version=${SHA}"
+      - name: Wait for the VM to report this version
+        run: |
+          deadline=$((SECONDS + 600))
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            status=$(gcloud compute instances get-guest-attributes "$INSTANCE" --zone "$ZONE" \
+              --query-path=jstalk/status --format='value(value)' 2>/dev/null || true)
+            echo "status: ${status:-<none yet>}"
+            case "$status" in
+              "$SHA ok") echo "VM reports $SHA ok"; exit 0 ;;
+              "$SHA failed"*) echo "::error::deploy failed on the VM: ${status#"$SHA "}"; exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "::error::the VM did not report $SHA within 10 minutes"
+          exit 1
+      - name: HTTPS checks
+        run: |
+          check() {
+            for i in $(seq 1 30); do
+              code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 15 "$1" || true)
+              echo "$1 -> ${code:-000} (attempt $i/30)"
+              [ "$code" = "200" ] && return 0
+              sleep 10
+            done
+            echo "::error::$1 did not answer 200"
+            return 1
+          }
+          check "https://${APP_DOMAIN}/api/openapi.json"
+          check "https://control.${APP_DOMAIN}/config.js"
+      - name: Summary
+        run: |
+          {
+            echo "### Deployed"
+            echo "- Commit: \`${SHA}\`"
+            echo "- App: https://${APP_DOMAIN}"
+            echo "- Control center: https://control.${APP_DOMAIN}"
+          } >> "$GITHUB_STEP_SUMMARY"
