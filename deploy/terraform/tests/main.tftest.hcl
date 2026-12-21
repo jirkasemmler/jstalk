@@ -68,6 +68,19 @@ run "network" {
   }
 }
 
+run "registry_cleanup" {
+  command = apply
+
+  assert {
+    condition = (
+      length(google_artifact_registry_repository.jstalk.cleanup_policies) == 2 &&
+      anytrue([for p in google_artifact_registry_repository.jstalk.cleanup_policies : p.action == "KEEP" && one([for v in p.most_recent_versions : v.keep_count]) == 10]) &&
+      anytrue([for p in google_artifact_registry_repository.jstalk.cleanup_policies : p.action == "DELETE" && one([for c in p.condition : c.tag_state]) == "ANY"])
+    )
+    error_message = "The repository must delete old versions except the 10 most recent."
+  }
+}
+
 run "firewall_with_iap_ssh" {
   command = apply
 

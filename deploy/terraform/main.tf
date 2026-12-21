@@ -29,6 +29,14 @@ resource "google_artifact_registry_repository" "jstalk" {
   description   = "jstalk images (web, control-center), tagged with the commit SHA"
 
   cleanup_policy_dry_run = false
+  # KEEP policies only exempt versions from deletion, so a DELETE policy is needed too.
+  cleanup_policies {
+    id     = "delete-old"
+    action = "DELETE"
+    condition {
+      tag_state = "ANY"
+    }
+  }
   cleanup_policies {
     id     = "keep-recent"
     action = "KEEP"

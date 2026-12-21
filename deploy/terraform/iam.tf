@@ -18,14 +18,15 @@ resource "google_service_account" "deploy" {
 
 # gcloud compute instances add-metadata waits for its zone operation.
 resource "google_project_iam_custom_role" "zone_operations" {
-  role_id     = "jstalkZoneOperationsGet"
+  # The suffix keeps `destroy` then `apply` working: deleted role ids stay reserved for weeks.
+  role_id     = "jstalk_zone_operations_get_${random_id.pool_suffix.hex}"
   title       = "jstalk: read zone operations"
   description = "Lets the deploy account wait for the operation that sets instance metadata."
   permissions = ["compute.zoneOperations.get"]
 }
 
 resource "google_project_iam_custom_role" "instance_deploy" {
-  role_id     = "jstalkInstanceDeploy"
+  role_id     = "jstalk_instance_deploy_${random_id.pool_suffix.hex}"
   title       = "jstalk: deploy to the VM"
   description = "Set app-version metadata on the jstalk instance and read its guest attributes."
   permissions = [

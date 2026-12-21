@@ -1,4 +1,5 @@
-# The suffix avoids the 30-day soft delete that blocks reusing a deleted pool's id after destroy.
+# The suffix avoids the 30-day soft delete that blocks reusing a deleted pool's id (and the
+# custom role ids in iam.tf) after destroy.
 resource "random_id" "pool_suffix" {
   byte_length = 4
 }

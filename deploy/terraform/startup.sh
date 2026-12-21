@@ -100,22 +100,21 @@ md_required jstalk-caddyfile >"$APP_DIR/docker/Caddyfile"
 # The VM runs the base compose file alone. Its local override must never exist here.
 rm -f "$APP_DIR/docker-compose.override.yml"
 
-# Image tags on boot. Normally the current app-version. When that SHA was already
-# handled and did not deploy (a failed deploy rolled back), prefer the last SHA that
-# did. With neither, leave the tags out: nothing app-related starts.
-app_version=$(md app-version)
-last_handled=$(cat "$STATE_DIR/last-handled" 2>/dev/null || true)
-last_deployed=$(cat "$STATE_DIR/last-deployed" 2>/dev/null || true)
-tag=""
-if is_sha "$app_version"; then
-  if [ "$app_version" = "$last_handled" ] && [ "$app_version" != "$last_deployed" ]; then
-    if is_sha "$last_deployed"; then
-      tag=$last_deployed
-    fi
-  else
-    tag=$app_version
+# Image tags on boot. Prefer the current app-version, unless it is known to have failed
+# (handled but never deployed) or is not a SHA. Then fall back to the last SHA that did
+# deploy. With neither, print nothing: the tags are left out and nothing app-related starts.
+choose_tag() {
+  local app_version=$1 last_handled=$2 last_deployed=$3
+  if is_sha "$app_version" && { [ "$app_version" != "$last_handled" ] || [ "$app_version" = "$last_deployed" ]; }; then
+    echo "$app_version"
+  elif is_sha "$last_deployed"; then
+    echo "$last_deployed"
   fi
-fi
+}
+
+tag=$(choose_tag "$(md app-version)" \
+  "$(cat "$STATE_DIR/last-handled" 2>/dev/null || true)" \
+  "$(cat "$STATE_DIR/last-deployed" 2>/dev/null || true)")
 
 (
   umask 077

@@ -13,7 +13,7 @@ Things to know before you start:
 - `gcloud`, signed in (`gcloud auth login` and `gcloud auth application-default login`).
 - Terraform **1.7 or newer** (the offline tests use mock providers).
 - A GCP project with billing enabled, and rights to create IAM, Compute Engine and Artifact Registry resources in it (project Owner is the simple choice).
-- The `gh` CLI, signed in with admin rights on the repository.
+- The `gh` CLI, signed in with admin rights on the repository, and `jq`.
 - A domain you control. You will create two DNS records.
 
 ## 1. Terraform: init, plan, apply
@@ -46,10 +46,10 @@ Create two A records at your DNS provider, both pointing to the static IP:
 terraform output dns_records
 ```
 
-| Name | Type | Value |
-| --- | --- | --- |
-| `DOMAIN` | A | `static_ip` |
-| `control.DOMAIN` | A | `static_ip` |
+| Name             | Type | Value       |
+| ---------------- | ---- | ----------- |
+| `DOMAIN`         | A    | `static_ip` |
+| `control.DOMAIN` | A    | `static_ip` |
 
 Caddy gets its certificates on its own once the names resolve and ports 80 and 443 are reachable. Check with `dig +short DOMAIN`.
 
@@ -107,6 +107,8 @@ gcloud compute instances get-guest-attributes INSTANCE --zone ZONE --query-path=
 
 The value starts with the SHA it is about: `<sha> ok` or `<sha> failed: <reason>`. If a deploy fails, the agent restores the images of the last good SHA by itself and reports the failure. A failed SHA is not retried in a loop. To retry the same SHA, delete `/var/lib/jstalk/last-handled` on the VM (the agent picks it up on its next poll), or deploy another SHA first and then this one again.
 
+**If Terraform replaces the VM** (for example after a machine type or image change that cannot be done in place), the `app-version` metadata is lost and nothing starts until you run the deploy workflow again. The data disk survives and the new VM mounts it.
+
 **Changes to `docker-compose.yml` or `docker/Caddyfile`** reach the VM only through Terraform, because they are copied into instance metadata. Run `terraform apply`, then on the VM:
 
 ```
@@ -160,17 +162,17 @@ cd deploy/terraform
 terraform destroy
 ```
 
-This removes everything Terraform created, **including the data disk and the images in the repository**. Remove the DNS records and the GitHub repository variables yourself. Because a deleted Workload Identity pool's id stays reserved for 30 days, the pool's id has a random suffix (`jstalk-gh-xxxxxxxx`), so you can apply again straight after a destroy.
+This removes everything Terraform created, **including the data disk and the images in the repository**. Remove the DNS records and the GitHub repository variables yourself. Because a deleted Workload Identity pool's id stays reserved for 30 days, the pool's id has a random suffix (`jstalk-gh-xxxxxxxx`), and the two custom IAM roles carry the same suffix, so you can apply again straight after a destroy.
 
 ## What Terraform creates
 
-| Resource | Notes |
-| --- | --- |
-| Project services | compute, artifactregistry, IAM, STS and the APIs they need; left enabled on destroy |
-| Artifact Registry `jstalk` | Docker images, keeps the 10 most recent versions of each |
-| VPC and subnet `jstalk` | Dedicated, so no default firewall rule applies |
-| Firewall | TCP 80 and 443 from anywhere; TCP 22 from IAP only (optional) |
-| Static IP, data disk, VM | `e2-small` by default, Debian 12, disk mounted at `/mnt/disks/data` |
-| Service account `jstalk-vm` | Pulls images, writes logs and metrics |
-| Service account `jstalk-deploy` | Used by GitHub Actions; may only push images and set metadata on this one VM |
-| Workload Identity Federation | Trusts only this repository's `main` branch |
+| Resource                        | Notes                                                                               |
+| ------------------------------- | ----------------------------------------------------------------------------------- |
+| Project services                | compute, artifactregistry, IAM, STS and the APIs they need; left enabled on destroy |
+| Artifact Registry `jstalk`      | Docker images, keeps the 10 most recent versions of each                            |
+| VPC and subnet `jstalk`         | Dedicated, so no default firewall rule applies                                      |
+| Firewall                        | TCP 80 and 443 from anywhere; TCP 22 from IAP only (optional)                       |
+| Static IP, data disk, VM        | `e2-small` by default, Debian 12, disk mounted at `/mnt/disks/data`                 |
+| Service account `jstalk-vm`     | Pulls images, writes logs and metrics                                               |
+| Service account `jstalk-deploy` | Used by GitHub Actions; may only push images and set metadata on this one VM        |
+| Workload Identity Federation    | Trusts only this repository's `main` branch                                         |
