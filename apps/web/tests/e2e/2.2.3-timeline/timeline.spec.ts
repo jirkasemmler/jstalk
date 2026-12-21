@@ -343,6 +343,7 @@ test.describe('customer timeline', () => {
       async (route) => {
         timelineCalls++;
         if (timelineCalls === 1) await timelineGate;
+        if (timelineCalls === 3) await new Promise(() => undefined);
         await route.fulfill({
           json: timelineResponse([callItem('c1', 5, 'open_case')]),
         });
@@ -361,8 +362,10 @@ test.describe('customer timeline', () => {
 
     // A later refetch that never answers leaves the content in place.
     customerCalls = 2;
+    timelineCalls = 2;
     await page.evaluate(() => window.dispatchEvent(new Event('focus')));
     await expect.poll(() => customerCalls).toBe(3);
+    await expect.poll(() => timelineCalls).toBe(3);
     await expect(page.getByRole('region', { name: 'Open case' })).toBeVisible();
     await expect(page.getByRole('listitem')).toHaveCount(1);
     await expect(page.getByLabel('Loading the case')).toHaveCount(0);
@@ -378,20 +381,29 @@ test.describe('customer timeline', () => {
     await expect.poll(() => counts.timeline).toBe(1);
   });
 
-  test('AC14 · a 401 ends on /sign-in and stays there', async ({ page }) => {
-    await customerJson(page, customerResponse());
-    await timelineJson(
+  for (const failing of ['timeline', 'customer'] as const) {
+    test(`AC14 · a 401 on the ${failing} GET ends on /sign-in and stays there`, async ({
       page,
-      { error: { code: 'unauthenticated', message: 'Sign in first.' } },
-      401,
-    );
-    await open(page);
-    await expect(page).toHaveURL(/\/sign-in$/);
-    await page.waitForTimeout(500);
-    await expect(page).toHaveURL(/\/sign-in$/);
-    await page.goto('/');
-    await expect(page).toHaveURL(/\/sign-in$/);
-  });
+    }) => {
+      const unauthenticated = { error: { code: 'unauthenticated', message: 'Sign in first.' } };
+      await customerJson(
+        page,
+        failing === 'customer' ? unauthenticated : customerResponse(),
+        failing === 'customer' ? 401 : 200,
+      );
+      await timelineJson(
+        page,
+        failing === 'timeline' ? unauthenticated : timelineResponse([]),
+        failing === 'timeline' ? 401 : 200,
+      );
+      await open(page);
+      await expect(page).toHaveURL(/\/sign-in$/);
+      await page.waitForTimeout(500);
+      await expect(page).toHaveURL(/\/sign-in$/);
+      await page.goto('/');
+      await expect(page).toHaveURL(/\/sign-in$/);
+    });
+  }
 
   test('AC15 · keyboard: Tab reaches the back link and Take ownership, Enter works', async ({
     page,

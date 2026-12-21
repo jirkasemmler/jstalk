@@ -53,6 +53,9 @@ export function CustomerPage({ customerId }: { customerId: string }) {
   // Only the newest request of each kind may set state.
   const customerRun = useRef(0);
   const timelineRun = useRef(0);
+  // Whether each resource has data on screen. Decided outside state updaters, so a toast shows once.
+  const customerReady = useRef(false);
+  const timelineReady = useRef(false);
 
   const loadCustomer = useCallback(async () => {
     const run = ++customerRun.current;
@@ -62,8 +65,11 @@ export function CustomerPage({ customerId }: { customerId: string }) {
       }),
     );
     if (run !== customerRun.current) return;
-    if (!isApiError(result)) return setCustomer({ status: 'ready', data: result });
-    settle(result, setCustomer, true);
+    if (!isApiError(result)) {
+      customerReady.current = true;
+      return setCustomer({ status: 'ready', data: result });
+    }
+    settle(result, setCustomer, customerReady.current, true);
   }, [call, customerId]);
 
   const loadTimeline = useCallback(async () => {
@@ -74,8 +80,11 @@ export function CustomerPage({ customerId }: { customerId: string }) {
       }),
     );
     if (run !== timelineRun.current) return;
-    if (!isApiError(result)) return setTimeline({ status: 'ready', data: result });
-    settle(result, setTimeline, false);
+    if (!isApiError(result)) {
+      timelineReady.current = true;
+      return setTimeline({ status: 'ready', data: result });
+    }
+    settle(result, setTimeline, timelineReady.current, false);
   }, [call, customerId]);
 
   const refresh = useCallback(async () => {
@@ -91,10 +100,12 @@ export function CustomerPage({ customerId }: { customerId: string }) {
   useRefreshOnFocus(() => void refresh());
 
   const retryCustomer = () => {
+    customerReady.current = false;
     setCustomer(LOADING);
     void loadCustomer();
   };
   const retryTimeline = () => {
+    timelineReady.current = false;
     setTimeline(LOADING);
     void loadTimeline();
   };
@@ -170,17 +181,15 @@ export function CustomerPage({ customerId }: { customerId: string }) {
 function settle<T>(
   error: ClientErrorResponse,
   set: Dispatch<SetStateAction<Remote<T>>>,
+  hasData: boolean,
   isCustomer: boolean,
 ): void {
   if (error.error.code === 'unauthenticated') return;
-  if (isCustomer && error.error.code === 'not_found') return set({ status: 'not_found' });
-  set((previous) => {
-    if (previous.status === 'ready') {
-      toastApiError(error);
-      return previous;
-    }
-    return { status: 'error', message: error.error.message };
-  });
+  if (isCustomer && error.error.code === 'not_found') {
+    return set({ status: 'not_found' });
+  }
+  if (hasData) return toastApiError(error);
+  set({ status: 'error', message: error.error.message });
 }
 
 /** The case box with its handlers, and the seam 2.2.4 uses. Take ownership is built here. */
