@@ -52,4 +52,4 @@ The control center reads its API URL and key when the container starts (`/config
 
 ## Smoke test
 
-`bash docker/smoke.sh` checks a running stack end to end. It restarts the stack and ends with `docker compose down -v`, so it deletes the data volumes.
+`bash docker/smoke.sh` starts the stack and checks it end to end, including restarts. **It deletes the compose project's data volumes.** On exit, pass or fail, it runs `docker compose down -v`, so run it only when you do not need the data of a local stack (a fresh start re-seeds the demo data).

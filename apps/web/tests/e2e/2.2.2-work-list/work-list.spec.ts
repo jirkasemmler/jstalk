@@ -293,6 +293,69 @@ test('AC12 · errors stay in their own part', async ({ page }) => {
   await expect(block(page, 'Colleagues').getByText('Ola Wiśniewska')).toBeVisible();
 });
 
+const toasts = (page: Page) => page.locator('[data-sonner-toast]');
+
+test('a failed refetch keeps the data and shows one toast', async ({ page }) => {
+  const mock = standard();
+  await serve(page, mock);
+  await page.goto('/');
+  await expect(block(page, 'Colleagues').getByText('Ola Wiśniewska')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Call log versus reality' })).toContainText(
+    '3 answered',
+  );
+
+  mock.fail.summary = 500;
+  mock.fail.others = 500;
+  const before = mock.requests.length;
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  await expect.poll(() => mock.requests.length - before).toBe(4);
+
+  // Two parts failed, one toast. The data stays and no part turns into an error.
+  await expect(toasts(page)).toHaveCount(1);
+  await expect(toasts(page)).toContainText('Part summary failed.');
+  await expect(block(page, 'Colleagues').getByText('Ola Wiśniewska')).toBeVisible();
+  // The toast is an alert too; no part of the page itself turned into an error.
+  await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
+  for (const title of ['Nobody owns', 'Mine', 'Colleagues']) {
+    await expect(block(page, title).getByRole('alert')).toHaveCount(0);
+  }
+  await expect(page.getByRole('region', { name: 'Call log versus reality' })).toContainText(
+    '3 answered',
+  );
+  await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
+});
+
+test('when every request of a refetch fails, there is still one toast and the data stays', async ({
+  page,
+}) => {
+  const mock = standard();
+  await serve(page, mock);
+  await page.goto('/');
+  await expect(block(page, 'Colleagues').getByText('Ola Wiśniewska')).toBeVisible();
+
+  for (const part of ['summary', 'none', 'me', 'others'] as const) mock.fail[part] = 500;
+  const before = mock.requests.length;
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+  await expect.poll(() => mock.requests.length - before).toBe(4);
+
+  await expect(toasts(page)).toHaveCount(1);
+  await expect(block(page, 'Nobody owns').getByText('Anna Kowalska')).toBeVisible();
+  await expect(block(page, 'Mine').getByText('Petr Dvořák')).toBeVisible();
+  await expect(block(page, 'Colleagues').getByText('Ola Wiśniewska')).toBeVisible();
+  // The toast is an alert too; no part of the page itself turned into an error.
+  await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
+  for (const title of ['Nobody owns', 'Mine', 'Colleagues']) {
+    await expect(block(page, title).getByRole('alert')).toHaveCount(0);
+  }
+});
+
+test('the page has exactly one main landmark', async ({ page }) => {
+  await serve(page, standard());
+  await page.goto('/');
+  await expect(block(page, 'Nobody owns').getByText('Anna Kowalska')).toBeVisible();
+  await expect(page.getByRole('main')).toHaveCount(1);
+});
+
 test('AC13 · focus refetches the summary and the three blocks', async ({ page }) => {
   const mock = standard();
   await serve(page, mock);

@@ -20,7 +20,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
       timeZone={getConfig().appTimeZone}
     >
       <AppChrome />
-      {children}
+      <main>{children}</main>
     </AppProviders>
   );
 }

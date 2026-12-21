@@ -1,7 +1,7 @@
 #!/bin/bash
 # Smoke checks for the compose stack (acceptance criteria 2 to 6 of spec 2.4.1).
-# Run from the repository root. It starts the stack, then restarts it, and ends with
-# `docker compose down -v`, so it DELETES the stack's data volumes.
+# It starts the stack, then restarts it. On exit, pass or fail, it runs `docker compose down -v`,
+# so it DELETES the compose project's data volumes (and any data in a stack that was already up).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -38,7 +38,14 @@ sign_in() { # email password -> HTTP status, cookie header in /tmp file
 }
 
 HEADERS=$(mktemp)
-trap 'rm -f "$HEADERS"' EXIT
+cleanup() {
+  local status=$?
+  rm -f "$HEADERS"
+  echo "== Cleanup: docker compose down -v"
+  docker compose down -v >/dev/null 2>&1 || echo "WARNING: docker compose down -v failed; remove the stack by hand" >&2
+  exit "$status"
+}
+trap cleanup EXIT
 
 echo "== Criterion 2: stack starts and serves both apps"
 docker compose up -d --wait
@@ -67,11 +74,7 @@ BODY=$(mktemp)
 CODE=$(c -o "$BODY" -D "$HEADERS" -w '%{http_code}' -X POST "$WEB/api/v1/calls" \
   -H "X-API-Key: $KEY" -H "Origin: $CC" -H 'Content-Type: application/json' \
   -d '{"type":"missed","from":"+420 777 000 111"}')
-case "$CODE" in
-  201) ;;
-  501) grep -q 'not_implemented' "$BODY" || fail "501 without not_implemented error code" ;;
-  *) fail "POST /api/v1/calls answered $CODE" ;;
-esac
+[ "$CODE" = 201 ] || fail "POST /api/v1/calls answered $CODE"
 rm -f "$BODY"
 grep -qi "^access-control-allow-origin: $CC" "$HEADERS" || fail "no Access-Control-Allow-Origin on feed response"
 grep -qi '^vary:.*origin' "$HEADERS" || fail "no Vary: Origin on feed response"
