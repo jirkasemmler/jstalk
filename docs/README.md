@@ -22,6 +22,8 @@ JSTalk answers one question for the support operators of a small online store: *
 | [0008](adr/0008-drizzle-ids-seq-time.md) | Drizzle on SQLite, ids, sequence numbers and time |
 | [0009](adr/0009-contract-package.md) | `packages/contract` holds the API contract |
 | [0010](adr/0010-design-system-package.md) | Design system as a source-only workspace package |
+| [0011](adr/0011-control-center-runtime-config.md) | Control center reads its API URL and key at container start |
+| [0013](adr/0013-deploy-by-instance-metadata.md) | Deploy by instance metadata and an on-VM agent, not SSH |
 
 ## API
 

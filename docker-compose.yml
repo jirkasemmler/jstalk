@@ -1,0 +1,63 @@
+# Base compose file: images only. The VM uses it alone (2.4.2); locally the override adds build.
+services:
+  web:
+    image: ${WEB_IMAGE:-jstalk-web:local}
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      DATABASE_PATH: /data/app.db
+      PORT: '3000'
+      HOSTNAME: 0.0.0.0
+      NEXT_TELEMETRY_DISABLED: '1'
+      BETTER_AUTH_URL: ${PUBLIC_SCHEME:-http}://${DOMAIN:-localhost}
+      CONTROL_CENTER_ORIGIN: ${PUBLIC_SCHEME:-http}://control.${DOMAIN:-localhost}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-}
+      CONTROL_CENTER_API_KEY: ${CONTROL_CENTER_API_KEY:-}
+      APP_TIME_ZONE: ${APP_TIME_ZONE:-Europe/Prague}
+    volumes:
+      - ${DATA_DIR:-jstalk-data}:/data
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:3000/api/openapi.json').then((r) => process.exit(r.status === 200 ? 0 : 1), () => process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  control-center:
+    image: ${CONTROL_CENTER_IMAGE:-jstalk-control-center:local}
+    restart: unless-stopped
+    environment:
+      API_BASE_URL: ${PUBLIC_SCHEME:-http}://${DOMAIN:-localhost}
+      API_KEY: ${CONTROL_CENTER_API_KEY:-}
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/config.js']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+      control-center:
+        condition: service_healthy
+    environment:
+      PUBLIC_SCHEME: ${PUBLIC_SCHEME:-http}
+      DOMAIN: ${DOMAIN:-localhost}
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${CADDY_DATA_DIR:-caddy-data}:/data
+
+volumes:
+  jstalk-data:
+  caddy-data:
