@@ -34,7 +34,8 @@ resource "google_artifact_registry_repository" "jstalk" {
     id     = "delete-old"
     action = "DELETE"
     condition {
-      tag_state = "ANY"
+      tag_state  = "ANY"
+      older_than = "2592000s"
     }
   }
   cleanup_policies {

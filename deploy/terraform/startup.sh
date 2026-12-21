@@ -49,6 +49,10 @@ if ! command -v docker >/dev/null 2>&1 || ! docker compose version >/dev/null 2>
   apt-get update -y
   apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 fi
+# Docker (and so the containers) must not start before the data disk is mounted.
+mkdir -p /etc/systemd/system/docker.service.d
+printf '[Unit]\nRequiresMountsFor=/mnt/disks/data\n' >/etc/systemd/system/docker.service.d/jstalk-data-mount.conf
+systemctl daemon-reload
 systemctl enable --now docker
 
 # --- 2. Data disk -----------------------------------------------------------
@@ -130,10 +134,10 @@ tag=$(choose_tag "$(md app-version)" \
       echo "WEB_IMAGE=$image_repo/web:$tag"
       echo "CONTROL_CENTER_IMAGE=$image_repo/control-center:$tag"
     fi
-  } >"$APP_DIR/.env.new"
+  } >"$APP_DIR/.env.startup.new"
 )
-chmod 600 "$APP_DIR/.env.new"
-mv "$APP_DIR/.env.new" "$APP_DIR/.env"
+chmod 600 "$APP_DIR/.env.startup.new"
+mv "$APP_DIR/.env.startup.new" "$APP_DIR/.env"
 
 # --- 4. Docker credentials for Artifact Registry ----------------------------
 
@@ -151,7 +155,7 @@ chmod 755 /usr/local/sbin/jstalk-deploy-agent
 cat >/etc/systemd/system/jstalk-deploy-agent.service <<'UNIT'
 [Unit]
 Description=jstalk deploy agent (applies the app-version metadata)
-After=docker.service network-online.target
+After=docker.service network-online.target google-startup-scripts.service
 Wants=network-online.target
 Requires=docker.service
 

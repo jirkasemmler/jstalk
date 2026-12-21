@@ -93,7 +93,7 @@ Only the `main` branch of this repository can sign in to GCP; pull request workf
 
 **Redeploy.** Merge to `main`, or run the deploy workflow by hand. It builds and pushes both images tagged with the commit SHA, then sets the instance metadata `app-version` to that SHA. An agent on the VM sees the change within about ten seconds, pulls the images and runs `docker compose up -d --wait`, then reports the result. The data disk is untouched and migrations run on start.
 
-**Rollback.** Set `app-version` to an older commit SHA (its images are still in the registry, which keeps the 10 most recent versions of each image):
+**Rollback.** Set `app-version` to an older commit SHA (its images must still be in the registry: the registry deletes versions older than 30 days, except the 10 most recent of each image):
 
 ```
 gcloud compute instances add-metadata INSTANCE --zone ZONE --metadata app-version=OLDER_FULL_SHA
@@ -107,7 +107,9 @@ gcloud compute instances get-guest-attributes INSTANCE --zone ZONE --query-path=
 
 The value starts with the SHA it is about: `<sha> ok` or `<sha> failed: <reason>`. If a deploy fails, the agent restores the images of the last good SHA by itself and reports the failure. A failed SHA is not retried in a loop. To retry the same SHA, delete `/var/lib/jstalk/last-handled` on the VM (the agent picks it up on its next poll), or deploy another SHA first and then this one again.
 
-**If Terraform replaces the VM** (for example after a machine type or image change that cannot be done in place), the `app-version` metadata is lost and nothing starts until you run the deploy workflow again. The data disk survives and the new VM mounts it.
+**If Terraform replaces the VM** (for example after a machine type or image change that cannot be done in place), the `app-version` metadata is lost and nothing starts until you run the deploy workflow again. The data disk survives and the new VM mounts it. The deploy account's binding on the instance is re-created with it (`replace_triggered_by`), so `terraform apply` must finish before you deploy.
+
+**Image builds.** The deploy workflow pushes with `provenance: false`, so each tag is a plain image manifest and the cleanup policy counts versions correctly.
 
 **Changes to `docker-compose.yml` or `docker/Caddyfile`** reach the VM only through Terraform, because they are copied into instance metadata. Run `terraform apply`, then on the VM:
 
@@ -169,7 +171,7 @@ This removes everything Terraform created, **including the data disk and the ima
 | Resource                        | Notes                                                                               |
 | ------------------------------- | ----------------------------------------------------------------------------------- |
 | Project services                | compute, artifactregistry, IAM, STS and the APIs they need; left enabled on destroy |
-| Artifact Registry `jstalk`      | Docker images, keeps the 10 most recent versions of each                            |
+| Artifact Registry `jstalk`      | Docker images; deletes versions older than 30 days, keeps the 10 most recent        |
 | VPC and subnet `jstalk`         | Dedicated, so no default firewall rule applies                                      |
 | Firewall                        | TCP 80 and 443 from anywhere; TCP 22 from IAP only (optional)                       |
 | Static IP, data disk, VM        | `e2-small` by default, Debian 12, disk mounted at `/mnt/disks/data`                 |

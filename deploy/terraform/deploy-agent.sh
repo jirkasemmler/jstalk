@@ -27,9 +27,9 @@ set_env() {
   local key=$1 value=$2
   (
     umask 077
-    { grep -v "^${key}=" "$APP_DIR/.env" || true; echo "${key}=${value}"; } >"$APP_DIR/.env.new"
+    { grep -v "^${key}=" "$APP_DIR/.env" || true; echo "${key}=${value}"; } >"$APP_DIR/.env.agent.new"
   )
-  mv "$APP_DIR/.env.new" "$APP_DIR/.env"
+  mv "$APP_DIR/.env.agent.new" "$APP_DIR/.env"
   chmod 600 "$APP_DIR/.env"
 }
 
@@ -65,7 +65,7 @@ deploy() {
   fi
 
   set_images "$repo" "$sha"
-  if out=$(compose pull 2>&1 && compose up -d --wait 2>&1); then
+  if out=$(timeout 600 docker compose -p jstalk --project-directory "$APP_DIR" --env-file "$APP_DIR/.env" -f "$APP_DIR/docker-compose.yml" pull 2>&1 && compose up -d --wait --wait-timeout 300 2>&1); then
     echo "$sha" >"$STATE_DIR/last-deployed"
     report "$sha ok"
     return

@@ -23,6 +23,8 @@ resource "google_project_iam_custom_role" "zone_operations" {
   title       = "jstalk: read zone operations"
   description = "Lets the deploy account wait for the operation that sets instance metadata."
   permissions = ["compute.zoneOperations.get"]
+
+  depends_on = [google_project_service.services]
 }
 
 resource "google_project_iam_custom_role" "instance_deploy" {
@@ -34,6 +36,8 @@ resource "google_project_iam_custom_role" "instance_deploy" {
     "compute.instances.setMetadata",
     "compute.instances.getGuestAttributes",
   ]
+
+  depends_on = [google_project_service.services]
 }
 
 # --- Project level: exactly three bindings ----------------------------------
@@ -73,6 +77,11 @@ resource "google_compute_instance_iam_member" "deploy" {
   instance_name = google_compute_instance.vm.name
   role          = google_project_iam_custom_role.instance_deploy.id
   member        = "serviceAccount:${google_service_account.deploy.email}"
+
+  # The binding is lost when the instance is replaced: re-create it with the new one.
+  lifecycle {
+    replace_triggered_by = [google_compute_instance.vm.id]
+  }
 }
 
 # --- Service account level --------------------------------------------------
