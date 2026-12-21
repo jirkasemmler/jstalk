@@ -1,7 +1,7 @@
 #!/bin/bash
 # Smoke checks for the compose stack (acceptance criteria 2 to 6 of spec 2.4.1).
-# Run from the repository root. It starts the stack, then restarts it, and ends with
-# `docker compose down -v`, so it DELETES the stack's data volumes.
+# It starts the stack, then restarts it. On exit, pass or fail, it runs `docker compose down -v`,
+# so it DELETES the compose project's data volumes (and any data in a stack that was already up).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -38,7 +38,12 @@ sign_in() { # email password -> HTTP status, cookie header in /tmp file
 }
 
 HEADERS=$(mktemp)
-trap 'rm -f "$HEADERS"' EXIT
+cleanup() {
+  rm -f "$HEADERS"
+  echo "== Cleanup: docker compose down -v"
+  docker compose down -v >/dev/null 2>&1 || true
+}
+trap cleanup EXIT
 
 echo "== Criterion 2: stack starts and serves both apps"
 docker compose up -d --wait
