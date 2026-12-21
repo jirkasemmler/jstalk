@@ -30,6 +30,7 @@ JSTalk answers one question for the support operators of a small online store: *
 | [0015](adr/0015-public-api-docs.md) | The OpenAPI document and Swagger UI are public |
 | [0016](adr/0016-open-demo-access.md) | The hosted demo is open: sign-up and known demo accounts |
 | [0017](adr/0017-component-and-config-unit-tests.md) | Unit tests also cover design components, the contract and configuration |
+| [0018](adr/0018-call-direction-and-anonymous-answered-calls.md) | Calls have a direction, and an answered call may have no operator |
 
 ## API
 
