@@ -1,6 +1,6 @@
 # 0003 · Next.js, Better Auth and SQLite
 
-Status: accepted · Date: 2026-12-20
+Status: accepted · Date: 2026-12-20 · Extended by [0008](0008-drizzle-ids-seq-time.md) (Drizzle) and [0009](0009-contract-package.md) (`packages/contract`)
 
 ## Context
 

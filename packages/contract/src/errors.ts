@@ -16,24 +16,15 @@ export const ERROR_CODES = {
   already_owner: 422,
   handover_to_self: 422,
   internal_error: 500,
-  not_implemented: 501,
 } as const;
 
 export type ErrorCode = keyof typeof ERROR_CODES;
 
-/** Codes that appear in `openapi.json`. `not_implemented` (stubs only) is left out on purpose. */
-export type DocumentedErrorCode = Exclude<ErrorCode, 'not_implemented'>;
-
-export const errorCodeSchema = z.enum(
-  Object.keys(ERROR_CODES).filter((code) => code !== 'not_implemented') as [
-    DocumentedErrorCode,
-    ...DocumentedErrorCode[],
-  ],
-);
+export const errorCodeSchema = z.enum(Object.keys(ERROR_CODES) as [ErrorCode, ...ErrorCode[]]);
 
 export const ErrorResponseExample = {
   error: {
-    code: 'case_closed' as DocumentedErrorCode,
+    code: 'case_closed' as ErrorCode,
     message: 'The case is closed.',
     details: {},
   },

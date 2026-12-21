@@ -13,9 +13,10 @@ A standalone tool for support operators of a small online store. It answers one 
 
 - `apps/web`: Next.js with TypeScript (strict), the operator UI and the REST API under `/api/v1`.
 - `apps/control-center`: a separate TypeScript single-page app (Vite with React), served on its own subdomain.
+- `packages/contract`: the API contract as Zod schemas, shared by both apps ([ADR 0009](docs/adr/0009-contract-package.md)).
 - `packages/ui`: the design system in code, used by both apps (build task section 14).
 - Better Auth for operator accounts (sign-up, sign-in, sign-out; no password reset).
-- SQLite through Prisma or Drizzle, as decided in the foundation step.
+- SQLite through Drizzle ([ADR 0008](docs/adr/0008-drizzle-ids-seq-time.md)).
 - npm workspaces, Docker, Caddy, Terraform on GCP, GitHub Actions.
 
 ## Commands

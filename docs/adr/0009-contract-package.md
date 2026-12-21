@@ -8,7 +8,7 @@ The web app serves the API, the control center calls it, and the UI leaves need 
 
 ## Decision
 
-- The Zod schemas of every request and response, the error codes, the text limits (`TEXT_LIMITS`) and the OpenAPI registry live in `packages/contract` (`@jstalk/contract`). Both apps import it; the web app also builds `openapi.json` and `/api/openapi.json` from it.
+- The Zod schemas of every request and response, the error codes, the text limits (`TEXT_LIMITS`) and the OpenAPI registry live in `packages/contract` (`@jstalk/contract`). Both apps import it. Its own script writes `openapi.json`, and the web app serves `/api/openapi.json` from the same registry.
 - It is a TypeScript source package (no build step). Next.js transpiles it through `transpilePackages`; Vite and Vitest read it directly.
 - Zod 4 with `@asteasolutions/zod-to-openapi` 8, which generates OpenAPI 3.1.
 - `npm run openapi` writes `openapi.json`; `npm run openapi:check` fails on drift, and CI runs it.
