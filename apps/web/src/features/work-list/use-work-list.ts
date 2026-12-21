@@ -77,13 +77,16 @@ export function useWorkList() {
     [guarded],
   );
 
-  const refresh = useCallback(() => {
-    void loadSummary();
-    for (const key of BLOCK_KEYS) void loadBlock(key);
-  }, [loadSummary, loadBlock]);
+  const refresh = useCallback(
+    () =>
+      Promise.all([loadSummary(), ...BLOCK_KEYS.map((key) => loadBlock(key))]).then(
+        () => undefined,
+      ),
+    [loadSummary, loadBlock],
+  );
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, [refresh]);
   useRefreshOnFocus(refresh);
 
@@ -99,7 +102,8 @@ export function useWorkList() {
         }),
       );
       if (isApiError(result)) toastApiError(result);
-      refresh();
+      // The button stays busy until the refetch lands, so the row has moved before Take is live again.
+      await refresh();
       takeInFlight.current = false;
       setTakingId(null);
     },

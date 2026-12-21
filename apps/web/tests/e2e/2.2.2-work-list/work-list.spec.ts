@@ -325,6 +325,7 @@ test('AC15 · keyboard: focus order, rings, Enter opens, Enter and Space take', 
   await expect(block(page, 'Colleagues').getByText('Ola Wiśniewska')).toBeVisible();
 
   const order = [
+    page.getByRole('button', { name: 'Sign out' }),
     row(page, 'Anna Kowalska').getByRole('link'),
     row(page, 'Anna Kowalska').getByRole('button', { name: 'Take' }),
     row(page, 'Petr Dvořák').getByRole('link'),
@@ -332,29 +333,24 @@ test('AC15 · keyboard: focus order, rings, Enter opens, Enter and Space take', 
   ];
   await page.locator('body').click({ position: { x: 1, y: 1 } });
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  // One Tab per stop, in reading order, each with a focus ring; nothing else takes focus between.
   for (const target of order) {
-    for (
-      let i = 0;
-      i < 12 && !(await target.evaluate((el) => el === document.activeElement));
-      i++
-    ) {
-      await page.keyboard.press('Tab');
-    }
+    await page.keyboard.press('Tab');
     await expect(target).toBeFocused();
     expect(await ring(target)).not.toBe('none');
   }
 
-  await order[1]!.focus();
+  await order[2]!.focus();
   await page.keyboard.press('Enter');
   await expect.poll(() => mock.takes.length).toBe(1);
   await expect(page).toHaveURL(/\/$/);
-  await expect(order[1]!).toBeEnabled();
-  await order[1]!.focus();
+  await expect(order[2]!).toBeEnabled();
+  await order[2]!.focus();
   await page.keyboard.press('Space');
   await expect.poll(() => mock.takes.length).toBe(2);
   await expect(page).toHaveURL(/\/$/);
 
-  await order[0]!.focus();
+  await order[1]!.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/customers\/cus_anna$/);
 });
