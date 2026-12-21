@@ -1,4 +1,4 @@
-# 0012 · Deploy by instance metadata and an on-VM agent, not SSH
+# 0013 · Deploy by instance metadata and an on-VM agent, not SSH
 
 Status: accepted · Date: 2026-12-21
 

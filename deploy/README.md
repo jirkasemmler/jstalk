@@ -1,6 +1,6 @@
 # Deploying the hosted demo
 
-This manual takes you from an empty GCP project to a running demo, through redeploys and teardown. The environment is described in `deploy/terraform/`: one Compute Engine VM with Docker Compose (the operator app, the control center and Caddy for HTTPS), a persistent data disk, a static IP, an Artifact Registry repository, and Workload Identity Federation so GitHub Actions can deploy without a stored key. Why a VM: [ADR 0006](../docs/adr/0006-compute-engine-vm.md). How deploys work: [ADR 0012](../docs/adr/0012-deploy-by-instance-metadata.md).
+This manual takes you from an empty GCP project to a running demo, through redeploys and teardown. The environment is described in `deploy/terraform/`: one Compute Engine VM with Docker Compose (the operator app, the control center and Caddy for HTTPS), a persistent data disk, a static IP, an Artifact Registry repository, and Workload Identity Federation so GitHub Actions can deploy without a stored key. Why a VM: [ADR 0006](../docs/adr/0006-compute-engine-vm.md). How deploys work: [ADR 0013](../docs/adr/0013-deploy-by-instance-metadata.md).
 
 Things to know before you start:
 
