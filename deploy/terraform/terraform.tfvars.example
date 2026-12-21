@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars and fill in. terraform.tfvars is git-ignored.
+project_id           = "my-gcp-project"
+domain               = "jstalk.example.com"
+github_repository    = "my-owner/my-repo"
+github_repository_id = "123456789"
+
+# Optional, with defaults:
+# region            = "europe-west3"
+# zone              = "europe-west3-a"
+# machine_type      = "e2-small"
+# data_disk_size_gb = 10
+# app_time_zone     = "Europe/Prague"
+# allow_iap_ssh     = true
