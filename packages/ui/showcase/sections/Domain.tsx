@@ -141,6 +141,7 @@ export function Domain() {
           />
           <OwnerBadge owner={null} viewerId={viewerId} size="sm" />
           <OwnerBadge owner={eva} viewerId={viewerId} size="sm" />
+          <OwnerBadge owner={tomas} viewerId={viewerId} size="sm" />
         </Cluster>
       </State>
       <State

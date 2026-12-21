@@ -1,7 +1,6 @@
 'use client';
 
 import { cva, type VariantProps } from 'class-variance-authority';
-import { Slot } from 'radix-ui';
 import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '../../lib/cn';
 import { Icon, type IconName } from './Icon';
@@ -43,7 +42,6 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
     tone?: 'answered' | 'missed' | 'voicemail';
     icon?: IconName;
     loading?: boolean;
-    asChild?: boolean;
   };
 
 export function Button({
@@ -53,13 +51,11 @@ export function Button({
   size,
   icon,
   loading,
-  asChild,
   disabled,
   children,
   type = 'button',
   ...props
 }: ButtonProps) {
-  const Comp = asChild ? Slot.Root : 'button';
   const content = (
     <>
       {loading ? <Spinner /> : icon ? <Icon name={icon} /> : null}
@@ -67,17 +63,17 @@ export function Button({
     </>
   );
   return (
-    <Comp
+    <button
       className={cn(
         buttonVariants({ variant: tone ? 'call' : variant, tone: tone ?? 'none', size }),
         className,
       )}
-      type={asChild ? undefined : type}
-      disabled={asChild ? undefined : disabled || loading}
+      type={type}
+      disabled={disabled || loading}
       aria-busy={loading || undefined}
       {...props}
     >
-      {asChild ? children : content}
-    </Comp>
+      {content}
+    </button>
   );
 }

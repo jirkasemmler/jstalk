@@ -71,6 +71,15 @@ export function Base() {
               Disabled
             </Button>
             <Button loading>Saving</Button>
+            <Button tone="missed" icon="missed" disabled>
+              Missed call
+            </Button>
+            <Button tone="answered" icon="answered" loading>
+              Answered call
+            </Button>
+            <Button tone="voicemail" icon="voicemail" disabled>
+              Voicemail
+            </Button>
             <Button data-force-focus>Focus visible</Button>
             <Spinner size={20} />
           </Cluster>

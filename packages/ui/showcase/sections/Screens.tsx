@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   AppHeader,
   AuthCard,
+  Badge,
   Button,
   CallLogVsReality,
   CaseBox,
@@ -202,7 +203,7 @@ export function ControlCenterScreen() {
       <AppHeader variant="demo" />
       <DemoBand>Demo tool: plays the phone system, not part of the operator app</DemoBand>
       <PageShell>
-        <PageHeader title="Simulate a call" />
+        <PageHeader title="JSTalk control center" badge={<Badge variant="demo">Demo</Badge>} />
         <DemoPanel>
           <Field label="From number">
             <Input type="tel" defaultValue="+48601234567" />

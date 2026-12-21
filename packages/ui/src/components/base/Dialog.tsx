@@ -10,7 +10,6 @@ export const DialogTrigger = D.Trigger;
 export const DialogClose = D.Close;
 
 export function DialogContent({
-  size = 'md',
   title,
   description,
   children,
@@ -18,7 +17,6 @@ export function DialogContent({
   returnFocusTo,
   className,
 }: {
-  size?: 'sm' | 'md';
   title: string;
   description?: ReactNode;
   children: ReactNode;
@@ -51,7 +49,7 @@ export function DialogContent({
   );
   const base = cn(
     'ui-dialog-content w-full rounded-lg bg-surface-raised p-6 shadow-elev-2',
-    size === 'sm' ? 'max-w-105' : 'max-w-130',
+    'max-w-130',
     className,
   );
   if (inline) {

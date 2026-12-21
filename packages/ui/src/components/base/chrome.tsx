@@ -20,7 +20,6 @@ export function PageHeader({
   backLabel = 'Work list',
   meta,
   badge,
-  actions,
 }: {
   title: string;
   backHref?: string;
@@ -28,7 +27,6 @@ export function PageHeader({
   meta?: ReactNode;
   /** A badge next to the title, for example the Demo badge of the control center. */
   badge?: ReactNode;
-  actions?: ReactNode;
 }) {
   return (
     // A plain block, not <header>: outside <main> a header becomes a second banner landmark.
@@ -54,7 +52,6 @@ export function PageHeader({
           )}
           {meta ? <div className="text-base text-text-secondary">{meta}</div> : null}
         </div>
-        {actions}
       </div>
     </div>
   );
@@ -64,12 +61,10 @@ export function AppHeader({
   variant = 'operator',
   operatorName,
   onSignOut,
-  nav,
 }: {
   variant?: 'operator' | 'demo';
   operatorName?: string;
   onSignOut?: () => void;
-  nav?: ReactNode;
 }) {
   return (
     <header
@@ -81,7 +76,6 @@ export function AppHeader({
           JSTalk{variant === 'demo' ? ' control center' : ''}
         </span>
         {variant === 'demo' ? <Badge variant="demo">Demo</Badge> : null}
-        {nav}
       </div>
       {operatorName || onSignOut ? (
         <div className="flex items-center gap-4">
