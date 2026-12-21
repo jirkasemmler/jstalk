@@ -1,5 +1,7 @@
 import type { CustomerResponse } from '@jstalk/contract';
 import type { AllowedActions } from '@jstalk/ui';
+import { CustomerDialogs } from '@/features/dialogs/customer-dialogs';
+import { useDialogHandlers } from '@/features/dialogs/use-dialog-handlers';
 
 /** What 2.2.4 gets from the customer page. Created once in `customer-page.tsx`. */
 export interface CustomerSeam {
@@ -21,17 +23,9 @@ export interface CaseHandlers {
   onReopen?: () => void;
 }
 
-/**
- * 2.2.4 fills the handlers here (they open its dialogs, then call `seam.refresh()`). Empty in
- * 2.2.3, so those buttons render disabled.
- */
+/** The handlers of the case box. They open the dialogs of 2.2.4 (`features/dialogs`). */
 export function useCaseHandlers(seam: Omit<CustomerSeam, 'handlers'>): CaseHandlers {
-  void seam; // 2.2.4 uses it.
-  return {};
+  return useDialogHandlers(seam);
 }
 
-/** 2.2.4 mounts its dialogs here. */
-export function CustomerDialogs(props: { seam: CustomerSeam }) {
-  void props; // 2.2.4 uses it.
-  return null;
-}
+export { CustomerDialogs };
