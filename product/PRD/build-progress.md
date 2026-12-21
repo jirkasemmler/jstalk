@@ -2,7 +2,7 @@
 
 Live progress of the build. Only the orchestrator edits this file, right after each event, in its main checkout, so you can watch it change. It's committed at each checkpoint. Legend per task: **spec** written · **spec ok** reviewed · **code** pull request open · **review ok** · **merged**.
 
-Status: next version (step 4), specs in review · Last update: 23:41
+Status: next version (step 4), 4.0 and 4.4 starting · Last update: 23:50
 
 ## Before code
 
@@ -56,12 +56,12 @@ Scope: [build task section 15](build-task.md#15-next-version). Jiri gave the go 
 
 | Task | spec | spec ok | code | review ok | merged |
 | --- | --- | --- | --- | --- | --- |
-| 4.0 Contract and migration | [x] | [ ] | [ ] | [ ] | [ ] |
-| 4.1 Customers overview | [x] | [ ] | [ ] | [ ] | [ ] |
-| 4.2 Answered by anyone | [x] | [ ] | [ ] | [ ] | [ ] |
-| 4.3 Call back | [x] | [ ] | [ ] | [ ] | [ ] |
-| 4.4 Waiting time column | [x] | [ ] | [ ] | [ ] | [ ] |
-| 4.5 Voicemail message | [x] | [ ] | [ ] | [ ] | [ ] |
+| 4.0 Contract and migration | [x] | [x] | [ ] | [ ] | [ ] |
+| 4.1 Customers overview | [x] | [x] | [ ] | [ ] | [ ] |
+| 4.2 Answered by anyone | [x] | [x] | [ ] | [ ] | [ ] |
+| 4.3 Call back | [x] | [x] | [ ] | [ ] | [ ] |
+| 4.4 Waiting time column | [x] | [x] | [ ] | [ ] | [ ] |
+| 4.5 Voicemail message | [x] | [x] | [ ] | [ ] | [ ] |
 
 - [ ] "Done when" list of section 15 checked
 
@@ -69,6 +69,7 @@ Scope: [build task section 15](build-task.md#15-next-version). Jiri gave the go 
 
 Newest first, one line per event: time, task, what happened, link.
 
+- 23:50 (21 Dec) · step 4 · specs approved after two rounds (PR [#35](https://github.com/jirkasemmler/jstalk/pull/35)); next: 4.0 and 4.4 in parallel
 - 23:41 (21 Dec) · step 4 · feedback merged (PR [#34](https://github.com/jirkasemmler/jstalk/pull/34)); build task section 15 and six specs written by the orchestrator; reviewer dispatched
 - 11:05 · checkpoint 3 · reached, waiting for Jiri to accept the build
 - 11:05 · packages/ui polish · PR #29 approved and merged; Done-when list 13 of 13, audited by an independent reviewer
