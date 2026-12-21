@@ -104,7 +104,8 @@ pass "new operator signs in after down and up; seed was skipped"
 echo "== Criterion 6: down -v resets the data"
 docker compose down -v
 docker compose up -d --wait
-[ "$(sign_in "$OPERATOR_EMAIL" "$OPERATOR_PASSWORD")" != 200 ] || fail "new operator survived down -v"
+GONE=$(sign_in "$OPERATOR_EMAIL" "$OPERATOR_PASSWORD")
+[ "$GONE" = 401 ] || fail "new operator should be rejected with 401 after down -v, got $GONE"
 [ "$(sign_in eva@jstalk.test eva-demo-2026)" = 200 ] || fail "Eva cannot sign in after reset"
 pass "after down -v the new operator is gone and Eva signs in"
 

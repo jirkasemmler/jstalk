@@ -2,24 +2,22 @@
 # Write /srv/config.js from the environment, then run Caddy.
 set -eu
 
-check() {
-  name=$1
-  value=$2
-  pattern=$3
-  if [ -z "$value" ]; then
-    echo "$name is empty or not set." >&2
-    exit 1
-  fi
-  if ! printf '%s' "$value" | grep -Eq "$pattern"; then
-    echo "$name contains characters outside the allowed set." >&2
-    exit 1
-  fi
+fail() {
+  echo "$1 is empty, or contains characters outside the allowed set." >&2
+  exit 1
 }
 
+# Globs match the whole value, newlines included, which grep -E would not.
 API_BASE_URL=${API_BASE_URL:-}
 API_KEY=${API_KEY:-}
-check API_BASE_URL "$API_BASE_URL" '^[A-Za-z0-9._~:/-]+$'
-check API_KEY "$API_KEY" '^[A-Za-z0-9._~-]+$'
+[ -n "$API_BASE_URL" ] || fail API_BASE_URL
+case $API_BASE_URL in
+  *[!A-Za-z0-9._~:/-]*) fail API_BASE_URL ;;
+esac
+[ -n "$API_KEY" ] || fail API_KEY
+case $API_KEY in
+  *[!A-Za-z0-9._~-]*) fail API_KEY ;;
+esac
 
 mkdir -p /tmp/caddy/data /tmp/caddy/config
 tmp=$(mktemp /srv/.config.js.XXXXXX)
