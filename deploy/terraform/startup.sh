@@ -174,5 +174,7 @@ UNIT
 
 systemctl daemon-reload
 systemctl enable jstalk-deploy-agent.service
-systemctl restart jstalk-deploy-agent.service
+# --no-block: this script runs inside google-startup-scripts.service (oneshot) and the
+# agent unit is ordered After= it, so a blocking restart would wait on this script forever.
+systemctl --no-block restart jstalk-deploy-agent.service
 log "done"

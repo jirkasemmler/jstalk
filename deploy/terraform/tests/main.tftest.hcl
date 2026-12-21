@@ -306,6 +306,11 @@ run "vm_metadata_and_scope" {
   }
 
   assert {
+    condition     = strcontains(google_compute_instance.vm.metadata["startup-script"], "systemctl --no-block restart jstalk-deploy-agent.service") && !strcontains(google_compute_instance.vm.metadata["startup-script"], "systemctl restart jstalk-deploy-agent")
+    error_message = "The startup script must restart the agent with --no-block (a blocking restart deadlocks against google-startup-scripts.service)."
+  }
+
+  assert {
     condition     = toset(google_compute_instance.vm.service_account[0].scopes) == toset(["cloud-platform"])
     error_message = "The VM service account scope must be cloud-platform."
   }
