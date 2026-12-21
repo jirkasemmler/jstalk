@@ -5,7 +5,8 @@
   "type": "module",
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "tools/*"
   ],
   "engines": {
     "node": ">=22"
@@ -25,13 +26,18 @@
     "test:a11y": "npm run test:a11y -w @jstalk/ui"
   },
   "devDependencies": {
-    "@eslint/js": "^9.39.0",
+    "@eslint/js": "^10.0.0",
     "@stoplight/prism-cli": "^5.16.0",
     "concurrently": "^10.1.0",
-    "eslint": "^9.39.0",
+    "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
     "prettier": "^3.10.0",
     "typescript": "^5.9.0",
     "typescript-eslint": "^8.56.0"
+  },
+  "overrides": {
+    "@esbuild-kit/esm-loader": "npm:tsx@^4.20.0",
+    "eslint": "$eslint",
+    "json-schema-ref-parser": "npm:@apidevtools/json-schema-ref-parser@^11.9.3"
   }
 }
