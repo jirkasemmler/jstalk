@@ -33,6 +33,7 @@ import {
   petrClosedTimeline,
   petrTimeline,
   summary,
+  threeOperators,
   tomas,
   unnamed,
   unownedAllowed,
@@ -431,7 +432,7 @@ export function Domain() {
               <HandoverDialog
                 {...p}
                 customerLabel="Anna Kowalska"
-                operators={operators}
+                operators={threeOperators}
                 ownerId={tomas.id}
                 viewerId={viewerId}
                 onConfirm={() => p.onOpenChange(false)}

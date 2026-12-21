@@ -1,19 +1,17 @@
+import { LinkProvider, TimeProvider } from '@jstalk/ui';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import './globals.css';
+import { App } from './App';
+import './styles.css';
 
-/** Skeleton. The control center UI replaces it (2.3). */
-function App() {
-  return (
-    <main className="p-8">
-      <h1 className="text-2xl font-semibold">JSTalk control center</h1>
-      <p>Plays the phone system. Coming in step 2.</p>
-    </main>
-  );
-}
+document.title = 'JSTalk control center';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <TimeProvider locale="en-GB" timeZone="Europe/Prague">
+      <LinkProvider component={(props) => <a {...props} />}>
+        <App />
+      </LinkProvider>
+    </TimeProvider>
   </StrictMode>,
 );

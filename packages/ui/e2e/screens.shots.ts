@@ -31,5 +31,13 @@ for (const size of widths) {
       await page.waitForTimeout(400);
       await page.screenshot({ path: `${out}/dialog-close-case-${size.width}.png` });
     });
+
+    test('handover dialog with the list open', async ({ page }) => {
+      await openShowcase(page);
+      await page.getByRole('button', { name: 'Open hand over dialog' }).click();
+      await page.getByRole('combobox').click();
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: `${out}/dialog-handover-open-${size.width}.png` });
+    });
   });
 }
