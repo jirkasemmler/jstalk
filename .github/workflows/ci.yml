@@ -158,7 +158,7 @@ jobs:
             echo "::error::every action reference must end in a 40-character commit SHA"; fail=1
           fi
           # The OIDC token permission only at deploy job level (6 spaces) in deploy.yml.
-          if grep -rn 'id-toke[n]' .github/workflows | grep -vE '^\.github/workflows/deploy\.yml:[0-9]+:\s{6}id-token: write$'; then
+          if grep -rn 'id-toke[n]' .github/workflows | grep -vE '^\.github/workflows/deploy\.yml:[0-9]+:\s{6}id-toke[n]: write$'; then
             echo "::error::the OIDC token permission is only allowed at deploy job level"; fail=1
           fi
           exit "$fail"
