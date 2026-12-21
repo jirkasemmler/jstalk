@@ -23,7 +23,10 @@ export interface CaseHandlers {
   onReopen?: () => void;
 }
 
-/** The handlers of the case box. They open the dialogs of 2.2.4 (`features/dialogs`). */
+/**
+ * The handlers of the case box. `seam.handlers` must be the very object this returns: `CustomerDialogs`
+ * finds its dialog state through it. The handlers open the dialogs of 2.2.4 (`features/dialogs`).
+ */
 export function useCaseHandlers(seam: Omit<CustomerSeam, 'handlers'>): CaseHandlers {
   return useDialogHandlers(seam);
 }

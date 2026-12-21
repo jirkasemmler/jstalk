@@ -27,6 +27,8 @@ export function useDialogHandlers(seam: SeamInput): CaseHandlers {
 
 /** Handlers that read the latest seam and `call` from the store when they run. */
 function buildHandlers(store: DialogStore): CaseHandlers {
+  // Guards a double click before the busy state has rendered.
+  let loadingOperators = false;
   const handlers: CaseHandlers = {
     onLogPromise: () => store.set({ kind: 'promise' }),
     onAddNote: () => {
@@ -40,13 +42,15 @@ function buildHandlers(store: DialogStore): CaseHandlers {
     onHandOver: () => {
       const { seam: s, call: run } = store.latest;
       const openCase = s.data.openCase;
-      if (!openCase) return;
+      if (!openCase || loadingOperators) return;
+      loadingOperators = true;
       void (async () => {
         s.setBusy('handOver');
         const result = await run(() =>
           apiFetch('/api/v1/operators', { schema: OperatorsResponseSchema }),
         );
         s.setBusy(null);
+        loadingOperators = false;
         if (isApiError(result)) return toastApiError(result);
         store.set({
           kind: 'handover',

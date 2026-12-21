@@ -7,19 +7,27 @@ test.skip(!process.env.SCREENSHOTS, 'the journey and its screenshots run only wi
 
 const dir = 'tests/e2e/2.2.4-dialogs/screenshots';
 
-async function annaPath(page: Page): Promise<string> {
-  const response = await page.request.get('/api/v1/cases');
-  const { cases } = (await response.json()) as {
-    cases: { customer: { id: string; name: string | null } }[];
-  };
-  const anna = cases.find((c) => c.customer.name?.startsWith('Anna'));
-  expect(anna, 'a seeded case for Anna').toBeTruthy();
-  return `/customers/${anna!.customer.id}`;
+const API_KEY = process.env.CONTROL_CENTER_API_KEY ?? 'e2e-control-center-key';
+const octet = () => Math.floor(Math.random() * 254) + 1;
+
+/** A fresh missed call from a new number, so every run starts with its own unowned open case. */
+async function newCustomerPath(page: Page): Promise<string> {
+  const from = `+4860${Math.floor(1_000_000 + Math.random() * 8_999_999)}`;
+  const response = await page.request.post('/api/v1/calls', {
+    headers: { 'X-API-Key': API_KEY },
+    data: { type: 'missed', from },
+  });
+  expect(response.ok()).toBeTruthy();
+  const { customer } = (await response.json()) as { customer: { id: string } };
+  return `/customers/${customer.id}`;
 }
 
 /** Waits out the dialog's open animation, then takes the screenshot. */
 async function shot(page: Page, name: string) {
-  await page.waitForTimeout(400);
+  const dialog = page.getByRole('dialog');
+  if (await dialog.count()) {
+    await expect.poll(() => dialog.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+  }
   await page.screenshot({ path: `${dir}/${name}-1280.png` });
 }
 
@@ -27,6 +35,7 @@ async function signedIn(browser: Browser, who: 'eva' | 'tomas') {
   const context = await browser.newContext({
     viewport: { width: 1280, height: 900 },
     baseURL: 'http://localhost:3100',
+    extraHTTPHeaders: { 'x-forwarded-for': `10.${octet()}.${octet()}.${octet()}` },
   });
   const page = await context.newPage();
   await signInAs(page, who);
@@ -35,7 +44,7 @@ async function signedIn(browser: Browser, who: 'eva' | 'tomas') {
 
 test('journey · take, promise, hand over, close as the colleague, reopen', async ({ browser }) => {
   const eva = await signedIn(browser, 'eva');
-  const path = await annaPath(eva);
+  const path = await newCustomerPath(eva);
 
   // Eva takes Anna and logs a promise.
   await eva.goto(path);

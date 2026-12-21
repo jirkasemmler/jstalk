@@ -10,7 +10,7 @@ import {
   type OperatorRef,
 } from '@jstalk/ui';
 import { useRouter } from 'next/navigation';
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useRef, useState, useSyncExternalStore } from 'react';
 import type { CustomerSeam } from '@/app/(app)/customers/[id]/seam';
 import { apiFetch } from '@/lib/api-client';
 import { isApiError, type ApiResult } from '@/features/shell/call-api';
@@ -23,8 +23,15 @@ const NONE: DialogState = { kind: 'none' };
 /** Mounts the open dialog next to the case box. Its state is the store's, not the page data's. */
 export function CustomerDialogs({ seam }: { seam: CustomerSeam }) {
   const store = storeOf.get(seam.handlers);
+  const subscribe = useCallback(
+    (listener: () => void) => store?.subscribe(listener) ?? (() => undefined),
+    [store],
+  );
+  if (!store && process.env.NODE_ENV !== 'production') {
+    console.error('CustomerDialogs: seam.handlers is not the object returned by useCaseHandlers.');
+  }
   const state = useSyncExternalStore(
-    (listener) => store?.subscribe(listener) ?? (() => undefined),
+    subscribe,
     () => store?.get() ?? NONE,
     () => NONE,
   );

@@ -25,7 +25,6 @@ import { closedCase } from '../2.2.3-timeline/fixtures';
 
 const open = (page: Page) => page.goto(`/customers/${CUSTOMER_ID}`);
 const dialog = (page: Page) => page.getByRole('dialog');
-const caseBox = (page: Page) => page.getByRole('region', { name: /case/i }).first();
 
 test.describe('timeline dialogs', () => {
   let viewer: { id: string; name: string };
@@ -449,7 +448,9 @@ test.describe('timeline dialogs', () => {
         await page.keyboard.press('Enter');
         expect(posts).toHaveLength(1);
         hold.release();
-        await expect.poll(() => posts.length).toBe(1);
+        if (flow.name === 'close' || flow.name === 'handover') await expect(page).toHaveURL(/\/$/);
+        else await expect(dialog(page)).toBeHidden();
+        expect(posts).toHaveLength(1);
       });
 
       test(`AC17 · cancel and Escape close without a request · ${flow.name}`, async ({ page }) => {
