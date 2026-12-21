@@ -17,7 +17,7 @@ import { useRefreshOnFocus } from '@/features/shell/use-refresh-on-focus';
 export type BlockKey = 'none' | 'me' | 'others';
 export const BLOCK_KEYS: readonly BlockKey[] = ['none', 'me', 'others'];
 
-/** `data` is null until the first answer. An error replaces the data, a refetch keeps it. */
+/** `data` is null until the first answer. A first-load error sets `error`; a failed refetch keeps the data and shows a toast. */
 export interface Part<T> {
   data: T | null;
   error: string | null;
@@ -38,6 +38,8 @@ export function useWorkList() {
   const takeInFlight = useRef(false);
   // A later request for the same part wins; an older answer that arrives after it is dropped.
   const latest = useRef<Record<string, number>>({});
+  // Whether a part has data on screen. Decided outside state updaters, so a toast shows once.
+  const ready = useRef<Record<string, boolean>>({});
 
   const guarded = useCallback(
     async <T>(part: string, request: () => Promise<T>, apply: (result: Part<T>) => void) => {
@@ -48,8 +50,11 @@ export function useWorkList() {
       if (isApiError(result)) {
         // A 401 is handled by useApi (sign out and redirect); the page shows nothing for it.
         if (result.error.code === 'unauthenticated') return;
+        // A refetch keeps what is on screen and says what went wrong; a first load shows the error.
+        if (ready.current[part]) return toastApiError(result);
         apply({ data: null, error: result.error.message });
       } else {
+        ready.current[part] = true;
         apply({ data: result, error: null });
       }
     },

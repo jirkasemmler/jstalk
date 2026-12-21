@@ -293,6 +293,38 @@ test('AC12 · errors stay in their own part', async ({ page }) => {
   await expect(block(page, 'Colleagues').getByText('Ola Wiśniewska')).toBeVisible();
 });
 
+test('a failed refetch keeps the data and shows a toast; first-load errors keep the alert', async ({
+  page,
+}) => {
+  const mock = standard();
+  await serve(page, mock);
+  await page.goto('/');
+  await expect(block(page, 'Colleagues').getByText('Ola Wiśniewska')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Call log versus reality' })).toContainText(
+    '3 answered',
+  );
+
+  mock.fail.summary = 500;
+  mock.fail.others = 500;
+  await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+
+  await expect(page.getByText('Part summary failed.')).toBeVisible();
+  await expect(page.getByText('Part others failed.')).toBeVisible();
+  await expect(block(page, 'Colleagues').getByText('Ola Wiśniewska')).toBeVisible();
+  await expect(block(page, 'Colleagues').getByRole('alert')).toHaveCount(0);
+  await expect(page.getByRole('region', { name: 'Call log versus reality' })).toContainText(
+    '3 answered',
+  );
+  await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
+});
+
+test('the page has exactly one main landmark', async ({ page }) => {
+  await serve(page, standard());
+  await page.goto('/');
+  await expect(block(page, 'Nobody owns').getByText('Anna Kowalska')).toBeVisible();
+  await expect(page.getByRole('main')).toHaveCount(1);
+});
+
 test('AC13 · focus refetches the summary and the three blocks', async ({ page }) => {
   const mock = standard();
   await serve(page, mock);
