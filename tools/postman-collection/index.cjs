@@ -1,3 +1,4 @@
+/* global module */
 // Prism (npm run mock) depends on `postman-collection`, but only to read Postman files. We serve
 // openapi.json, so that code never runs. The real package pulls in versions of faker, lodash,
 // semver and uuid with known vulnerabilities and has no fixed release. This workspace takes its
