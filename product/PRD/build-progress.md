@@ -2,7 +2,7 @@
 
 Live progress of the build. Only the orchestrator edits this file, right after each event, in its main checkout, so you can watch it change. It's committed at each checkpoint. Legend per task: **spec** written · **spec ok** reviewed · **code** pull request open · **review ok** · **merged**.
 
-Status: final checks · Last update: 10:33
+Status: final checks · Last update: 10:43
 
 ## Before code
 
@@ -44,7 +44,7 @@ Status: final checks · Last update: 10:33
 ## Step 3 · Integration and docs
 
 - [x] End-to-end tests pass
-- [x] README complete
+- [x] README complete (setup, accounts, journey; the one-page spec text is Jiri's)
 - [x] ADRs checked against the code
 - [x] `docs/README.md` complete
 - [ ] "Done when" list checked
@@ -54,6 +54,7 @@ Status: final checks · Last update: 10:33
 
 Newest first, one line per event: time, task, what happened, link.
 
+- 10:43 · final audit · 10 of 13 Done-when items done, 3 partly (AGENTS.md until #28 merges, two hand-styled spots + one showcase state, ADR 0012 wording); fixes in #28 and a last packages/ui PR
 - 10:33 · final check · merged main verified from a fresh clone (npm run dev, seeded numbers, OpenAPI match) and with docker/smoke.sh; ADRs 0001–0017 match the code; docs PR opened, independent Done-when audit dispatched
 - 10:31 · 3 integration · PR #27 approved (reviewer broke the rules on purpose, tests caught it), CI green, merged to main
 - 10:23 · TextLink · PR #26 fixed (Select list limited to the window, soft navigation on auth pages), approved and merged

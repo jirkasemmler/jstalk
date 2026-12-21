@@ -51,7 +51,7 @@ These are npm scripts in the root `package.json`. Keep the names; update this li
 - **Self-review** before every hand-over or pull request. Use the `implement-task` skill.
 - **No-gos** (PRD chapter 5): no helpdesk features, no telephony, no automated follow-up, no integrations, no team lead dashboards, nothing built inside CloudTalk.
 - **UI only from `packages/ui`.** Screens use its components and tokens, with no ad-hoc styling. A missing component goes into `packages/ui` in its own small pull request.
-- **Secrets:** never commit keys or `.env` files. Use `.env.example` for names only.
+- **Secrets:** never commit keys or `.env` files. `.env.example` holds names and development defaults only, never real secrets.
 - **Branches:** `task/<task id>-<short-name>` for leaves, `branch/<branch id>-<name>` for leads, pull requests into `main`.
 - **Commits:** conventional style (`feat:`, `fix:`, `test:`, `docs:`, `chore:`), small and focused.
 

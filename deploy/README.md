@@ -65,7 +65,7 @@ terraform output -json github_variables \
 
 That prints one `gh variable set` command per variable (`GCP_PROJECT_ID`, `GCP_REGION`, `GCP_ZONE`, `GCP_WIF_PROVIDER`, `GCP_DEPLOY_SERVICE_ACCOUNT`, `GCP_ARTIFACT_REPOSITORY`, `GCE_INSTANCE`, `APP_DOMAIN`). Review them, replace `OWNER/NAME`, and run them. None of them is secret, and no secret or service account key is stored in GitHub.
 
-**Branch protection on `main`.** Pull requests must pass CI before they merge. In the repository settings (Settings, Branches, Add rule for `main`), turn on "Require status checks to pass before merging" and "Require branches to be up to date before merging", and select the check **`CI result`**. Or with the CLI:
+**Branch protection on `main`.** Pull requests must pass CI before they merge. GitHub offers this for public repositories, or for private ones on a paid plan; on a free private repository the command below answers `403`. Turn it on before the first deploy: the deploy workflow runs on every push to `main` and does not run the checks itself, so this rule is what keeps a failing change from going live. In the repository settings (Settings, Branches, Add rule for `main`), turn on "Require status checks to pass before merging" and "Require branches to be up to date before merging", and select the check **`CI result`**. Or with the CLI:
 
 ```
 gh api -X PUT repos/OWNER/NAME/branches/main/protection --input - <<'JSON'

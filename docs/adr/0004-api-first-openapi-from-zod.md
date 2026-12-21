@@ -1,6 +1,6 @@
 # 0004 · API first, OpenAPI generated from Zod
 
-Status: accepted · Date: 2026-12-20 · Amended by [0012](0012-ui-e2e-route-fixtures.md) (the mock server is for manual development, UI tests use route fixtures)
+Status: accepted · Date: 2026-12-20 · Amended by [0012](0012-ui-e2e-route-fixtures.md) (operator UI tests use route fixtures, not the mock server)
 
 ## Context
 
