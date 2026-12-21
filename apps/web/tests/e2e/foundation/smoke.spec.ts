@@ -1,7 +1,7 @@
-import { expect, test } from '@playwright/test';
+import { expect, signInAs, test } from '../support';
 
-test('the placeholder page renders', async ({ page }) => {
-  await page.goto('/');
+test('the placeholder page renders for a signed-in operator', async ({ page }) => {
+  await signInAs(page, 'eva');
   await expect(page.getByRole('heading', { name: 'JSTalk' })).toBeVisible();
 });
 

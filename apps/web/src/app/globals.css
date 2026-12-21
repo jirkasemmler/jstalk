@@ -1,1 +1,5 @@
 @import 'tailwindcss' source('.');
+@import '@jstalk/ui/styles.css';
+
+@source '../';
+@source '../../../../packages/ui/src';
