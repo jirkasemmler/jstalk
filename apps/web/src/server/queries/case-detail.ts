@@ -34,6 +34,7 @@ export function computeAllowedActions(
       addNote: true,
       logPromise: true,
       reopen: false,
+      callBack: false, // until the call back endpoint exists (spec 4.3)
     };
   }
   return {
@@ -43,6 +44,7 @@ export function computeAllowedActions(
     addNote: false,
     logPromise: false,
     reopen: !ctx.customerHasOpenCase && ctx.isLastClosedCase,
+    callBack: false,
   };
 }
 

@@ -10,6 +10,7 @@ const none = {
   addNote: false,
   logPromise: false,
   reopen: false,
+  callBack: false,
 };
 
 describe('computeAllowedActions (AC13)', () => {
@@ -23,6 +24,7 @@ describe('computeAllowedActions (AC13)', () => {
       addNote: true,
       logPromise: true,
       reopen: false,
+      callBack: false,
     });
   });
   it('open and owned', () => {
@@ -33,6 +35,7 @@ describe('computeAllowedActions (AC13)', () => {
       addNote: true,
       logPromise: true,
       reopen: false,
+      callBack: false,
     });
   });
   it('closed, no open case, last closed', () => {

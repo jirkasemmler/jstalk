@@ -91,11 +91,31 @@ describe('OpenAPI document', () => {
     }
   });
 
-  it('has the 13 operations, no 501 and OpenAPI 3.1', () => {
+  it('has the 15 operations, no 501 and OpenAPI 3.1', () => {
     const doc = generateOpenApiDocument();
     expect(doc.openapi).toMatch(/^3\.1/);
     const operations = Object.values(doc.paths ?? {}).flatMap((p) => Object.values(p as object));
-    expect(operations).toHaveLength(13);
+    expect(operations).toHaveLength(15);
     expect(JSON.stringify(doc)).not.toContain('"501"');
+  });
+});
+
+describe('4.0 AC4 · a note on a call', () => {
+  const call = (type: string, note: string) =>
+    RecordCallRequestSchema.safeParse({ type, from: '+48601234567', note });
+
+  it('is rejected on a missed call', () => {
+    expect(call('missed', 'Where is my order?').success).toBe(false);
+  });
+
+  it('is accepted and trimmed on a voicemail', () => {
+    expect(call('voicemail', '  Where is my order?  ').data).toMatchObject({
+      note: 'Where is my order?',
+    });
+  });
+
+  it('is rejected when it is only spaces or too long', () => {
+    expect(call('voicemail', '   ').success).toBe(false);
+    expect(call('voicemail', 'x'.repeat(TEXT_LIMITS.callNote + 1)).success).toBe(false);
   });
 });

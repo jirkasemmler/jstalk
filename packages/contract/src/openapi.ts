@@ -6,11 +6,14 @@ import {
 import { CONTRACT_VERSION } from './version';
 import { ErrorResponseSchema, type ErrorCode, type ErrorResponse } from './errors';
 import {
+  CallBackRequestSchema,
   CaseResponseSchema,
   CasesQuerySchema,
   CasesResponseSchema,
   CloseRequestSchema,
   CustomerResponseSchema,
+  CustomersQuerySchema,
+  CustomersResponseSchema,
   EmptyRequestSchema,
   HandoverRequestSchema,
   IdParamsSchema,
@@ -143,6 +146,16 @@ register({
 });
 register({
   method: 'get',
+  path: `${P}/customers`,
+  operationId: 'listCustomers',
+  summary: 'All customers, most recent call first, with a search by name or number',
+  tag: 'Customers',
+  query: CustomersQuerySchema,
+  success: { status: 200, schema: CustomersResponseSchema, description: 'The customers' },
+  errors: [400, 401],
+});
+register({
+  method: 'get',
   path: `${P}/customers/{id}`,
   operationId: 'getCustomer',
   summary: 'Customer with the open case and the last closed case (R23, R27)',
@@ -203,6 +216,17 @@ register({
   tag: 'Cases',
   params: true,
   body: NoteRequestSchema,
+  success: { status: 201, schema: CaseResponseSchema, description: 'The updated case' },
+  errors: [400, 401, 404, 409],
+});
+register({
+  method: 'post',
+  path: `${P}/cases/{id}/call-backs`,
+  operationId: 'recordCallBack',
+  summary: 'Record a call back on an open case',
+  tag: 'Cases',
+  params: true,
+  body: CallBackRequestSchema,
   success: { status: 201, schema: CaseResponseSchema, description: 'The updated case' },
   errors: [400, 401, 404, 409],
 });
