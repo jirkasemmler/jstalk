@@ -6,6 +6,7 @@ JSTalk answers one question for the support operators of a small online store: *
 
 - **`apps/web`**: the operator app (Next.js). Operators sign in, see the work list of waiting customers, open a customer timeline and act on the open case. It also serves the REST API under `/api/v1`, which holds all the behaviour.
 - **`apps/control-center`**: a separate demo app that plays the phone system. It records calls through `POST /api/v1/calls` with an API key, like a real call log feed would.
+- **`packages/contract`**: the API contract as Zod schemas, shared by both apps. The OpenAPI document is generated from it.
 - **`packages/ui`**: the design system both apps are built from.
 
 ## Architecture decision records
@@ -25,6 +26,8 @@ JSTalk answers one question for the support operators of a small online store: *
 | [0011](adr/0011-control-center-runtime-config.md) | Control center reads its API URL and key at container start |
 | [0012](adr/0012-ui-e2e-route-fixtures.md) | UI end-to-end tests use real sign-in and route fixtures |
 | [0013](adr/0013-deploy-by-instance-metadata.md) | Deploy by instance metadata and an on-VM agent, not SSH |
+| [0014](adr/0014-api-decides-allowed-actions.md) | The API says which case actions are allowed, and any operator may act |
+| [0015](adr/0015-public-api-docs.md) | The OpenAPI document and Swagger UI are public |
 
 ## API
 
