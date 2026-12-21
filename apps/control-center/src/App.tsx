@@ -119,7 +119,7 @@ export function App() {
 
   function handleFailure(error: unknown) {
     if (error instanceof NetworkError) return setBanner('network');
-    if (!(error instanceof ApiError)) throw error;
+    if (!(error instanceof ApiError)) return void toast.error('Something went wrong. Try again.');
     if (error.status === 401) return setBanner('api-key');
     if (error.status === 400 && error.code === 'validation_error') {
       const onFrom = error.issues.some((issue) => issue.path?.[0] === 'from');

@@ -340,3 +340,24 @@ test('AC10 operators failing shows Retry, disables Answered, keeps Missed workin
   await expect(alert).toHaveCount(0);
   await expect(callButton(page, 'Answered call')).toBeEnabled();
 });
+
+test('the Operator select is disabled while operators load', async ({ page }) => {
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => (release = resolve));
+  await page.route('**/api/v1/operators', async (route) => {
+    await gate;
+    await route.fulfill({ json: { operators: OPERATORS } });
+  });
+  await page.goto('/');
+  await expect(page.getByRole('combobox', { name: 'Operator' })).toBeDisabled();
+  release();
+  await expectOperatorsLoaded(page);
+});
+
+test('an empty operator list disables Answered, Missed still works', async ({ page }) => {
+  await page.route('**/api/v1/operators', (route) => route.fulfill({ json: { operators: [] } }));
+  await page.goto('/');
+  await expect(page.getByRole('combobox', { name: 'Operator' })).toBeEnabled();
+  await expect(callButton(page, 'Answered call')).toBeDisabled();
+  await expect(callButton(page, 'Missed call')).toBeEnabled();
+});

@@ -24,9 +24,11 @@ for (const width of [1280, 1024]) {
     const dir = 'tests/e2e/2.3-control-center/screenshots';
     await page.goto('/');
     await expectOperatorsLoaded(page);
+    await page.mouse.move(width - 10, 10);
     await page.screenshot({ path: `${dir}/empty-${width}.png` });
 
     await callButton(page, 'Answered call').click();
+    await page.mouse.move(width - 10, 10);
     await page.screenshot({ path: `${dir}/errors-${width}.png` });
 
     await fromField(page).fill('+48601234567');
@@ -35,6 +37,8 @@ for (const width of [1280, 1024]) {
     await page.getByLabel('Note').fill('Delivery date confirmed');
     await callButton(page, 'Answered call').click();
     await expect(page.getByText('Answered call from +48601234567 recorded.')).toBeVisible();
+    await page.mouse.move(width - 10, 10);
+    await page.waitForTimeout(800);
     await page.screenshot({ path: `${dir}/recorded-${width}.png` });
 
     await page.unroute('**/api/v1/calls');
@@ -43,6 +47,8 @@ for (const width of [1280, 1024]) {
     );
     await callButton(page, 'Missed call').click();
     await expect(page.getByRole('alert').first()).toBeVisible();
+    await page.mouse.move(width - 10, 10);
+    await page.waitForTimeout(300);
     await page.screenshot({ path: `${dir}/api-key-${width}.png` });
   });
 }
