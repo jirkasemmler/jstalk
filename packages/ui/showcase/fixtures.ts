@@ -267,3 +267,23 @@ export const petrClosedTimeline: TimelineItemView[] = [
     event: { type: 'opened', operator: null, targetOperator: null, text: null },
   },
 ];
+
+const longText =
+  'Customer wants the oak table in a darker stain, the legs 4 cm shorter, and delivery to a fourth-floor flat without a lift, so two carriers are needed. She will confirm the date after she has asked the building manager.';
+/** A long note and a long call note: they wrap at 68 characters instead of running across the row. */
+export const longTexts: TimelineItemView[] = [
+  {
+    kind: 'event',
+    id: 'long-note',
+    at: at('09:20'),
+    section: 'open_case',
+    event: { type: 'note', operator: eva, targetOperator: null, text: longText },
+  },
+  {
+    kind: 'call',
+    id: 'long-call',
+    at: at('09:10'),
+    section: 'open_case',
+    call: { type: 'answered', durationSeconds: 240, operator: tomas, note: longText },
+  },
+];

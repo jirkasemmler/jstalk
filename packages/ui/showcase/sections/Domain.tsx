@@ -19,6 +19,7 @@ import {
 import {
   allCalls,
   allEvents,
+  longTexts,
   anna,
   eva,
   longPromise,
@@ -140,11 +141,12 @@ export function Domain() {
           />
           <OwnerBadge owner={null} viewerId={viewerId} size="sm" />
           <OwnerBadge owner={eva} viewerId={viewerId} size="sm" />
+          <OwnerBadge owner={tomas} viewerId={viewerId} size="sm" />
         </Cluster>
       </State>
       <State
         id="calllogvsreality--states"
-        label="CallLogVsReality: normal, the gap, all clear, loading, error"
+        label="CallLogVsReality: normal, the gap, all clear, 99+ numbers, loading, error"
         components="CallLogVsReality"
         wide
       >
@@ -170,6 +172,13 @@ export function Domain() {
             resolvedMissedCalls={0}
             waitingCustomers={0}
             unownedCustomers={0}
+          />
+          <CallLogVsReality
+            answeredCalls={120}
+            missedCalls={104}
+            resolvedMissedCalls={100}
+            waitingCustomers={103}
+            unownedCustomers={101}
           />
           <CallLogVsReality {...summary} loading />
           <CallLogVsReality {...summary} error="The server did not answer." onRetry={noop} />
@@ -385,6 +394,18 @@ export function Domain() {
         </ul>
       </State>
       <State
+        id="timelineitem--long"
+        label="TimelineItem: a long note and a long call note wrap at 68 characters"
+        components="TimelineItem"
+        wide
+      >
+        <ul className="overflow-hidden rounded-lg border border-border-subtle bg-surface-raised">
+          {longTexts.map((i) => (
+            <TimelineItem key={i.id} item={i} />
+          ))}
+        </ul>
+      </State>
+      <State
         id="timelineitem--events"
         label="TimelineItem: all eight event types"
         components="TimelineItem"
@@ -540,9 +561,14 @@ export function Domain() {
           />
         </Stack>
       </State>
-      <State id="notedialog--states" label="NoteDialog: empty, error" components="NoteDialog">
+      <State
+        id="notedialog--states"
+        label="NoteDialog: empty, submitting, error"
+        components="NoteDialog"
+      >
         <Stack gap={4}>
           <NoteDialog {...dialogBase} maxLength={LIMITS.note} onConfirm={noop} />
+          <NoteDialog {...dialogBase} maxLength={LIMITS.note} onConfirm={noop} submitting />
           <NoteDialog
             {...dialogBase}
             maxLength={LIMITS.note}

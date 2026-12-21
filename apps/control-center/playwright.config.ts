@@ -4,8 +4,8 @@ const DEV = 5273;
 const PREVIEW = 5274;
 
 /**
- * The control center talks to the Prism mock (`npm run mock`, port 4010), because the real
- * `POST /calls` is still a stub. `dev` runs the Vite dev server with `/api` proxied to the mock.
+ * The control center talks to the Prism mock (`npm run mock`, port 4010), which serves the
+ * contract in openapi.json, so these tests need neither the operator app nor a database. `dev` runs the Vite dev server with `/api` proxied to the mock.
  * `preview` runs the production build, for the runtime `/config.js` test.
  */
 export default defineConfig({

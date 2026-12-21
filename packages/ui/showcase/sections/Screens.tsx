@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   AppHeader,
   AuthCard,
+  Badge,
   Button,
   CallLogVsReality,
   CaseBox,
@@ -202,7 +203,7 @@ export function ControlCenterScreen() {
       <AppHeader variant="demo" />
       <DemoBand>Demo tool: plays the phone system, not part of the operator app</DemoBand>
       <PageShell>
-        <PageHeader title="Simulate a call" />
+        <PageHeader title="JSTalk control center" badge={<Badge variant="demo">Demo</Badge>} />
         <DemoPanel>
           <Field label="From number">
             <Input type="tel" defaultValue="+48601234567" />
@@ -295,12 +296,26 @@ export function Screens() {
         </State>
       ))}
       <State id="screens--empty" label="Empty block" components="EmptyState" wide>
-        <div className="overflow-hidden rounded-lg border border-border-subtle bg-surface-raised">
-          <EmptyState
-            title="Nobody is waiting without an owner."
-            description="New missed calls appear here."
-          />
-        </div>
+        <EmptyState
+          card
+          title="Nobody is waiting without an owner."
+          description="New missed calls appear here."
+        />
+      </State>
+      <State
+        id="screens--empty-action"
+        label="Plain empty state with an action, as on the Customer not found page"
+        components="EmptyState TextLink"
+        wide
+      >
+        <EmptyState
+          title="Customer not found."
+          action={
+            <TextLink href="#/screen/worklist" size="base">
+              Back to the work list
+            </TextLink>
+          }
+        />
       </State>
     </Group>
   );
