@@ -37,6 +37,7 @@ const expectedIds = [
   'promisedialog--states',
   'notedialog--states',
   'screens--empty',
+  'screens--empty-action',
   'screen--worklist',
   'screen--timeline',
   'screen--timeline-none',

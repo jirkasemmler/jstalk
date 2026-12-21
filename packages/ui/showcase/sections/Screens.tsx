@@ -302,6 +302,21 @@ export function Screens() {
           description="New missed calls appear here."
         />
       </State>
+      <State
+        id="screens--empty-action"
+        label="Plain empty state with an action, as on the Customer not found page"
+        components="EmptyState TextLink"
+        wide
+      >
+        <EmptyState
+          title="Customer not found."
+          action={
+            <TextLink href="#/screen/worklist" size="base">
+              Back to the work list
+            </TextLink>
+          }
+        />
+      </State>
     </Group>
   );
 }
