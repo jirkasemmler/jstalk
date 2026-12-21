@@ -72,11 +72,7 @@ BODY=$(mktemp)
 CODE=$(c -o "$BODY" -D "$HEADERS" -w '%{http_code}' -X POST "$WEB/api/v1/calls" \
   -H "X-API-Key: $KEY" -H "Origin: $CC" -H 'Content-Type: application/json' \
   -d '{"type":"missed","from":"+420 777 000 111"}')
-case "$CODE" in
-  201) ;;
-  501) grep -q 'not_implemented' "$BODY" || fail "501 without not_implemented error code" ;;
-  *) fail "POST /api/v1/calls answered $CODE" ;;
-esac
+[ "$CODE" = 201 ] || fail "POST /api/v1/calls answered $CODE"
 rm -f "$BODY"
 grep -qi "^access-control-allow-origin: $CC" "$HEADERS" || fail "no Access-Control-Allow-Origin on feed response"
 grep -qi '^vary:.*origin' "$HEADERS" || fail "no Vary: Origin on feed response"

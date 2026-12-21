@@ -1,6 +1,6 @@
 import { ERROR_CODES, type ErrorCode } from '@jstalk/contract';
 
-/** The wire format. Wider than the documented `ErrorResponse`: stubs also send `not_implemented`. */
+/** The wire format of an error response. */
 export interface ErrorBody {
   error: { code: ErrorCode; message: string; details: Record<string, unknown> };
 }
