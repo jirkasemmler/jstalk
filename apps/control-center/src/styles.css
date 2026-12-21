@@ -1,0 +1,3 @@
+@import '@jstalk/ui/styles.css';
+@source './';
+@source '../../../packages/ui/src';
