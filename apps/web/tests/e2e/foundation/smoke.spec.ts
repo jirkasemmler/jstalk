@@ -1,8 +1,8 @@
-import { expect, test } from '@playwright/test';
+import { expect, signInAs, test } from '../support';
 
-test('the placeholder page renders', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'JSTalk' })).toBeVisible();
+test('the work list page renders for a signed-in operator', async ({ page }) => {
+  await signInAs(page, 'eva');
+  await expect(page.getByRole('heading', { name: 'Work list', level: 1 })).toBeVisible();
 });
 
 test('AC16 · Swagger UI renders and lists the 13 operations', async ({ page }) => {
