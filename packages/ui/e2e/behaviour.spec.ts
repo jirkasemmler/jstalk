@@ -62,6 +62,26 @@ test.describe('HandoverDialog select', () => {
   });
 });
 
+test.describe('Select with a long list', () => {
+  test.use({ viewport: { width: 1280, height: 720 } });
+  test('the list stays inside the window and the last option can be reached', async ({ page }) => {
+    await openShowcase(page);
+    const trigger = page.getByLabel('Operator (40 to choose from)');
+    await trigger.scrollIntoViewIfNeeded();
+    await trigger.click();
+    const list = page.getByRole('listbox');
+    await expect(list).toBeVisible();
+    const box = (await list.boundingBox())!;
+    expect(box.y).toBeGreaterThanOrEqual(0);
+    expect(box.y + box.height).toBeLessThanOrEqual(720);
+    await page.keyboard.press('End');
+    const last = page.getByRole('option', { name: 'Operator 40' });
+    await expect(last).toBeInViewport();
+    await page.keyboard.press('Enter');
+    await expect(trigger).toHaveText('Operator 40');
+  });
+});
+
 test.describe('AC10 CaseRow link and Take', () => {
   test('Take does not navigate, the rest of the row does', async ({ page }) => {
     await openScreen(page, 'worklist');

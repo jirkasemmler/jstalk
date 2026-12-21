@@ -25,11 +25,16 @@ import {
   TableRow,
   Textarea,
   toast,
+  TextLink,
   Tooltip,
 } from '../../src';
 import { operators } from '../fixtures';
 import { Group, State } from '../State';
 
+const manyOperators = Array.from({ length: 40 }, (_, i) => ({
+  value: `op-${i + 1}`,
+  label: `Operator ${i + 1}`,
+}));
 const opts = operators.map((o) => ({ value: o.id, label: o.name }));
 
 export function Base() {
@@ -135,6 +140,15 @@ export function Base() {
         </Stack>
       </State>
       <State
+        id="select--long"
+        label="Select with 40 options: the list stays inside the window and scrolls"
+        components="Select"
+      >
+        <Field label="Operator (40 to choose from)">
+          <Select options={manyOperators} />
+        </Field>
+      </State>
+      <State
         id="table--states"
         label="Table: header, rows, selected, empty"
         components="Table TableHeader TableBody TableRow TableHead TableCell"
@@ -233,6 +247,23 @@ export function Base() {
           <Tooltip content="Open the timeline" defaultOpen>
             <Button variant="secondary">Hover or focus me</Button>
           </Tooltip>
+        </Stack>
+      </State>
+      <State
+        id="textlink--states"
+        label="TextLink: in a sentence, size base, keyboard focus"
+        components="TextLink"
+      >
+        <Stack gap={3}>
+          <p className="text-base">
+            No account yet? <TextLink href="#textlink--states">Create an account</TextLink>
+          </p>
+          <TextLink href="#textlink--states" size="base">
+            Back to the work list
+          </TextLink>
+          <TextLink href="#textlink--states" data-force-focus>
+            Focus visible
+          </TextLink>
         </Stack>
       </State>
       <State

@@ -10,7 +10,6 @@ import {
 } from '@jstalk/contract';
 import {
   Alert,
-  AppLink,
   Button,
   CaseBox,
   EmptyState,
@@ -19,6 +18,7 @@ import {
   SectionHeading,
   Skeleton,
   Stack,
+  TextLink,
   TimelineList,
   type AllowedActions,
 } from '@jstalk/ui';
@@ -119,9 +119,9 @@ export function CustomerPage({ customerId }: { customerId: string }) {
         <EmptyState
           title="Customer not found."
           action={
-            <AppLink href="/" className="text-base font-semibold text-accent hover:underline">
+            <TextLink href="/" size="base">
               Back to the work list
-            </AppLink>
+            </TextLink>
           }
         />
       </PageShell>

@@ -19,6 +19,7 @@ import {
   Stack,
   TimelineList,
   Textarea,
+  TextLink,
 } from '../../src';
 import {
   anna,
@@ -178,10 +179,7 @@ export function AuthScreen() {
         description="Use your operator account."
         footer={
           <span>
-            New here?{' '}
-            <a className="font-semibold text-accent hover:underline" href="#/screen/auth">
-              Create an account
-            </a>
+            New here? <TextLink href="#/screen/auth">Create an account</TextLink>
           </span>
         }
       >

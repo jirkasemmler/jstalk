@@ -25,6 +25,7 @@ export {
   DialogContent,
   DialogFooter,
 } from './components/base/Dialog';
+export { TextLink } from './components/base/TextLink';
 export { Badge, badgeVariants } from './components/base/Badge';
 export { Toaster, toast } from './components/base/Toast';
 export { Alert } from './components/base/Alert';
