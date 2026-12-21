@@ -107,6 +107,8 @@ gcloud compute instances get-guest-attributes INSTANCE --zone ZONE --query-path=
 
 The value starts with the SHA it is about: `<sha> ok` or `<sha> failed: <reason>`. If a deploy fails, the agent restores the images of the last good SHA by itself and reports the failure. A failed SHA is not retried in a loop. To retry the same SHA, delete `/var/lib/jstalk/last-handled` on the VM (the agent picks it up on its next poll), or deploy another SHA first and then this one again.
 
+**Re-running the deploy workflow for the same commit does nothing on the VM.** The agent records every SHA it has handled in `/var/lib/jstalk/last-handled`, successful or not, and acts only when `app-version` changes. The workflow still builds, pushes and sets the metadata, but the VM keeps running what it has. To force a redeploy, push a new commit, or delete `/var/lib/jstalk/last-handled` on the VM and let the agent pick the SHA up on its next poll.
+
 **If Terraform replaces the VM** (for example after a machine type or image change that cannot be done in place), the `app-version` metadata is lost and nothing starts until you run the deploy workflow again. The data disk survives and the new VM mounts it. The deploy account's binding on the instance is re-created with it (`replace_triggered_by`), so `terraform apply` must finish before you deploy.
 
 **Image builds.** The deploy workflow pushes with `provenance: false`, so each tag is a plain image manifest and the cleanup policy counts versions correctly.
