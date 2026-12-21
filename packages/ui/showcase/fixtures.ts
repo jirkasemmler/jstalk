@@ -61,6 +61,10 @@ export const waits = {
   h27: '2026-12-19T07:00:00+01:00',
   d4: '2026-12-16T10:00:00+01:00',
   under1: '2026-12-20T09:59:40+01:00',
+  m2: at('09:58'),
+  m59: at('09:01'),
+  h47: new Date(Date.parse(NOW) - 47 * 3_600_000).toISOString(),
+  d1000: new Date(Date.parse(NOW) - 1000 * 86_400_000).toISOString(),
 };
 
 export const summary = {
