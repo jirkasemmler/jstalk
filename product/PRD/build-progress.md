@@ -2,7 +2,7 @@
 
 Live progress of the build. Only the orchestrator edits this file, right after each event, in its main checkout, so you can watch it change. It's committed at each checkpoint. Legend per task: **spec** written · **spec ok** reviewed · **code** pull request open · **review ok** · **merged**.
 
-Status: final checks · Last update: 10:43
+Status: checkpoint 3, waiting for Jiri · Last update: 11:05
 
 ## Before code
 
@@ -47,13 +47,17 @@ Status: final checks · Last update: 10:43
 - [x] README complete (setup, accounts, journey; the one-page spec text is Jiri's)
 - [x] ADRs checked against the code
 - [x] `docs/README.md` complete
-- [ ] "Done when" list checked
+- [x] "Done when" list checked
 - [ ] **Checkpoint 3: Jiri accepted the build**
 
 ## Log
 
 Newest first, one line per event: time, task, what happened, link.
 
+- 11:05 · checkpoint 3 · reached, waiting for Jiri to accept the build
+- 11:05 · packages/ui polish · PR #29 approved and merged; Done-when list 13 of 13, audited by an independent reviewer
+- 10:53 · packages/ui polish · PR [#29](https://github.com/jirkasemmler/jstalk/pull/29) review: code fine and screens look the same, showcase still misses the badge slot and a few states; designer completing it
+- 10:47 · docs · PR [#28](https://github.com/jirkasemmler/jstalk/pull/28) approved and merged; 12 of 13 Done-when items done, last one waits for the packages/ui PR
 - 10:43 · final audit · 10 of 13 Done-when items done, 3 partly (AGENTS.md until #28 merges, two hand-styled spots + one showcase state, ADR 0012 wording); fixes in #28 and a last packages/ui PR
 - 10:33 · final check · merged main verified from a fresh clone (npm run dev, seeded numbers, OpenAPI match) and with docker/smoke.sh; ADRs 0001–0017 match the code; docs PR opened, independent Done-when audit dispatched
 - 10:31 · 3 integration · PR #27 approved (reviewer broke the rules on purpose, tests caught it), CI green, merged to main
