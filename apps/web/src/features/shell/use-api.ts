@@ -13,7 +13,10 @@ export function useApi() {
   const router = useRouter();
 
   const onUnauthenticated = useCallback(() => {
-    void authClient.signOut().finally(() => router.replace('/sign-in'));
+    void authClient
+      .signOut()
+      .catch(() => undefined)
+      .finally(() => router.replace('/sign-in'));
   }, [router]);
 
   const call = useCallback(

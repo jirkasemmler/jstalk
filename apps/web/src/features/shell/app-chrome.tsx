@@ -11,7 +11,7 @@ export function AppChrome() {
   const router = useRouter();
 
   async function signOut() {
-    await authClient.signOut();
+    await authClient.signOut().catch(() => undefined);
     router.replace('/sign-in');
     router.refresh();
   }

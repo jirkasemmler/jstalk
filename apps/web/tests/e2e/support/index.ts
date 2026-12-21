@@ -50,7 +50,8 @@ export async function signInAs(
 /**
  * Answers `path` (a pathname, or a pathname with a query string) with `body` as JSON. The body is
  * parsed with `schema` first, so a fixture that breaks the contract fails the test before the
- * page loads. With a status of 400 or more the body is parsed with the contract's error schema.
+ * page loads. With a status of 400 or more the body is parsed with the contract's error schema. The original `body` is what the page receives. With `method`, other
+ * methods on the same path fall through to the next handler.
  */
 export async function routeJson<T>(
   page: Page,
@@ -58,16 +59,19 @@ export async function routeJson<T>(
   schema: ZodType<T>,
   body: unknown,
   status = 200,
+  method?: string,
 ): Promise<void> {
-  const parsed = (status >= 400 ? ErrorResponseSchema : schema).parse(body);
+  (status >= 400 ? ErrorResponseSchema : schema).parse(body);
   const withQuery = path.includes('?');
   await page.route(
     (url) => (withQuery ? url.pathname + url.search : url.pathname) === path,
     (route) =>
-      route.fulfill({
-        status,
-        contentType: 'application/json',
-        body: JSON.stringify(parsed),
-      }),
+      method && route.request().method() !== method.toUpperCase()
+        ? route.fallback()
+        : route.fulfill({
+            status,
+            contentType: 'application/json',
+            body: JSON.stringify(body),
+          }),
   );
 }

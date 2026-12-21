@@ -10,9 +10,21 @@ export function useRefreshOnFocus(refresh: () => void): void {
   });
 
   useEffect(() => {
-    const onFocus = () => latest.current();
+    // Returning to a tab fires both events; one refresh per burst.
+    let pending = false;
+    const run = () => {
+      if (pending) return;
+      pending = true;
+      queueMicrotask(() =>
+        setTimeout(() => {
+          pending = false;
+          latest.current();
+        }, 50),
+      );
+    };
+    const onFocus = () => run();
     const onVisibility = () => {
-      if (document.visibilityState === 'visible') latest.current();
+      if (document.visibilityState === 'visible') run();
     };
     window.addEventListener('focus', onFocus);
     document.addEventListener('visibilitychange', onVisibility);

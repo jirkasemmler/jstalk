@@ -1,4 +1,4 @@
-# 0011 · UI end-to-end tests use real sign-in and route fixtures
+# 0012 · UI end-to-end tests use real sign-in and route fixtures
 
 Status: accepted · Date: 2026-12-21
 

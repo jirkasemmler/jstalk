@@ -1,5 +1,4 @@
-import { expect, test } from '@playwright/test';
-import { signInAs } from '../support';
+import { expect, signInAs, test } from '../support';
 
 test('the placeholder page renders for a signed-in operator', async ({ page }) => {
   await signInAs(page, 'eva');
