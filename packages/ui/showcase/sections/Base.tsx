@@ -25,6 +25,7 @@ import {
   TableRow,
   Textarea,
   toast,
+  TextLink,
   Tooltip,
 } from '../../src';
 import { operators } from '../fixtures';
@@ -233,6 +234,23 @@ export function Base() {
           <Tooltip content="Open the timeline" defaultOpen>
             <Button variant="secondary">Hover or focus me</Button>
           </Tooltip>
+        </Stack>
+      </State>
+      <State
+        id="textlink--states"
+        label="TextLink: in a sentence, size base, keyboard focus"
+        components="TextLink"
+      >
+        <Stack gap={3}>
+          <p className="text-base">
+            No account yet? <TextLink href="#textlink--states">Create an account</TextLink>
+          </p>
+          <TextLink href="#textlink--states" size="base">
+            Back to the work list
+          </TextLink>
+          <TextLink href="#textlink--states" data-force-focus>
+            Focus visible
+          </TextLink>
         </Stack>
       </State>
       <State

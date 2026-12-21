@@ -1,7 +1,6 @@
 'use client';
 
-import { Alert, AuthCard, Button, Field, Input } from '@jstalk/ui';
-import Link from 'next/link';
+import { Alert, AuthCard, Button, Field, Input, TextLink } from '@jstalk/ui';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { authClient } from './auth-client';
@@ -39,10 +38,7 @@ export function SignInForm() {
       description="Who called us and is still waiting for an answer?"
       footer={
         <>
-          No account yet?{' '}
-          <Link href="/sign-up" className="font-semibold text-accent hover:underline">
-            Create an account
-          </Link>
+          No account yet? <TextLink href="/sign-up">Create an account</TextLink>
         </>
       }
     >

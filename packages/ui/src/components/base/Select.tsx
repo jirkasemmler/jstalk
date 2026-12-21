@@ -31,7 +31,9 @@ export function Select({
   defaultOpen?: boolean;
   /**
    * Keep room for the open list under the trigger, so a list inside a dialog does not cover
-   * the buttons below it. The space is only taken while the list is open.
+   * the buttons below it. The space is only taken while the list is open, and it also caps the
+   * list at 10rem (it then scrolls). The spacer sits right after the trigger, so a `Field` hint or
+   * error under the control is pushed below it while the list is open.
    */
   reserveSpace?: boolean;
   'aria-invalid'?: boolean;
@@ -70,11 +72,11 @@ export function Select({
             onCloseAutoFocus={(e) => {
               // Keep keyboard focus on the trigger, also inside a dialog.
               e.preventDefault();
-              trigger.current?.focus();
+              trigger.current?.focus({ preventScroll: true });
             }}
             className="ui-popover z-50 min-w-(--radix-select-trigger-width) overflow-hidden rounded-md border border-border-subtle bg-surface-raised shadow-elev-1"
           >
-            <S.Viewport className="max-h-40 p-1">
+            <S.Viewport className={cn('p-1', reserveSpace && 'max-h-40')}>
               {options.length === 0 ? (
                 <div className="px-3 py-2 text-sm text-text-secondary">
                   {emptyMessage ?? 'Nothing to choose.'}

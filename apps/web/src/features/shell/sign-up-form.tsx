@@ -1,7 +1,6 @@
 'use client';
 
-import { Alert, AuthCard, Button, Field, Input } from '@jstalk/ui';
-import Link from 'next/link';
+import { Alert, AuthCard, Button, Field, Input, TextLink } from '@jstalk/ui';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { authClient } from './auth-client';
@@ -40,10 +39,7 @@ export function SignUpForm() {
       description="Each operator has their own account, so ownership and handover show who did what."
       footer={
         <>
-          Already have an account?{' '}
-          <Link href="/sign-in" className="font-semibold text-accent hover:underline">
-            Sign in
-          </Link>
+          Already have an account? <TextLink href="/sign-in">Sign in</TextLink>
         </>
       }
     >
