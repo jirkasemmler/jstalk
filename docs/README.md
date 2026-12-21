@@ -44,6 +44,14 @@ JSTalk answers one question for the support operators of a small online store: *
 
 How many tokens the build used, by role and model: [`ai-usage.md`](ai-usage.md).
 
+## Dependency overrides
+
+Two development tools have no release without outdated or vulnerable dependencies, so the root `package.json` replaces those. Check whether they are still needed when you upgrade the tools.
+
+- **`drizzle-kit`**: `@esbuild-kit/esm-loader` is replaced by `tsx`, its successor.
+- **Prism** (`npm run mock`): `json-schema-ref-parser` is replaced by its maintained successor, and `postman-collection` by the empty stand-in in [`tools/postman-collection`](../tools/postman-collection/index.cjs), because we never read Postman files.
+- **ESLint 10**: the plugins inside `eslint-config-next` don't list it as supported yet, so the `eslint` override tells npm to accept it.
+
 ## Working specs
 
 Task specs used during the build live in [`specs/`](specs/). They are kept for history and are not the final documentation.
