@@ -39,9 +39,11 @@ sign_in() { # email password -> HTTP status, cookie header in /tmp file
 
 HEADERS=$(mktemp)
 cleanup() {
+  local status=$?
   rm -f "$HEADERS"
   echo "== Cleanup: docker compose down -v"
-  docker compose down -v >/dev/null 2>&1 || true
+  docker compose down -v >/dev/null 2>&1 || echo "WARNING: docker compose down -v failed; remove the stack by hand" >&2
+  exit "$status"
 }
 trap cleanup EXIT
 

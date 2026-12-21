@@ -1,10 +1,11 @@
+import { CustomerResponseSchema } from '@jstalk/contract';
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support';
 import { block, freshNumber, recordCall, rowsFor, signedIn } from './helpers';
 
 // The full demo journey (build task section 8) against the real API and a seeded database: a
-// missed call arrives, Eva takes it, logs a promise, hands it over, Tomáš closes it, and reopens
-// it. It uses a number of its own, so it leaves the seeded customers alone. With SCREENSHOTS=1 it
+// missed call arrives, Eva takes it, logs a promise, hands it over, Tomáš closes it, and Eva
+// reopens it. It uses a number of its own, so it leaves the seeded customers alone. With SCREENSHOTS=1 it
 // also takes a screenshot of every dialog.
 
 const dir = 'tests/e2e/2.2.4-dialogs/screenshots';
@@ -65,8 +66,11 @@ test('journey · take, promise, hand over, close as the colleague, reopen', asyn
   await expect(eva.getByText('Handed over to Tomáš Svoboda')).toBeVisible();
   await expect(block(eva, 'Colleagues').locator(`a[href="${path}"]`)).toBeVisible();
 
-  // Tomáš closes the case.
+  // Tomáš closes the case. Before he does, we note what a reopen must give back: the owner and
+  // the waiting time.
   const tomas = await signedIn(browser, 'tomas');
+  const before = await openCaseOf(tomas, customerId);
+  expect(before.owner?.name).toBe('Tomáš Svoboda');
   await tomas.goto(path);
   await expect(tomas.getByRole('region', { name: 'Open case' }).getByText('You')).toBeVisible();
   await tomas.getByRole('button', { name: 'Close case' }).click();
@@ -76,14 +80,30 @@ test('journey · take, promise, hand over, close as the colleague, reopen', asyn
   await expect(tomas).toHaveURL(/\/$/);
   await expect(tomas.getByText('Case closed')).toBeVisible();
 
-  // Reopen from the timeline.
-  await tomas.goto(path);
-  await expect(tomas.getByRole('region', { name: 'No open case' })).toBeVisible();
-  await shot(tomas, 'closed');
-  await tomas.getByRole('button', { name: 'Reopen' }).click();
-  await expect(tomas.getByText('Case reopened')).toBeVisible();
-  const box = tomas.getByRole('region', { name: 'Open case' });
+  // Eva, not the owner, reopens it from the timeline. The case comes back with its original
+  // owner (Tomáš, not Eva) and its original waiting since.
+  await eva.goto(path);
+  await expect(eva.getByRole('region', { name: 'No open case' })).toBeVisible();
+  await shot(eva, 'closed');
+  await eva.getByRole('button', { name: 'Reopen' }).click();
+  await expect(eva.getByText('Case reopened')).toBeVisible();
+  const box = eva.getByRole('region', { name: 'Open case' });
   await expect(box).toBeVisible();
-  await expect(box.getByText('You')).toBeVisible();
-  await shot(tomas, 'reopened');
+  await expect(box).toContainText('Tomáš Svoboda');
+  await expect(box.getByText('You')).toHaveCount(0);
+  await shot(eva, 'reopened');
+
+  const after = await openCaseOf(eva, customerId);
+  expect(after.id).toBe(before.id);
+  expect(after.owner?.name).toBe('Tomáš Svoboda');
+  expect(after.openedAt).toBe(before.openedAt);
 });
+
+/** The open case of a customer, from the API. */
+async function openCaseOf(page: Page, customerId: string) {
+  const response = await page.request.get(`/api/v1/customers/${customerId}`);
+  expect(response.ok()).toBeTruthy();
+  const { openCase } = CustomerResponseSchema.parse(await response.json());
+  if (!openCase) throw new Error('The customer has no open case.');
+  return openCase;
+}

@@ -1,5 +1,7 @@
 # JSTalk · From a missed call to an answered customer question
 
+*Work in progress. The full one-page spec (problem, slice, what we left out, metrics, AI use, time spent) will be added here. See [PRD](product/PRD/PRD.md) and [CHANGELOG](product/CHANGELOG.md).*
+
 A standalone tool for the support operators of a small online store. It answers one question: **who called us and is still waiting for an answer?**
 
 **The problem.** A call log tracks calls, not customers. A customer calls while everyone is busy, tries again, reaches a colleague for 18 seconds, and the log marks the first call as resolved. Nobody owns the customer's question, and it slips. In our CloudTalk test an 18-second answered call from the same number marked an earlier missed call as resolved, whether or not the customer got an answer. ([PRD](product/PRD/PRD.md))
@@ -50,10 +52,10 @@ A fresh database is seeded automatically on first start: Anna's three missed cal
 1. Sign in as Eva at <http://localhost:3000>. The work list shows the seeded customers. Look at the strip: the call log counts Petr's missed call as resolved, but Reality still counts him as waiting.
 2. Open the control center at <http://localhost:5173>, enter a new number in **From number** and press **Missed call**.
 3. Back in the operator app, the new customer appears under **Nobody owns** (the list refreshes when you return to the tab). Press **Take**.
-4. Open the customer. Press **Log a promise**, write what you promised and save.
+4. Open the customer and note its address (`/customers/<id>`). Press **Log a promise**, write what you promised and save.
 5. Press **Hand over**, choose Tomáš Svoboda and confirm.
 6. Sign out, sign in as Tomáš (a private window works) and open the customer from **Mine**. Press **Close case**, add an outcome and confirm.
-7. Open the customer again and press **Reopen** on the closed case.
+7. A closed customer is no longer on the work list, so go back to the customer by its address (or with the browser's Back button). In Eva's window, open that address: it shows "No open case" and **Reopen** on the closed case. Press it. The case comes back with its original owner (Tomáš) and its original waiting time.
 8. In the control center, record a second missed call from the same number while a case is open: still one row, with the call count going up and "Another call joined the case" on the timeline.
 
 ## Run it with Docker
@@ -80,7 +82,7 @@ The operator app is on <http://localhost>, the API docs on <http://localhost/api
 
 ## Tests
 
-Integration tests (Vitest) call the API against a real SQLite database. End-to-end tests (Playwright) run in a browser against the built app: the UI specs use route fixtures ([ADR 0012](docs/adr/0012-ui-e2e-route-fixtures.md)), and `apps/web/tests/e2e/journey/` runs the full demo journey, a repeat call and the seeded demo facts against the real API with seed data. Set `SCREENSHOTS=1` to also refresh the screenshots. CI runs all of it on every pull request.
+Install the browser for the end-to-end tests once with `npx playwright install chromium`. Integration tests (Vitest) call the API against a real SQLite database. End-to-end tests (Playwright) run in a browser against the built app: the UI specs use route fixtures ([ADR 0012](docs/adr/0012-ui-e2e-route-fixtures.md)), and `apps/web/tests/e2e/journey/` runs the full demo journey, a repeat call and the seeded demo facts against the real API with seed data. Set `SCREENSHOTS=1` to also refresh the screenshots. CI runs all of it on every pull request.
 
 ## Documentation
 
