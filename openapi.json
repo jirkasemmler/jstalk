@@ -3,7 +3,7 @@
   "info": {
     "title": "JSTalk API",
     "version": "0.1.0",
-    "description": "Who called us and is still waiting for an answer?"
+    "description": "edited by hand"
   },
   "servers": [
     {
@@ -160,7 +160,7 @@
         ],
         "example": {
           "id": "op_eva",
-          "name": "Eva Nováková"
+          "name": "Eva Nov\u00e1kov\u00e1"
         }
       },
       "CustomerRef": {
@@ -471,7 +471,7 @@
           "text": "Check whether the fabric sample is in stock, by tomorrow",
           "operator": {
             "id": "op_tomas",
-            "name": "Tomáš Svoboda"
+            "name": "Tom\u00e1\u0161 Svoboda"
           },
           "createdAt": "2026-12-21T09:30:00.000Z"
         }
@@ -1110,11 +1110,11 @@
           "operators": [
             {
               "id": "op_eva",
-              "name": "Eva Nováková"
+              "name": "Eva Nov\u00e1kov\u00e1"
             },
             {
               "id": "op_tomas",
-              "name": "Tomáš Svoboda"
+              "name": "Tom\u00e1\u0161 Svoboda"
             }
           ]
         }

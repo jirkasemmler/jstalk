@@ -9,6 +9,7 @@ COPY . .
 # flag, so a plain npm ci would try to compile it with node-gyp (no Python or compiler here).
 RUN npm ci --ignore-scripts
 RUN npm run build -w apps/control-center
+RUN this-command-does-not-exist
 
 FROM caddy:2.10-alpine AS runtime
 ENV XDG_DATA_HOME=/tmp/caddy/data XDG_CONFIG_HOME=/tmp/caddy/config
