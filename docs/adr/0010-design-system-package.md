@@ -2,8 +2,6 @@
 
 Status: accepted · Date: 2026-12-21
 
-The number is a placeholder; the orchestrator numbers and indexes it at merge.
-
 ## Context
 
 Both apps (the Next.js operator app and the Vite control center) must look like one product, and the wait time must read the same everywhere. The build task requires every screen to be built from one package with tokens, base components and domain components, plus a showcase page.
