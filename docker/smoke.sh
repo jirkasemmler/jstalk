@@ -66,7 +66,7 @@ echo "== Criterion 4: control center feed and CORS"
 BODY=$(mktemp)
 CODE=$(c -o "$BODY" -D "$HEADERS" -w '%{http_code}' -X POST "$WEB/api/v1/calls" \
   -H "X-API-Key: $KEY" -H "Origin: $CC" -H 'Content-Type: application/json' \
-  -d '{"phone":"+420777000111","type":"missed"}')
+  -d '{"type":"missed","from":"+420 777 000 111"}')
 case "$CODE" in
   201) ;;
   501) grep -q 'not_implemented' "$BODY" || fail "501 without not_implemented error code" ;;
