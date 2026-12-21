@@ -530,9 +530,9 @@ test.describe('timeline dialogs', () => {
       await page.keyboard.press('ArrowDown');
       await page.keyboard.press('Enter');
       await expect(dialog(page).getByRole('combobox')).toContainText('Tomáš Svoboda');
-      // Known gap in the Select of `@jstalk/ui` (reported in the pull request): after a keyboard
-      // pick, focus is on the body, not the trigger. Shift+Tab then lands on the confirm button.
-      await page.keyboard.press('Shift+Tab');
+      // After a keyboard pick, focus returns to the trigger; Tab moves on to the confirm button.
+      await expect(dialog(page).getByRole('combobox')).toBeFocused();
+      await tabTo(page, 'Hand over');
       await expect(dialog(page).getByRole('button', { name: 'Hand over' })).toBeFocused();
       await page.keyboard.press('Enter');
       await expect.poll(() => posts.length).toBe(1);

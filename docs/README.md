@@ -22,6 +22,7 @@ JSTalk answers one question for the support operators of a small online store: *
 | [0008](adr/0008-drizzle-ids-seq-time.md) | Drizzle on SQLite, ids, sequence numbers and time |
 | [0009](adr/0009-contract-package.md) | `packages/contract` holds the API contract |
 | [0010](adr/0010-design-system-package.md) | Design system as a source-only workspace package |
+| [0012](adr/0012-ui-e2e-route-fixtures.md) | UI end-to-end tests use real sign-in and route fixtures |
 
 ## API
 

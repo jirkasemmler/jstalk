@@ -2,8 +2,6 @@
 
 Status: accepted · Date: 2026-12-21
 
-The number is a placeholder; the orchestrator numbers and indexes it at merge.
-
 ## Context
 
 The UI leaves (2.2.1 to 2.2.4) are built while the API leaves (2.1.x) are still being written, and the foundation's API routes are stubs. The UI end-to-end tests still need data in states that a seeded database rarely has: empty lists, a `409` from a colleague who was faster, a `401` in the middle of a session. The Prism mock serves static examples only, with no filtering, error or empty states, and it is not wired into the built app.
