@@ -1,6 +1,6 @@
 # Build task · No missed call slips through
 
-Draft 8 · 20 December 2026 · decisions confirmed by Jiri, with hosting, CI, code quality, API, separate control center and agent plan
+Draft 9 · 21 December 2026 · first version finished; [section 15](#15-next-version) adds the scope of the next version
 
 This task describes the whole application, so an AI agent can build it in one shot. It is based on the [PRD 0.18](PRD.md), the [breadboard](breadboard.md) and the [fat-marker sketches](sketches.md). Where this task differs from them, this task wins: it holds the latest decisions.
 
@@ -307,3 +307,43 @@ The look of both apps comes from one shared package, `packages/ui`, built first 
 - **Showcase page** in dev mode with every component in every state (unowned, mine, colleague's, long wait, closed case). Reviewers use it to check the design.
 - **Quality floor:** keyboard focus visible, accessible contrast, reduced motion respected, works down to a laptop screen.
 - **Rule for every UI agent:** use only `packages/ui` components and tokens. A missing component is added to `packages/ui` in its own small pull request, not styled inline in a screen.
+
+## 15. Next version
+
+Scope: items 1 to 5 of the [feedback for the next version](feedback-next-version.md). Sections 1 to 14 describe the finished first version and stay valid, except where this section differs: **this section wins over sections 2, 3, 5, 6, 8, 12 and 13**. The no-gos stay.
+
+### What changes
+
+1. **Overview of all customers.** A **Customers** page, linked from the header on every signed-in screen. It lists every customer with name, number, last call and whether a case is open, most recent call first, with a search by name or part of a number. A row opens the customer timeline.
+2. **Answered call without an operator.** In the control center the operator is optional and starts on **Anyone**. The call counts as answered and is stored with no operator, because the app doesn't know who picked up.
+3. **Call back.** A **Call back** button in the open case box simulates calling the customer. The operator says whether the customer answered, with an optional note. The timeline shows an outgoing call. It never opens or closes a case. Calling back on a case nobody owns makes the operator its owner, like logging a promise does.
+4. **Waiting time column.** One fixed width for every row and block, wide enough for the longest wait, with the bars at the same place in every row and a clear gap before the customer.
+5. **Voicemail message.** A voicemail can carry an optional typed message. The timeline shows it in full, and the work list row shows it, shortened, when the case has no promise.
+
+### Changed rules
+
+- A call has a **direction**, incoming or outgoing. Everything section 2 says about calls opening or joining a case is about incoming calls.
+- The call log vs. reality strip and the number of calls in a case count **incoming calls only**.
+- Work list row text: the latest promise, otherwise the latest voicemail message in the case, otherwise the reason it opened.
+
+### Tasks
+
+One fresh agent, one review and one pull request per task. Task numbers match the feedback items.
+
+| Task | Spec | Role | Starts after |
+| --- | --- | --- | --- |
+| 4.0 Contract and migration | [spec](../../docs/specs/4.0-contract.md) | implementer | specs merged |
+| 4.1 Customers overview | [spec](../../docs/specs/4.1-customers-overview.md) | implementer | 4.0 |
+| 4.2 Answered by anyone | [spec](../../docs/specs/4.2-answered-by-anyone.md) | implementer | 4.0 |
+| 4.3 Call back | [spec](../../docs/specs/4.3-call-back.md) | implementer | 4.0 |
+| 4.4 Waiting time column | [spec](../../docs/specs/4.4-waiting-time-column.md) | designer | specs merged |
+| 4.5 Voicemail message | [spec](../../docs/specs/4.5-voicemail-message.md) | implementer | 4.2 and 4.4 |
+
+4.0 exists because items 1, 2, 3 and 5 change the same shared files, and items 2, 3 and 5 change the same database constraint. One migration replaces three that would conflict. A task may add the `packages/ui` parts named in its spec in its own pull request.
+
+### Done when
+
+- Every acceptance criterion in the six specs is a passing test, and CI is green on `main`.
+- A database from the first version migrates with all its data kept.
+- By hand: find a customer without an open case through **Customers**; record an answered call by **Anyone**; record a voicemail with a message and read it in the work list and on the timeline; call the customer back; the case is still open.
+- `openapi.json`, the showcase page, the README and the ADRs match the code.
