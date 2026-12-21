@@ -25,6 +25,15 @@ Follow the dependency graph in section 13. A task starts only when everything it
 4. **Review:** dispatch a `reviewer` for every pull request. The implementer or lead fixes findings; review again. Merge only when CI is green and no findings are open.
 5. **Step 3:** one `implementer` does integration: Playwright end-to-end tests, fixes, README.
 
+## Keep conversations short
+
+Every call reads the whole conversation again, so long conversations cost the most.
+
+- **One task, one fresh agent.** This includes the designer: start a new one for each design task. Continue an existing agent only to fix review findings on its own open pull request.
+- **Brief with paths, not content.** Give the spec path, owned folders and branch. Don't paste files or earlier reports.
+- **Skip repeated notifications.** If a notification only repeats a report you already handled, do nothing: no tool calls, no summary, no progress update.
+- **Start a new orchestrator session after each checkpoint.** Commit `build-progress.md` first. The new session reads it and continues from there.
+
 ## Live progress
 
 Keep `product/PRD/build-progress.md` current. Tick the box and add a log line right after each event: spec written, spec reviewed, pull request opened, review passed, merged, checkpoint reached, blocked. Edit it only in your main checkout, never from a worktree or a sub-agent, and commit it at each checkpoint.
