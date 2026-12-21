@@ -53,7 +53,7 @@ export function useWaitMinutes(since: string, now?: string, live = true): number
 
 function Gauge({ filled }: { filled: number }) {
   return (
-    <span aria-hidden className="inline-flex items-end gap-0.5">
+    <span aria-hidden data-gauge className="inline-flex items-end gap-0.5">
       {[1, 2, 3].map((n) => (
         <span
           key={n}
@@ -90,7 +90,7 @@ export function WaitTime({
       className={cn(
         'font-display-num inline-flex items-center gap-2 whitespace-nowrap font-bold',
         size === 'row'
-          ? cn('min-h-14 w-full px-3 text-wait', style.rail, style.cell)
+          ? cn('min-h-14 w-full justify-between px-3 text-wait', style.rail, style.cell)
           : cn('text-wait-lg tracking-tight', style.box),
         className,
       )}

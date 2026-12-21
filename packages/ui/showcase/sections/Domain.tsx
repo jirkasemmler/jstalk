@@ -90,6 +90,62 @@ function WaitStates() {
   );
 }
 
+/** Every width of wait text, spread over the three blocks of the work list. */
+function WaitColumn() {
+  const blocks = [
+    {
+      label: 'Waits: nobody owns',
+      owner: null,
+      allowed: unownedAllowed,
+      rows: [
+        { customer: unnamed, since: waits.under1 },
+        { customer: anna, since: waits.h47 },
+      ],
+    },
+    {
+      label: 'Waits: mine',
+      owner: eva,
+      allowed: ownedAllowed,
+      rows: [
+        { customer: petr, since: waits.m2 },
+        { customer: marek, since: waits.m599 },
+      ],
+    },
+    {
+      label: 'Waits: colleagues',
+      owner: tomas,
+      allowed: ownedAllowed,
+      rows: [
+        { customer: ola, since: waits.m59 },
+        { customer: unnamed, since: waits.d1000 },
+      ],
+    },
+  ];
+  return (
+    <Stack gap={3}>
+      {blocks.map((block) => (
+        <CaseTable key={block.label} label={block.label}>
+          {block.rows.map((row) => (
+            <CaseRow
+              key={row.since}
+              customer={row.customer}
+              waitingSince={row.since}
+              callCount={1}
+              latestPromise={null}
+              openReason="missed"
+              owner={block.owner}
+              viewerId={viewerId}
+              allowedActions={block.allowed}
+              onTake={noop}
+              live={false}
+            />
+          ))}
+        </CaseTable>
+      ))}
+    </Stack>
+  );
+}
+
 function DialogDemo({
   name,
   children,
@@ -124,6 +180,14 @@ export function Domain() {
         wide
       >
         <WaitStates />
+      </State>
+      <State
+        id="caserow--waits"
+        label="CaseRow: the waiting time column, shortest to widest text in all three blocks"
+        components="CaseRow CaseTable"
+        wide
+      >
+        <WaitColumn />
       </State>
       <State
         id="ownerbadge--states"

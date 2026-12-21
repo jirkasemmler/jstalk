@@ -45,8 +45,10 @@ export function CaseTable({
     >
       <Table aria-label={label} className="table-fixed">
         <colgroup>
-          <col className="w-36" />
-          <col className="w-50 @wide:w-64" />
+          {/* Fits the widest wait text, "under 1 min", next to the bars. */}
+          <col className="w-44" />
+          {/* Includes the cell's 24 px of space from the wait column. */}
+          <col className="w-53 @wide:w-67" />
           <col />
           <col className="hidden w-20 @wide:table-column" />
           <col className="w-44" />
@@ -98,7 +100,7 @@ export function CaseRow({
       <TableCell className="p-0">
         <WaitTime since={waitingSince} now={now} live={live} size="row" />
       </TableCell>
-      <TableCell className="min-w-0">
+      <TableCell className="min-w-0 pl-6">
         <div className="truncate">
           {href ? (
             <AppLink href={href} onClick={onOpen} className={stretch} aria-describedby={detailId}>
