@@ -337,9 +337,11 @@ One fresh agent, one review and one pull request per task. Task numbers match th
 | 4.2 Answered by anyone | [spec](../../docs/specs/4.2-answered-by-anyone.md) | implementer | 4.0 |
 | 4.3 Call back | [spec](../../docs/specs/4.3-call-back.md) | implementer | 4.0 |
 | 4.4 Waiting time column | [spec](../../docs/specs/4.4-waiting-time-column.md) | designer | specs merged |
-| 4.5 Voicemail message | [spec](../../docs/specs/4.5-voicemail-message.md) | implementer | 4.2 and 4.4 |
+| 4.5 Voicemail message | [spec](../../docs/specs/4.5-voicemail-message.md) | implementer | 4.1 to 4.4 |
 
 4.0 exists because items 1, 2, 3 and 5 change the same shared files, and items 2, 3 and 5 change the same database constraint. One migration replaces three that would conflict. A task may add the `packages/ui` parts named in its spec in its own pull request.
+
+**Files that parallel tasks share.** 4.1, 4.2 and 4.3 run in parallel, and 4.4 may overlap with them or with 4.0. These files take small additions from several tasks: `packages/ui/src/index.ts`, `packages/ui/showcase/` with `e2e/coverage.spec.ts` and the committed screenshots, `apps/web/tests/integration/foundation/api-auth.test.ts` and the README. Whichever pull request merges later rebases on `main`, keeps both sides, regenerates the screenshots and runs all checks again.
 
 ### Done when
 
