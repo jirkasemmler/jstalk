@@ -295,12 +295,11 @@ export function Screens() {
         </State>
       ))}
       <State id="screens--empty" label="Empty block" components="EmptyState" wide>
-        <div className="overflow-hidden rounded-lg border border-border-subtle bg-surface-raised">
-          <EmptyState
-            title="Nobody is waiting without an owner."
-            description="New missed calls appear here."
-          />
-        </div>
+        <EmptyState
+          card
+          title="Nobody is waiting without an owner."
+          description="New missed calls appear here."
+        />
       </State>
     </Group>
   );

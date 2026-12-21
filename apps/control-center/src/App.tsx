@@ -9,6 +9,7 @@ import {
   DemoPanel,
   Field,
   Input,
+  PageHeader,
   PageShell,
   Select,
   Textarea,
@@ -140,12 +141,7 @@ export function App() {
       <DemoBand>Demo tool: plays the phone system, not part of the operator app</DemoBand>
       <AppHeader variant="demo" />
       <PageShell>
-        <div className="flex items-baseline gap-3">
-          <h1 className="font-display text-lg font-semibold tracking-tight text-text-primary">
-            JSTalk control center
-          </h1>
-          <Badge variant="demo">Demo</Badge>
-        </div>
+        <PageHeader title="JSTalk control center" badge={<Badge variant="demo">Demo</Badge>} />
 
         <DemoPanel>
           {banner === 'api-key' ? (

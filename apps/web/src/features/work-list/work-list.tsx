@@ -85,9 +85,7 @@ export function WorkList() {
             ) : part.data === null ? (
               <SkeletonRows />
             ) : part.data.length === 0 ? (
-              <div className="rounded-lg border border-border-subtle bg-surface-raised">
-                <EmptyState title={empty} />
-              </div>
+              <EmptyState card title={empty} />
             ) : (
               <CaseTable label={title}>
                 {part.data.map((item) => (

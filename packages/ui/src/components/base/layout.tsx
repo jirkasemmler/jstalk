@@ -98,17 +98,27 @@ export function EmptyState({
   title,
   description,
   action,
+  card,
 }: {
   title: string;
   description?: string;
   action?: ReactNode;
+  /** Draw it as its own bordered card, for an empty block that has no table around it. */
+  card?: boolean;
 }) {
-  return (
+  const content = (
     <div className="flex flex-col items-start gap-2 px-4 py-6">
       <p className="text-base font-semibold text-text-primary">{title}</p>
       {description ? <p className="text-base text-text-secondary">{description}</p> : null}
       {action}
     </div>
+  );
+  return card ? (
+    <div className="overflow-hidden rounded-lg border border-border-subtle bg-surface-raised">
+      {content}
+    </div>
+  ) : (
+    content
   );
 }
 

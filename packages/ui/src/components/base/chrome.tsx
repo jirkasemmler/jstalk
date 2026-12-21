@@ -6,21 +6,33 @@ import { Badge } from './Badge';
 import { Button } from './Button';
 import { Icon } from './Icon';
 
+function PageTitle({ children }: { children: ReactNode }) {
+  return (
+    <h1 className="font-display text-lg font-semibold tracking-tight text-text-primary">
+      {children}
+    </h1>
+  );
+}
+
 export function PageHeader({
   title,
   backHref,
   backLabel = 'Work list',
   meta,
+  badge,
   actions,
 }: {
   title: string;
   backHref?: string;
   backLabel?: string;
   meta?: ReactNode;
+  /** A badge next to the title, for example the Demo badge of the control center. */
+  badge?: ReactNode;
   actions?: ReactNode;
 }) {
   return (
-    <header className="flex flex-col gap-2">
+    // A plain block, not <header>: outside <main> a header becomes a second banner landmark.
+    <div className="flex flex-col gap-2">
       {backHref ? (
         <AppLink
           href={backHref}
@@ -32,14 +44,19 @@ export function PageHeader({
       ) : null}
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
         <div className="flex flex-wrap items-baseline gap-x-4">
-          <h1 className="font-display text-lg font-semibold tracking-tight text-text-primary">
-            {title}
-          </h1>
+          {badge ? (
+            <div className="flex items-baseline gap-3">
+              <PageTitle>{title}</PageTitle>
+              {badge}
+            </div>
+          ) : (
+            <PageTitle>{title}</PageTitle>
+          )}
           {meta ? <div className="text-base text-text-secondary">{meta}</div> : null}
         </div>
         {actions}
       </div>
-    </header>
+    </div>
   );
 }
 

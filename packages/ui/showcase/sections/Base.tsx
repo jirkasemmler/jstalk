@@ -85,6 +85,9 @@ export function Base() {
           <Field label="From number" hint="With the country code, for example +48601234567">
             <Input type="tel" placeholder="+48..." />
           </Field>
+          <Field label="Customer name" required>
+            <Input />
+          </Field>
           <Field label="Email">
             <Input type="email" defaultValue="eva@jstalk.test" />
           </Field>
@@ -173,8 +176,9 @@ export function Base() {
             </TableBody>
           </Table>
         </div>
-        <div className="mt-3 overflow-hidden rounded-lg border border-border-subtle bg-surface-raised">
+        <div className="mt-3">
           <EmptyState
+            card
             title="Nobody owns a waiting customer."
             description="New missed calls appear here."
           />
