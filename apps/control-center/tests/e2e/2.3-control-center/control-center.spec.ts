@@ -165,18 +165,6 @@ test.describe('AC6 client checks', () => {
     expect(requests).toHaveLength(0);
   });
 
-  test('Answered needs an operator', async ({ page }) => {
-    await stubOperators(page);
-    const requests = callRequests(page);
-    await page.goto('/');
-    await expectOperatorsLoaded(page);
-    await fromField(page).fill('+48601234567');
-    await page.getByLabel('Duration (s)').fill('10');
-    await callButton(page, 'Answered call').click();
-    await expect(page.getByText('Choose the operator who answered.')).toBeVisible();
-    expect(requests).toHaveLength(0);
-  });
-
   for (const bad of ['-1', '1.5', String(MAX_CALL_DURATION_SECONDS + 1), '']) {
     test(`Answered rejects duration "${bad}"`, async ({ page }) => {
       await stubOperators(page);
@@ -312,9 +300,7 @@ test('AC9 a double click sends one request and disables all buttons until it ans
   expect(requests).toHaveLength(1);
 });
 
-test('AC10 operators failing shows Retry, disables Answered, keeps Missed working', async ({
-  page,
-}) => {
+test('AC10 operators failing shows Retry, keeps Answered and Missed working', async ({ page }) => {
   let fail = true;
   await page.route('**/api/v1/operators', (route) =>
     fail
@@ -328,7 +314,7 @@ test('AC10 operators failing shows Retry, disables Answered, keeps Missed workin
   await page.goto('/');
   const alert = page.getByRole('alert').filter({ hasText: "Couldn't load the operators." });
   await expect(alert).toBeVisible();
-  await expect(callButton(page, 'Answered call')).toBeDisabled();
+  await expect(callButton(page, 'Answered call')).toBeEnabled();
 
   await fromField(page).fill('+48601234567');
   await callButton(page, 'Missed call').click();
@@ -341,7 +327,7 @@ test('AC10 operators failing shows Retry, disables Answered, keeps Missed workin
   await expect(callButton(page, 'Answered call')).toBeEnabled();
 });
 
-test('the Operator select is disabled while operators load', async ({ page }) => {
+test('the Operator select offers Anyone while operators load', async ({ page }) => {
   let release!: () => void;
   const gate = new Promise<void>((resolve) => (release = resolve));
   await page.route('**/api/v1/operators', async (route) => {
@@ -349,15 +335,21 @@ test('the Operator select is disabled while operators load', async ({ page }) =>
     await route.fulfill({ json: { operators: OPERATORS } });
   });
   await page.goto('/');
-  await expect(page.getByRole('combobox', { name: 'Operator' })).toBeDisabled();
+  const operator = page.getByRole('combobox', { name: 'Operator' });
+  await expect(operator).toHaveText('Anyone');
+  await expect(callButton(page, 'Answered call')).toBeEnabled();
+  await operator.click();
+  await expect(page.getByRole('option')).toHaveText(['Anyone']);
   release();
-  await expectOperatorsLoaded(page);
+  await expect(page.getByRole('option')).toHaveText(['Anyone', ...OPERATORS.map((o) => o.name)]);
 });
 
-test('an empty operator list disables Answered, Missed still works', async ({ page }) => {
+test('an empty operator list offers only Anyone, Answered and Missed work', async ({ page }) => {
   await page.route('**/api/v1/operators', (route) => route.fulfill({ json: { operators: [] } }));
   await page.goto('/');
-  await expect(page.getByRole('combobox', { name: 'Operator' })).toBeEnabled();
-  await expect(callButton(page, 'Answered call')).toBeDisabled();
+  await page.getByRole('combobox', { name: 'Operator' }).click();
+  await expect(page.getByRole('option')).toHaveText(['Anyone']);
+  await page.keyboard.press('Escape');
+  await expect(callButton(page, 'Answered call')).toBeEnabled();
   await expect(callButton(page, 'Missed call')).toBeEnabled();
 });

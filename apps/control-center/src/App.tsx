@@ -33,11 +33,13 @@ const LABELS: Record<CallType, string> = {
 };
 const FROM_ERROR = 'Enter a number with 6 to 15 digits, optionally starting with +.';
 const ANSWERED_ONLY = 'Answered calls only';
+/** The select rejects an empty value, so "Anyone" needs its own. It is never sent. */
+const ANYONE = '__anyone__';
 
 export function App() {
   const config = useMemo(() => loadConfig(), []);
   const [from, setFrom] = useState('');
-  const [operatorId, setOperatorId] = useState('');
+  const [operatorId, setOperatorId] = useState(ANYONE);
   const [duration, setDuration] = useState('');
   const [note, setNote] = useState('');
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -53,7 +55,7 @@ export function App() {
       (list) => {
         if (!current) return;
         setOperators({ status: 'ready', list });
-        setOperatorId((id) => (list.some((o) => o.id === id) ? id : ''));
+        setOperatorId((id) => (list.some((o) => o.id === id) ? id : ANYONE));
       },
       () => {
         if (current) setOperators({ status: 'error' });
@@ -70,7 +72,6 @@ export function App() {
   }
 
   const operatorList = operators.status === 'ready' ? operators.list : [];
-  const canAnswer = operators.status === 'ready' && operatorList.length > 0;
 
   function clearError(field: keyof FieldErrors) {
     setErrors((current) => ({ ...current, [field]: undefined }));
@@ -82,7 +83,6 @@ export function App() {
     if (from.trim() === '') next.from = 'Enter a phone number.';
     const seconds = duration.trim() === '' ? NaN : Number(duration);
     if (type === 'answered') {
-      if (!operatorId) next.operator = 'Choose the operator who answered.';
       if (!Number.isInteger(seconds) || seconds < 0 || seconds > MAX_CALL_DURATION_SECONDS) {
         next.duration = `Enter whole seconds from 0 to ${MAX_CALL_DURATION_SECONDS}.`;
       }
@@ -96,7 +96,7 @@ export function App() {
         ? {
             type,
             from,
-            operatorId,
+            ...(operatorId === ANYONE ? {} : { operatorId }),
             durationSeconds: seconds,
             ...(trimmedNote ? { note: trimmedNote } : {}),
           }
@@ -128,6 +128,7 @@ export function App() {
     }
     if (error.status === 422 && error.code === 'unknown_operator') {
       setErrors({ operator: 'That operator no longer exists. Choose another.' });
+      setOperatorId(ANYONE);
       return loadOperators();
     }
     toast.error(error.message ? `${error.status}: ${error.message}` : `Error ${error.status}`);
@@ -179,15 +180,15 @@ export function App() {
           ) : null}
           <Field label="Operator" hint={ANSWERED_ONLY} error={errors.operator}>
             <Select
-              options={operatorList.map((o) => ({ value: o.id, label: o.name }))}
+              options={[
+                { value: ANYONE, label: 'Anyone' },
+                ...operatorList.map((o) => ({ value: o.id, label: o.name })),
+              ]}
               value={operatorId}
               onValueChange={(value) => {
                 setOperatorId(value);
                 clearError('operator');
               }}
-              placeholder={operators.status === 'loading' ? 'Loading operators' : 'Choose operator'}
-              disabled={operators.status !== 'ready'}
-              emptyMessage="No operators yet."
             />
           </Field>
 
@@ -225,7 +226,7 @@ export function App() {
                 key={type}
                 tone={type}
                 icon={type}
-                disabled={busy || (type === 'answered' && !canAnswer)}
+                disabled={busy}
                 loading={pending === type}
                 onClick={() => void submit(type)}
               >
