@@ -8,6 +8,9 @@ const PAGE = `<!doctype html>
     <link rel="stylesheet" href="/api/docs/assets/swagger-ui.css" />
   </head>
   <body>
+    <p style="margin: 1rem; text-align: right; font-family: sans-serif">
+      <a href="/api/docs/ui">Design system showcase</a>
+    </p>
     <div id="swagger-ui"></div>
     <script src="/api/docs/assets/swagger-ui-bundle.js"></script>
     <script>

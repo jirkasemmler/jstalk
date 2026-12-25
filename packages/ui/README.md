@@ -26,4 +26,4 @@ Link to one component with `#component-<Name>`, for example <http://localhost:60
 SHOWCASE_BASE=/some/path/ npm run showcase:build -w @jstalk/ui
 ```
 
-The files are written to `packages/ui/showcase/dist`, which git ignores. `SHOWCASE_BASE` is the path the page will be served under, `/` by default. The showcase is not part of the Docker images or the deployment.
+The files are written to `packages/ui/showcase/dist`, which git ignores. `SHOWCASE_BASE` is the path the page will be served under, `/` by default. The build of `apps/web` does this for `/api/docs/ui/` and puts the files in its `public` folder, so the showcase is part of the web image and goes live with every deployment, at <https://jstalk.jirisemmler.eu/api/docs/ui>. `npm run dev` doesn't build it; use `npm run showcase` instead.
