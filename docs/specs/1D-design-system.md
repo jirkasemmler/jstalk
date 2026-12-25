@@ -10,7 +10,7 @@ User story: as a support operator who keeps this tool open all day on a laptop, 
 
 ## Provides / uses
 
-- **Provides:** the package `@jstalk/ui` (CSS entry, tokens, components, hooks), and a dev-only showcase app inside the package.
+- **Provides:** the package `@jstalk/ui` (CSS entry, tokens, components, hooks), and a showcase app inside the package.
 - **Uses:** no API. Domain components take plain data and callbacks. They define their own view types (section 4.3), structurally identical to the schemas in [the contract spec](1-contract.md), so this package does not import `packages/contract`. UI leaves pass the API objects in, or map fields one to one for the flat props.
 - **Dependencies:** React 19, Tailwind CSS v4, Radix UI (through shadcn/ui source), `lucide-react`, `sonner`, `class-variance-authority`, `@fontsource-variable/atkinson-hyperlegible-next`, `@fontsource-variable/bricolage-grotesque`. Versions checked on npm on 20 Dec 2026: tailwindcss 4.3.5, radix-ui 1.9.1, lucide-react 1.94.0, sonner 2.0.8, vite 8.4.4, vitest 5.1.2, @axe-core/playwright 4.14.1.
 
@@ -464,14 +464,13 @@ Reopen has no dialog (build task section 7 describes it as an action; 2.2.4 foll
 
 ## 5. Showcase page
 
-- A small Vite app inside the package: `packages/ui/showcase/` (`index.html`, `main.tsx`), started with `npm run showcase` from `packages/ui` (dev server on fixed port 6006). It is dev-only: not imported by the apps and not in the Docker images. `npm run showcase:build` builds it statically for the Playwright and axe runs (criteria 9 to 14, 18).
+- A small Vite app inside the package: `packages/ui/showcase/` (`index.html`, `main.tsx`), started with `npm run showcase` from `packages/ui` (dev server on fixed port 6006). The apps don't import it. `npm run showcase:build` builds it statically for the Playwright and axe runs (criteria 9 to 14, 18), and the build of `apps/web` publishes it at `/api/docs/ui`.
 - Layout: a left nav with the sections below, one scrolling page. Every state is a block with an id like `#caserow--unowned-urgent` and a visible label, so a reviewer can link to it.
 - All time-dependent states use a **fixed clock**: `TimeProvider now="2026-12-20T10:00:00+01:00"`, `timeZone="Europe/Prague"`, `locale="en-GB"`, and `live={false}`. Fixtures live in `showcase/fixtures.ts`; Ola's case reproduces the wireframe in section 2.3 (opened 09:49, 11 min at the fixed clock of 10:00, 0 calls in the case, the answered call 09:48 under the divider). They use the seed names (Eva Nováková, Tomáš Svoboda, Anna Kowalska, Petr Dvořák, Marek Novák, Ola Wiśniewska) and the seed numbers, so diacritics are exercised.
 - Sections:
   1. **Tokens:** swatches with hex and the computed ratio against their partner, the wait scale at 10, 29, 30, 119, 120 min, the type scale, spacing, radii, elevation, motion durations.
   2. **Base components:** every row of 4.1 with its states, keyboard focus forced with a `data-force-focus` attribute so it can be screenshotted.
   3. **Domain components:** all components of 4.3 with all their states: unowned, mine, colleague's, long wait, closed case (no open case with a last closed one), empty, loading, error. Dialogs have a button that opens each, plus a static inline copy for screenshots.
-  4. **Screens, assembled from components:** the work list, the customer timeline (with an open case, and without), the sign-in card and the control center, from fixtures, with a toolbar toggle for a 1280 or 1024 wide frame.
 - Screenshots: `npm run showcase:shots` runs Playwright against the showcase and writes PNGs at 1280 × 800 and 1024 × 768 per section to `packages/ui/showcase/screenshots/` (git-ignored, attached to the pull request). It is the reviewer's deliverable, not an acceptance test.
 
 ---
@@ -523,7 +522,7 @@ Kinds: **unit** (Vitest), **check** (script or build, run by `npm run test`), **
 11. **e2e** Given the showcase, when Tab visits every interactive element, then each shows a focus ring (computed box-shadow with the 2 px gap and 2 px ring in `focus-ring`, or `focus-ring-inverse` inside `AppHeader`, plus a transparent 2 px outline for forced-colours modes).
 12. **e2e** Given the showcase at 1280 and at 1024 wide, when axe-core runs with the WCAG 2.1 A and AA tags on the page and with each dialog open, then it reports no violations.
 13. **e2e** Given `prefers-reduced-motion: reduce` is emulated, when a dialog opens and a toast appears, then the computed transition and animation durations are at most 0.01 ms.
-14. **e2e** Given the showcase screens at 1280 × 800 and 1024 × 768, when they render, then the widest wait value (`9 h 59 min`) renders on one line inside the wait cell at both widths, the page has no horizontal scroll, no element in `CaseRow`, `CaseBox` or a dialog overflows its container, and at 1024 the work list row shows the call count in the customer cell and keeps the promise text to one line.
+14. **e2e** Given the showcase at 1280 × 800 and 1024 × 768, when it renders, then the page has no horizontal scroll and no component overflows its container; and given `CaseRow` examples in a page 1280 and 1024 wide, then the widest wait value (`9 h 59 min`) and the promise text each stay on one line, and at 1024 the row shows the call count in the customer cell.
 15. **check** Given the source, when the script scans `packages/ui/src` and `showcase`, then (a) no `#hex`, `rgb(`, `hsl(`, Tailwind arbitrary value or inline `style=` appears outside `src/styles/tokens.css`, and (b) the `wait-urgent` and `wait-warning` tokens are referenced only by `WaitTime`, `CaseRow`, `CaseBox` and the showcase token section.
 16. **check** Given `packages/ui/src`, when the script searches for `fetch(`, `XMLHttpRequest`, `axios`, `swr` and imports of `next/*` or `@jstalk/contract`, then none are found.
 17. **check** Given a Vite fixture inside the package (`smoke/`) that imports `@jstalk/ui/styles.css` and renders a `Button`, when it is built, then the build passes, the CSS contains the token variables, both families have `@font-face` rules for `latin` and `latin-ext`, the woff2 files are emitted as local assets, and the output has no `http://` or `https://` font URL.
