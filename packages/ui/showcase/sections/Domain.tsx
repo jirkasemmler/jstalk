@@ -40,6 +40,9 @@ import {
   summary,
   threeOperators,
   tomas,
+  unbrokenPromise,
+  unbrokenText,
+  unbrokenTimeline,
   unnamed,
   unownedAllowed,
   viewerId,
@@ -507,6 +510,39 @@ export function Domain() {
             <TimelineItem key={i.id} item={i} />
           ))}
         </ul>
+      </State>
+      <State
+        id="timelineitem--unbroken"
+        label="TimelineItem and CaseBox: a long link wraps, typed line breaks stay"
+        components="TimelineItem CaseBox"
+        wide
+      >
+        <Stack gap={4}>
+          <TimelineList items={unbrokenTimeline} />
+          <CaseBox
+            state="open"
+            customer={ola}
+            owner={tomas}
+            viewerId={viewerId}
+            waitingSince={waits.m11}
+            latestPromise={unbrokenPromise}
+            allowedActions={ownedAllowed}
+            {...handlers}
+            live={false}
+          />
+          <CaseBox
+            state="none"
+            customer={marek}
+            lastClosed={{
+              closedAt: '2026-12-19T15:10:00+01:00',
+              closedBy: tomas,
+              outcome: unbrokenText,
+            }}
+            canLogPromise
+            canReopen
+            {...handlers}
+          />
+        </Stack>
       </State>
       <State
         id="timelineitem--events"

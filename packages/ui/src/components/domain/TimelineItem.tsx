@@ -11,6 +11,9 @@ import type { TimelineItemView } from '../../types';
 
 type CallView = Extract<TimelineItemView, { kind: 'call' }>['call'];
 
+/** Typed text: line breaks stay, and a long link wraps instead of being cut off. */
+const typedText = 'min-w-0 whitespace-pre-line wrap-break-word';
+
 const incomingLabel = { answered: 'Answered', missed: 'Missed', voicemail: 'Voicemail' } as const;
 
 /**
@@ -45,7 +48,9 @@ function CallContent({ call }: { call: CallView }) {
       </Badge>
       {detail ? <span className="num text-base text-text-primary">{detail}</span> : null}
       {call.note ? (
-        <span className="max-w-prose text-base text-text-secondary">“{call.note}”</span>
+        <span className={cn('max-w-prose text-base text-text-secondary', typedText)}>
+          “{call.note}”
+        </span>
       ) : null}
     </div>
   );
@@ -96,9 +101,9 @@ export function TimelineItem({
       {item.kind === 'call' ? (
         <CallContent call={item.call} />
       ) : (
-        <p className="flex max-w-prose items-baseline gap-2 text-base text-text-primary">
+        <p className="flex min-w-0 max-w-prose items-baseline gap-2 text-base text-text-primary">
           <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-text-secondary" />
-          {eventSentence(item.event)}
+          <span className={typedText}>{eventSentence(item.event)}</span>
         </p>
       )}
     </li>

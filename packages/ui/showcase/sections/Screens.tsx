@@ -221,33 +221,39 @@ export function AuthScreen() {
   );
 }
 
+/** As in the app: "Anyone" is first and selected. */
+const ANYONE = '__anyone__';
+
 export function ControlCenterScreen() {
-  const [type, setType] = useState('');
+  const [operatorId, setOperatorId] = useState(ANYONE);
   return (
     <>
-      <AppHeader variant="demo" />
       <DemoBand>Demo tool: plays the phone system, not part of the operator app</DemoBand>
+      <AppHeader variant="demo" />
       <PageShell>
         <PageHeader title="JSTalk control center" badge={<Badge variant="demo">Demo</Badge>} />
         <DemoPanel>
-          <Field label="From number">
-            <Input type="tel" defaultValue="+48601234567" />
+          <Field label="From number" required>
+            <Input type="tel" placeholder="+48601234567" />
           </Field>
-          <Field label="Operator" hint="For answered calls">
+          <Field label="Operator" hint="Answered calls only">
             <Select
-              options={operators.map((o) => ({ value: o.id, label: o.name }))}
-              value={type || operators[0]!.id}
-              onValueChange={setType}
+              options={[
+                { value: ANYONE, label: 'Anyone' },
+                ...operators.map((o) => ({ value: o.id, label: o.name })),
+              ]}
+              value={operatorId}
+              onValueChange={setOperatorId}
             />
           </Field>
           <Field label="Duration (s)" hint="Answered calls only">
-            <Input type="number" defaultValue="45" />
+            <Input type="number" placeholder="45" />
           </Field>
-          <Field label="Note" hint="Answered calls only">
-            <Textarea className="h-14 min-h-14" />
+          <Field label="Note" hint="Answered calls only" counter="0 / 1000">
+            <Textarea size="compact" />
           </Field>
-          <Field label="Voicemail message" hint="Voicemail only">
-            <Textarea className="h-14 min-h-14" />
+          <Field label="Voicemail message" hint="Voicemail only" counter="0 / 1000">
+            <Textarea size="compact" />
           </Field>
           <div className="flex flex-wrap gap-3">
             <Button tone="missed" icon="missed">
