@@ -10,7 +10,7 @@ User story: as a support operator who keeps this tool open all day on a laptop, 
 
 ## Provides / uses
 
-- **Provides:** the package `@jstalk/ui` (CSS entry, tokens, components, hooks), and a dev-only showcase app inside the package.
+- **Provides:** the package `@jstalk/ui` (CSS entry, tokens, components, hooks), and a showcase app inside the package.
 - **Uses:** no API. Domain components take plain data and callbacks. They define their own view types (section 4.3), structurally identical to the schemas in [the contract spec](1-contract.md), so this package does not import `packages/contract`. UI leaves pass the API objects in, or map fields one to one for the flat props.
 - **Dependencies:** React 19, Tailwind CSS v4, Radix UI (through shadcn/ui source), `lucide-react`, `sonner`, `class-variance-authority`, `@fontsource-variable/atkinson-hyperlegible-next`, `@fontsource-variable/bricolage-grotesque`. Versions checked on npm on 20 Dec 2026: tailwindcss 4.3.5, radix-ui 1.9.1, lucide-react 1.94.0, sonner 2.0.8, vite 8.4.4, vitest 5.1.2, @axe-core/playwright 4.14.1.
 

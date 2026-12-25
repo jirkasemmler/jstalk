@@ -57,7 +57,7 @@ grep -q '"openapi"' <<<"$OPENAPI" || fail "openapi.json is not an OpenAPI docume
 pass "openapi.json answers 200 with JSON"
 [ "$(status "$WEB/api/docs")" = 200 ] || fail "$WEB/api/docs did not answer 200"
 SHOWCASE=$(c "$WEB/api/docs/ui")
-SHOWCASE_JS=$(grep -o '/api/docs/ui/assets/[^"]*\.js' <<<"$SHOWCASE" | head -1)
+SHOWCASE_JS=$(grep -o '/api/docs/ui/assets/[^"]*\.js' <<<"$SHOWCASE" | head -1 || true)
 [ -n "$SHOWCASE_JS" ] || fail "$WEB/api/docs/ui is not the showcase page"
 [ "$(status "$WEB$SHOWCASE_JS")" = 200 ] || fail "$SHOWCASE_JS did not answer 200"
 pass "API docs and the design system showcase answer without sign-in"
