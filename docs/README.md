@@ -9,6 +9,8 @@ JSTalk answers one question for the support operators of a small online store: *
 - **`packages/contract`**: the API contract as Zod schemas, shared by both apps. The OpenAPI document is generated from it.
 - **`packages/ui`**: the design system both apps are built from.
 
+How they run on the server, the containers and where the data is: [`architecture.md`](architecture.md).
+
 ## Architecture decision records
 
 | # | Decision |
@@ -43,6 +45,8 @@ JSTalk answers one question for the support operators of a small online store: *
 - Deployment manual: [`deploy/README.md`](../deploy/README.md).
 
 ## AI usage
+
+How AI was used, from research to the second round: [`how-ai-was-used.md`](how-ai-was-used.md).
 
 How many tokens the build used, by role and model: [`ai-usage.md`](ai-usage.md).
 
