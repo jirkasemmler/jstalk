@@ -324,6 +324,8 @@ test('AC10 operators failing shows Retry, keeps Answered and Missed working', as
   fail = false;
   await alert.getByRole('button', { name: 'Retry' }).click();
   await expect(alert).toHaveCount(0);
+  // The alert also leaves while the reload is running, so check that it delivered the list.
+  await expectOperatorsLoaded(page);
   await expect(callButton(page, 'Answered call')).toBeEnabled();
 });
 
