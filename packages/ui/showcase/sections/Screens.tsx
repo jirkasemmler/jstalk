@@ -28,6 +28,7 @@ import {
   customerList,
   headerNav,
   eva,
+  longVoicemail,
   ola,
   olaPromise,
   olaTimeline,
@@ -95,6 +96,7 @@ export function WorkListScreen() {
               waitingSince={waits.m599}
               callCount={1}
               latestPromise={null}
+              latestVoicemail={longVoicemail}
               openReason="voicemail"
               owner={eva}
               viewerId={viewerId}
@@ -242,6 +244,9 @@ export function ControlCenterScreen() {
             <Input type="number" defaultValue="45" />
           </Field>
           <Field label="Note" hint="Answered calls only">
+            <Textarea />
+          </Field>
+          <Field label="Voicemail message" hint="Voicemail only">
             <Textarea />
           </Field>
           <div className="flex flex-wrap gap-3">

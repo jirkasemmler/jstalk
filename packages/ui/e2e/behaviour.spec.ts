@@ -95,6 +95,31 @@ test.describe('AC10 CaseRow link and Take', () => {
   });
 });
 
+test.describe('AC8 (4.5) shortened row text', () => {
+  test('hovering opens the tooltip with the full text, clicking opens the customer', async ({
+    page,
+  }) => {
+    await openScreen(page, 'worklist');
+    const text = page.getByText(/^Voicemail: “/);
+    expect(await text.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+    const full = await text.textContent();
+
+    // Real pointer moves: an element on top of the text would receive them instead.
+    await text.hover();
+    await expect(page.getByRole('tooltip')).toHaveText(full!);
+    await text.click();
+    await expect(page.locator('[data-screen="timeline"]')).toBeVisible();
+  });
+
+  for (const reason of ['Missed call', /^Promised: /]) {
+    test(`the tooltip opens on "${reason}" too`, async ({ page }) => {
+      await openScreen(page, 'worklist');
+      await page.getByText(reason).first().hover();
+      await expect(page.getByRole('tooltip')).toBeVisible();
+    });
+  }
+});
+
 test.describe('AC11 keyboard focus', () => {
   for (const target of ['worklist', 'timeline', 'control']) {
     test(`every tab stop on ${target} shows the ring`, async ({ page }) => {

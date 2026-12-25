@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, type ReactNode } from 'react';
+import { useId, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { AppLink } from '../../lib/link';
 import { Button } from '../base/Button';
@@ -64,6 +64,7 @@ export function CaseRow({
   waitingSince,
   callCount,
   latestPromise,
+  latestVoicemail,
   openReason,
   owner,
   viewerId,
@@ -79,6 +80,8 @@ export function CaseRow({
   waitingSince: string;
   callCount: number;
   latestPromise: CasePromise | null;
+  /** The newest voicemail message of the case. A promise wins over it. */
+  latestVoicemail?: { text: string; at: string } | null;
   openReason: OpenReason;
   owner: OperatorRef | null;
   viewerId: string;
@@ -93,7 +96,20 @@ export function CaseRow({
 }) {
   const detailId = useId();
   const title = customer.name ?? customer.phoneNumber;
-  const detail = latestPromise ? `Promised: ${latestPromise.text}` : reasonText[openReason];
+  const detail = latestPromise
+    ? `Promised: ${latestPromise.text}`
+    : latestVoicemail
+      ? `Voicemail: “${latestVoicemail.text}”`
+      : reasonText[openReason];
+  // The text lies above the row's stretched link, so that hovering it opens the tooltip. A click
+  // on it is passed on to that link, and a modified click opens a new tab as on the link itself.
+  const openFromText = (event: MouseEvent<HTMLElement>) => {
+    if (href && (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1)) {
+      window.open(href, '_blank', 'noopener');
+      return;
+    }
+    event.currentTarget.closest('tr')?.querySelector<HTMLElement>('[data-row-open]')?.click();
+  };
   const stretch = 'rounded-sm text-md font-semibold text-text-primary after:absolute after:inset-0';
   return (
     <TableRow>
@@ -103,7 +119,13 @@ export function CaseRow({
       <TableCell className="min-w-0 pl-6">
         <div className="truncate">
           {href ? (
-            <AppLink href={href} onClick={onOpen} className={stretch} aria-describedby={detailId}>
+            <AppLink
+              href={href}
+              onClick={onOpen}
+              className={stretch}
+              aria-describedby={detailId}
+              data-row-open=""
+            >
               {title}
             </AppLink>
           ) : (
@@ -112,6 +134,7 @@ export function CaseRow({
               onClick={onOpen}
               className={cn(stretch, 'text-left')}
               aria-describedby={detailId}
+              data-row-open=""
             >
               {title}
             </button>
@@ -126,11 +149,15 @@ export function CaseRow({
         </div>
       </TableCell>
       <TableCell className="min-w-0">
-        <Tooltip content={detail}>
+        <Tooltip content={<span className="break-words">{detail}</span>}>
           <span
             id={detailId}
-            className="block truncate text-base text-text-secondary"
+            className="relative z-10 block cursor-pointer truncate text-base text-text-secondary"
             tabIndex={-1}
+            onClick={openFromText}
+            onAuxClick={(event) => {
+              if (event.button === 1) openFromText(event);
+            }}
           >
             {detail}
           </span>

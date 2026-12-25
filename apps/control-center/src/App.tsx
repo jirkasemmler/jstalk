@@ -42,6 +42,7 @@ export function App() {
   const [operatorId, setOperatorId] = useState(ANYONE);
   const [duration, setDuration] = useState('');
   const [note, setNote] = useState('');
+  const [voicemail, setVoicemail] = useState('');
   const [errors, setErrors] = useState<FieldErrors>({});
   const [banner, setBanner] = useState<Banner>(null);
   const [pending, setPending] = useState<CallType | null>(null);
@@ -91,6 +92,7 @@ export function App() {
     if (Object.keys(next).length > 0) return;
 
     const trimmedNote = note.trim();
+    const message = voicemail.trim();
     const body: RecordCallRequest =
       type === 'answered'
         ? {
@@ -100,7 +102,9 @@ export function App() {
             durationSeconds: seconds,
             ...(trimmedNote ? { note: trimmedNote } : {}),
           }
-        : { type, from };
+        : type === 'voicemail'
+          ? { type, from, ...(message ? { note: message } : {}) }
+          : { type, from };
 
     inFlight.current = true;
     setPending(type);
@@ -108,8 +112,9 @@ export function App() {
     try {
       const result = await recordCall(config, body);
       toast.success(`${LABELS[type]} from ${result.customer.phoneNumber} recorded.`);
-      // The note belongs to an answered call. Missed and voicemail never sent it, so it stays.
+      // Each text is cleared only by the call that sends it.
       if (type === 'answered') setNote('');
+      if (type === 'voicemail') setVoicemail('');
     } catch (error) {
       handleFailure(error);
     } finally {
@@ -217,6 +222,18 @@ export function App() {
               maxLength={TEXT_LIMITS.callNote}
               value={note}
               onChange={(e) => setNote(e.target.value)}
+            />
+          </Field>
+
+          <Field
+            label="Voicemail message"
+            hint="Voicemail only"
+            counter={`${voicemail.length} / ${TEXT_LIMITS.callNote}`}
+          >
+            <Textarea
+              maxLength={TEXT_LIMITS.callNote}
+              value={voicemail}
+              onChange={(e) => setVoicemail(e.target.value)}
             />
           </Field>
 

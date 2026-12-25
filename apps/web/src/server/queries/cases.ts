@@ -7,6 +7,7 @@ import {
   computeAllowedActions,
   isoOf,
   latestPromiseOf,
+  latestVoicemailOf,
   operatorRefs,
 } from './case-detail';
 
@@ -42,7 +43,7 @@ export function listCases(db: Db, operatorId: string, owner?: OwnerFilter): Case
     callCount: callCountOf(db, c.id),
     latestPromise: latestPromiseOf(db, c.id),
     openReason: c.openReason,
-    latestVoicemail: null, // filled by spec 4.5
+    latestVoicemail: latestVoicemailOf(db, c.id),
     owner: c.ownerId ? (operators.get(c.ownerId) ?? null) : null,
     // An open case: the flags do not depend on the customer's other cases.
     allowedActions: computeAllowedActions(c, {
