@@ -187,6 +187,38 @@ describe('case effect (R3-R6)', () => {
   });
 });
 
+describe('answered by anyone (spec 4.2)', () => {
+  it('AC5 · it counts as answered, resolves the missed call and leaves the case open', async () => {
+    const summary = async () =>
+      (await (await request('GET', '/api/v1/summary', { cookie })).json()).callLog;
+    const before = await summary();
+    const from = phone();
+    const startedAt = (minute: number) => `2026-12-21T09:0${minute}:00.000Z`;
+    const missed = await (await post({ type: 'missed', from, startedAt: startedAt(0) })).json();
+
+    const response = await post({
+      type: 'answered',
+      from,
+      durationSeconds: 20,
+      startedAt: startedAt(1),
+    });
+
+    expect(response.status).toBe(201);
+    const after = await summary();
+    expect(after.answeredCalls - before.answeredCalls).toBe(1);
+    expect(after.resolvedMissedCalls - before.resolvedMissedCalls).toBe(1);
+    expect(openCases(missed.customer.id).map((c) => c.id)).toEqual([missed.caseId]);
+    const timeline = await (
+      await request('GET', `/api/v1/customers/${missed.customer.id}/timeline`, { cookie })
+    ).json();
+    const answered = timeline.items.filter(
+      (i: { call?: { type: string } }) => i.call?.type === 'answered',
+    );
+    expect(answered).toHaveLength(1);
+    expect(answered[0].call.operator).toBeNull();
+  });
+});
+
 describe('call fields (R7, R15)', () => {
   it('AC14 · an answered call keeps operator, duration and trimmed note', async () => {
     const response = await post({

@@ -53,6 +53,10 @@ export const fromField = (page: Page) => page.getByLabel('From number');
 export const callButton = (page: Page, name: 'Missed call' | 'Answered call' | 'Voicemail') =>
   page.getByRole('button', { name });
 
+/** The field is usable before the list arrives, so open it and wait for a real operator. */
 export async function expectOperatorsLoaded(page: Page) {
-  await expect(page.getByRole('combobox', { name: 'Operator' })).toBeEnabled();
+  await page.getByRole('combobox', { name: 'Operator' }).click();
+  await expect(page.getByRole('option').nth(1)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('option')).toHaveCount(0);
 }
