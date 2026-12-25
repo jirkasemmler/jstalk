@@ -1,5 +1,11 @@
-import { and, desc, eq, inArray, sql } from 'drizzle-orm';
-import type { AllowedActions, CaseDetail, CasePromise, OperatorRef } from '@jstalk/contract';
+import { and, desc, eq, inArray, isNotNull, sql } from 'drizzle-orm';
+import type {
+  AllowedActions,
+  CaseDetail,
+  CasePromise,
+  LatestVoicemail,
+  OperatorRef,
+} from '@jstalk/contract';
 import type { Db } from '../db/client';
 import * as schema from '../db/schema';
 import type { Tx } from '../db/sequence';
@@ -104,6 +110,24 @@ export function latestPromiseOf(db: DbLike, caseId: string): CasePromise | null 
   const operator = refOf(operatorRefs(db, [event.operatorId]), event.operatorId);
   if (!operator) return null;
   return { text: event.text ?? '', operator, createdAt: isoOf(event.createdAt) };
+}
+
+/** 4.5 · The case's newest voicemail with a message: latest `startedAt`, then highest `seq`. */
+export function latestVoicemailOf(db: DbLike, caseId: string): LatestVoicemail | null {
+  const call = db
+    .select()
+    .from(schema.calls)
+    .where(
+      and(
+        eq(schema.calls.caseId, caseId),
+        eq(schema.calls.type, 'voicemail'),
+        isNotNull(schema.calls.note),
+      ),
+    )
+    .orderBy(desc(schema.calls.startedAt), desc(schema.calls.seq))
+    .limit(1)
+    .get();
+  return call ? { text: call.note!, at: isoOf(call.startedAt) } : null;
 }
 
 /** Builds the `CaseDetail` of a case row. */

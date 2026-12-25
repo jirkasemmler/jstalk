@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openScreen, openShowcase } from './helpers';
+import { longVoicemail, maxVoicemail } from '../showcase/fixtures';
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -93,6 +94,93 @@ test.describe('AC10 CaseRow link and Take', () => {
     await page.mouse.click(cell!.x + cell!.width / 2, cell!.y + cell!.height / 2);
     await expect(page.locator('[data-screen="timeline"]')).toBeVisible();
   });
+});
+
+test.describe('AC8 (4.5) shortened row text', () => {
+  test('hovering opens the tooltip with the full text, clicking opens the customer', async ({
+    page,
+  }) => {
+    await openScreen(page, 'worklist');
+    const text = page.getByRole('table').getByText(/^Voicemail: “/);
+    expect(await text.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+    const full = await text.textContent();
+
+    // Real pointer moves: an element on top of the text would receive them instead.
+    await text.hover();
+    await expect(page.getByRole('tooltip')).toHaveText(full!);
+    await text.click();
+    await expect(page.locator('[data-screen="timeline"]')).toBeVisible();
+  });
+
+  test('dragging over the text selects it and keeps the work list', async ({ page }) => {
+    await openScreen(page, 'worklist');
+    const text = page.getByRole('table').getByText(/^Voicemail: “/);
+    const box = (await text.boundingBox())!;
+    const y = box.y + box.height / 2;
+
+    await page.mouse.move(box.x + 5, y);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 150, y, { steps: 10 });
+    await page.mouse.up();
+
+    expect(await page.evaluate(() => window.getSelection()!.toString().length)).toBeGreaterThan(5);
+    await expect(page.locator('[data-screen="worklist"]')).toBeVisible();
+    await text.click();
+    await expect(page.locator('[data-screen="timeline"]')).toBeVisible();
+  });
+
+  for (const height of [768, 800]) {
+    for (const place of ['top', 'middle', 'bottom']) {
+      test(`a 1000-character tooltip shows in full, row at the ${place} of 1024x${height}`, async ({
+        page,
+      }) => {
+        expect(maxVoicemail.text).toHaveLength(1000);
+        await page.setViewportSize({ width: 1024, height });
+        await openScreen(page, 'worklist');
+        const text = page.getByRole('table').getByText(/^Voicemail: “/);
+        // Room to scroll the row anywhere in the window.
+        await page.addStyleTag({ content: `body { padding-block: ${height}px; }` });
+        await text.evaluate((el, where) => {
+          const { top, height: h } = el.getBoundingClientRect();
+          const target = { top: 8, middle: (innerHeight - h) / 2, bottom: innerHeight - h - 8 };
+          scrollBy(0, top - target[where as keyof typeof target]);
+        }, place);
+
+        await text.hover();
+
+        const bubble = page.locator('.ui-popover');
+        await expect(bubble).toContainText(maxVoicemail.text);
+        // Polled, because the bubble is placed just after it appears.
+        await expect(bubble).toBeInViewport({ ratio: 1 });
+      });
+    }
+  }
+
+  for (const reason of ['Missed call', /^Promised: /]) {
+    test(`the tooltip opens on "${reason}" too`, async ({ page }) => {
+      await openScreen(page, 'worklist');
+      await page.getByText(reason).first().hover();
+      await expect(page.getByRole('tooltip')).toBeVisible();
+    });
+  }
+});
+
+test('the submitting call back dialog spins on the pressed button only', async ({ page }) => {
+  await openShowcase(page);
+  const busy = page.locator('#callbackdialog--states button[aria-busy="true"]');
+  await expect(busy).toHaveText('Customer answered');
+});
+
+test('AC7 (4.5) the showcase has the long row and the voicemail with a message', async ({
+  page,
+}) => {
+  await openShowcase(page);
+  await expect(
+    page.locator('#caserow--states').getByText(`Voicemail: “${longVoicemail.text}”`),
+  ).toBeVisible();
+  await expect(
+    page.locator('#timelineitem--calls').getByText(`“${longVoicemail.text}”`),
+  ).toBeVisible();
 });
 
 test.describe('AC11 keyboard focus', () => {

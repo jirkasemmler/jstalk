@@ -56,7 +56,7 @@ export const AllowedActionsExample = {
   addNote: true,
   logPromise: true,
   reopen: false,
-  callBack: false,
+  callBack: true,
 };
 export const AllowedActionsSchema = named(
   'AllowedActions',

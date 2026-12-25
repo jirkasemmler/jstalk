@@ -125,6 +125,22 @@ describe('CallBackDialog (spec 4.3)', () => {
     <CallBackDialog {...common} phoneNumber="+48601234567" maxLength={1000} onConfirm={onConfirm} />
   );
 
+  it('names the number once when it is the title', () => {
+    render(
+      <CallBackDialog
+        {...common}
+        customerLabel="+48601234567"
+        phoneNumber="+48601234567"
+        maxLength={1000}
+        onConfirm={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole('dialog')).toHaveAccessibleName('Call back +48601234567');
+    expect(screen.getByRole('dialog')).toHaveAccessibleDescription(
+      'The call is simulated: no phone rings.',
+    );
+  });
+
   it('says who is called and that the call is simulated', () => {
     render(make(vi.fn()));
     expect(

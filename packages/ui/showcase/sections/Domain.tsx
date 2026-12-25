@@ -22,6 +22,7 @@ import {
   allCalls,
   allEvents,
   longTexts,
+  longVoicemail,
   anna,
   customerList,
   eva,
@@ -274,7 +275,7 @@ export function Domain() {
       </State>
       <State
         id="caserow--states"
-        label="CaseRow: unowned urgent with Take, unowned warning, mine, colleague's with promise, voicemail, no name, no calls, long promise, 27 h"
+        label="CaseRow: unowned urgent with Take, unowned warning, mine, colleague's with promise, voicemail without and with a long message, no name, no calls, long promise, 27 h"
         components="CaseRow CaseTable"
         wide
       >
@@ -297,6 +298,20 @@ export function Domain() {
             waitingSince={waits.m40}
             callCount={1}
             latestPromise={null}
+            openReason="voicemail"
+            owner={null}
+            viewerId={viewerId}
+            allowedActions={unownedAllowed}
+            href="#caserow--states"
+            onTake={noop}
+            live={false}
+          />
+          <CaseRow
+            customer={unnamed}
+            waitingSince={waits.m40}
+            callCount={1}
+            latestPromise={null}
+            latestVoicemail={longVoicemail}
             openReason="voicemail"
             owner={null}
             viewerId={viewerId}
@@ -471,7 +486,7 @@ export function Domain() {
       </State>
       <State
         id="timelineitem--calls"
-        label="TimelineItem: answered with note, missed, voicemail, answered by anyone, both call backs"
+        label="TimelineItem: answered with note, missed, voicemail without and with a message, answered by anyone, both call backs"
         components="TimelineItem"
         wide
       >
@@ -683,7 +698,11 @@ export function Domain() {
         wide
       >
         <Stack gap={4}>
-          {[{}, { submitting: true }, { error: 'The case is closed.' }].map((state, n) => (
+          {[
+            {},
+            { submitting: true, initialResult: 'answered' as const },
+            { error: 'The case is closed.' },
+          ].map((state, n) => (
             <CallBackDialog
               key={n}
               {...dialogBase}

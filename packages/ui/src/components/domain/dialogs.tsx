@@ -302,16 +302,18 @@ function CallBackBody({
   props,
   phoneNumber,
   maxLength,
+  initialResult,
   onConfirm,
 }: {
   props: ShellProps;
   phoneNumber: string;
   maxLength: number;
+  initialResult?: CallBackResult;
   onConfirm: CallBackConfirm;
 }) {
   const [text, setText] = useState('');
   // Only the pressed button shows the spinner.
-  const [picked, setPicked] = useState<CallBackResult>();
+  const [picked, setPicked] = useState(initialResult);
   const outcome = (result: CallBackResult, label: string, variant: 'primary' | 'secondary') => (
     <Button
       variant={variant}
@@ -329,7 +331,11 @@ function CallBackBody({
     <Shell
       {...props}
       title={`Call back ${props.customerLabel}`}
-      description={`Calling ${phoneNumber}. The call is simulated: no phone rings.`}
+      description={
+        // A customer without a name already has the number in the title.
+        (props.customerLabel === phoneNumber ? '' : `Calling ${phoneNumber}. `) +
+        'The call is simulated: no phone rings.'
+      }
       actions={
         <>
           {outcome('no_answer', 'No answer', 'secondary')}
@@ -351,7 +357,13 @@ function CallBackBody({
 }
 
 export function CallBackDialog(
-  props: ShellProps & { phoneNumber: string; maxLength: number; onConfirm: CallBackConfirm },
+  props: ShellProps & {
+    phoneNumber: string;
+    maxLength: number;
+    /** Show this button as the pressed one, with the spinner while submitting (showcase). */
+    initialResult?: CallBackResult;
+    onConfirm: CallBackConfirm;
+  },
 ) {
   if (!props.open && !props.inline) return null;
   return renderIfOpen(
@@ -360,6 +372,7 @@ export function CallBackDialog(
       props={props}
       phoneNumber={props.phoneNumber}
       maxLength={props.maxLength}
+      initialResult={props.initialResult}
       onConfirm={props.onConfirm}
     />,
   );

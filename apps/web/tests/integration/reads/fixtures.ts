@@ -70,7 +70,7 @@ export const fixtures = {
         startedAt: c.startedAt,
         durationSeconds: c.type === 'answered' ? (c.durationSeconds ?? 0) : null,
         operatorId: c.type === 'answered' ? c.operatorId! : null,
-        note: c.type === 'answered' ? (c.note ?? null) : null,
+        note: c.type === 'missed' ? null : (c.note ?? null),
         caseId: c.caseId ?? null,
         createdAt: c.startedAt,
       })

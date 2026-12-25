@@ -95,6 +95,7 @@ export function WorkList() {
                     waitingSince={item.waitingSince}
                     callCount={item.callCount}
                     latestPromise={item.latestPromise}
+                    latestVoicemail={item.latestVoicemail}
                     openReason={item.openReason}
                     owner={item.owner}
                     viewerId={viewer.id}

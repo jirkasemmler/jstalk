@@ -59,6 +59,7 @@ A fresh database is seeded automatically on first start: Anna's three missed cal
 8. A closed customer is no longer on the work list, so go back to the customer by its address (or with the browser's Back button). In Eva's window, open that address: it shows "No open case" and **Reopen** on the closed case. Press it. The case comes back with its original owner (Tomáš) and its original waiting time.
 9. In the control center, record a second missed call from the same number while a case is open: still one row, with the call count going up and "Another call joined the case" on the timeline.
 10. In the control center, leave **Operator** on **Anyone**, enter a duration and press **Answered call**: the timeline shows an answered call without a name.
+11. In the control center, write a **Voicemail message** and press **Voicemail** with a new number: the work list shows the message shortened to one line, with the full text on hover, and the timeline shows it in full. The field is sent only with **Voicemail**; a promise, once logged, takes its place in the row.
 
 ## Run it with Docker
 

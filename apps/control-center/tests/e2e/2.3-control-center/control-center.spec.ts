@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import {
   MAX_CALL_DURATION_SECONDS,
   OPERATORS,
@@ -324,8 +324,23 @@ test('AC10 operators failing shows Retry, keeps Answered and Missed working', as
   fail = false;
   await alert.getByRole('button', { name: 'Retry' }).click();
   await expect(alert).toHaveCount(0);
+  // The alert also leaves while the reload is running, so check that it delivered the list.
+  await expectOperatorsLoaded(page);
   await expect(callButton(page, 'Answered call')).toBeEnabled();
 });
+
+/** Sends an answered call and checks that it names no operator. */
+async function expectAnsweredByNobody(page: Page) {
+  await page.route('**/api/v1/calls', (route) =>
+    route.fulfill({ status: 201, json: callResponse('answered', '+48601234567') }),
+  );
+  const requests = callRequests(page);
+  await fromField(page).fill('+48601234567');
+  await page.getByLabel('Duration (s)').fill('45');
+  await callButton(page, 'Answered call').click();
+  await expect.poll(() => requests.length).toBe(1);
+  expect(requests[0]!.postDataJSON()).not.toHaveProperty('operatorId');
+}
 
 test('the Operator select offers Anyone while operators load', async ({ page }) => {
   let release!: () => void;
@@ -340,7 +355,10 @@ test('the Operator select offers Anyone while operators load', async ({ page }) 
   await expect(callButton(page, 'Answered call')).toBeEnabled();
   await operator.click();
   await expect(page.getByRole('option')).toHaveText(['Anyone']);
+  await page.keyboard.press('Escape');
+  await expectAnsweredByNobody(page);
   release();
+  await operator.click();
   await expect(page.getByRole('option')).toHaveText(['Anyone', ...OPERATORS.map((o) => o.name)]);
 });
 
@@ -350,6 +368,6 @@ test('an empty operator list offers only Anyone, Answered and Missed work', asyn
   await page.getByRole('combobox', { name: 'Operator' }).click();
   await expect(page.getByRole('option')).toHaveText(['Anyone']);
   await page.keyboard.press('Escape');
-  await expect(callButton(page, 'Answered call')).toBeEnabled();
   await expect(callButton(page, 'Missed call')).toBeEnabled();
+  await expectAnsweredByNobody(page);
 });

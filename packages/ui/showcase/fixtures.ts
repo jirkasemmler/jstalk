@@ -194,6 +194,17 @@ export const allEvents: TimelineItemView[] = (
   },
 }));
 
+export const longVoicemail = {
+  text: 'Hello, this is about the order I placed last week. The parcel has not arrived and the tracking page has not changed since Tuesday. Can somebody call me back before Friday, please?',
+  at: at('09:12'),
+};
+
+/** A message of the longest allowed length. */
+export const maxVoicemail = {
+  ...longVoicemail,
+  text: `${longVoicemail.text} `.repeat(6).slice(0, 1000),
+};
+
 export const allCalls: TimelineItemView[] = [
   {
     kind: 'call',
@@ -232,6 +243,19 @@ export const allCalls: TimelineItemView[] = [
       durationSeconds: null,
       operator: null,
       note: null,
+    },
+  },
+  {
+    kind: 'call',
+    id: 'c-voi-message',
+    at: longVoicemail.at,
+    section: 'open_case',
+    call: {
+      direction: 'incoming',
+      type: 'voicemail',
+      durationSeconds: null,
+      operator: null,
+      note: longVoicemail.text,
     },
   },
   {
