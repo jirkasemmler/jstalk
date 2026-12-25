@@ -143,6 +143,7 @@ export function TimelineScreen({ open = true }: { open?: boolean }) {
             latestPromise={olaPromise}
             allowedActions={ownedAllowed}
             onClose={noop}
+            onCallBack={noop}
             onLogPromise={noop}
             onAddNote={noop}
             onHandOver={noop}

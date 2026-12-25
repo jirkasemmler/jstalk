@@ -24,7 +24,7 @@ describe('computeAllowedActions (AC13)', () => {
       addNote: true,
       logPromise: true,
       reopen: false,
-      callBack: false,
+      callBack: true,
     });
   });
   it('open and owned', () => {
@@ -35,7 +35,7 @@ describe('computeAllowedActions (AC13)', () => {
       addNote: true,
       logPromise: true,
       reopen: false,
-      callBack: false,
+      callBack: true,
     });
   });
   it('closed, no open case, last closed', () => {

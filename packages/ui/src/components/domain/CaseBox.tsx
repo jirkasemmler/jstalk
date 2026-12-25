@@ -15,6 +15,7 @@ type Handlers = {
   onClose?: () => void;
   onAddNote?: () => void;
   onLogPromise?: () => void;
+  onCallBack?: () => void;
   onReopen?: () => void;
 };
 
@@ -129,6 +130,9 @@ function OpenBox(p: Extract<CaseBoxProps, { state: 'open' }> & Common) {
             variant={a.take ? 'secondary' : 'primary'}
           >
             Close case
+          </Act>
+          <Act show={a.callBack} name="callBack" busy={p.busy} onClick={p.onCallBack}>
+            Call back
           </Act>
           <Act show={a.logPromise} name="logPromise" busy={p.busy} onClick={p.onLogPromise}>
             Log a promise

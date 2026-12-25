@@ -55,4 +55,5 @@ export {
   HandoverDialog,
   PromiseDialog,
   NoteDialog,
+  CallBackDialog,
 } from './components/domain/dialogs';

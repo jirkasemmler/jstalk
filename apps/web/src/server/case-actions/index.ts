@@ -4,6 +4,7 @@ export {
   handOverCase,
   logCasePromise,
   logCustomerPromise,
+  recordCallBack,
   reopenCase,
   takeCase,
   type ActingOperator,

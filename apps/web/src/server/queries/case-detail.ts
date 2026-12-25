@@ -34,7 +34,7 @@ export function computeAllowedActions(
       addNote: true,
       logPromise: true,
       reopen: false,
-      callBack: false, // until the call back endpoint exists (spec 4.3)
+      callBack: true,
     };
   }
   return {
@@ -80,13 +80,13 @@ function refOf(map: Map<string, OperatorRef>, id: string | null): OperatorRef | 
   return map.get(id) ?? null;
 }
 
-/** R20 · Number of calls linked to the case, of any type. */
+/** R20 · Number of incoming calls linked to the case, of any type. Call backs don't count. */
 export function callCountOf(db: DbLike, caseId: string): number {
   return (
     db
       .select({ n: sql<number>`count(*)` })
       .from(schema.calls)
-      .where(eq(schema.calls.caseId, caseId))
+      .where(and(eq(schema.calls.caseId, caseId), eq(schema.calls.direction, 'incoming')))
       .get()?.n ?? 0
   );
 }

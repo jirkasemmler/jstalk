@@ -61,6 +61,7 @@ const ENDPOINTS: Array<{
   { name: 'take', path: (id) => `/cases/${id}/take` },
   { name: 'case promise', path: (id) => `/cases/${id}/promises`, body: { text: 'x' } },
   { name: 'note', path: (id) => `/cases/${id}/notes`, body: { text: 'x' } },
+  { name: 'call back', path: (id) => `/cases/${id}/call-backs`, body: { result: 'answered' } },
   { name: 'handover', path: (id) => `/cases/${id}/handover`, body: { operatorId: 'x' } },
   { name: 'close', path: (id) => `/cases/${id}/close` },
   { name: 'reopen', path: (id) => `/cases/${id}/reopen` },

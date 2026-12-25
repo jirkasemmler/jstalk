@@ -35,6 +35,10 @@ function buildHandlers(store: DialogStore): CaseHandlers {
       const openCase = store.latest.seam.data.openCase;
       if (openCase) store.set({ kind: 'note', caseId: openCase.id });
     },
+    onCallBack: () => {
+      const openCase = store.latest.seam.data.openCase;
+      if (openCase) store.set({ kind: 'callBack', caseId: openCase.id });
+    },
     onClose: () => {
       const openCase = store.latest.seam.data.openCase;
       if (openCase) store.set({ kind: 'close', caseId: openCase.id });

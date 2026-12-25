@@ -36,6 +36,7 @@ const expectedIds = [
   'handoverdialog--states',
   'promisedialog--states',
   'notedialog--states',
+  'callbackdialog--states',
   'screens--empty',
   'screens--empty-action',
   'screen--worklist',

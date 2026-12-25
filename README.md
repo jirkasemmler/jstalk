@@ -53,10 +53,11 @@ A fresh database is seeded automatically on first start: Anna's three missed cal
 2. Open the control center at <http://localhost:5173>, enter a new number in **From number** and press **Missed call**.
 3. Back in the operator app, the new customer appears under **Nobody owns** (the list refreshes when you return to the tab). Press **Take**.
 4. Open the customer and note its address (`/customers/<id>`). Press **Log a promise**, write what you promised and save.
-5. Press **Hand over**, choose Tomáš Svoboda and confirm.
-6. Sign out, sign in as Tomáš (a private window works) and open the customer from **Mine**. Press **Close case**, add an outcome and confirm.
-7. A closed customer is no longer on the work list, so go back to the customer by its address (or with the browser's Back button). In Eva's window, open that address: it shows "No open case" and **Reopen** on the closed case. Press it. The case comes back with its original owner (Tomáš) and its original waiting time.
-8. In the control center, record a second missed call from the same number while a case is open: still one row, with the call count going up and "Another call joined the case" on the timeline.
+5. Press **Call back** to simulate calling the customer: add a note and press **No answer** or **Customer answered**. The timeline shows the call and the case stays open (no phone rings).
+6. Press **Hand over**, choose Tomáš Svoboda and confirm.
+7. Sign out, sign in as Tomáš (a private window works) and open the customer from **Mine**. Press **Close case**, add an outcome and confirm.
+8. A closed customer is no longer on the work list, so go back to the customer by its address (or with the browser's Back button). In Eva's window, open that address: it shows "No open case" and **Reopen** on the closed case. Press it. The case comes back with its original owner (Tomáš) and its original waiting time.
+9. In the control center, record a second missed call from the same number while a case is open: still one row, with the call count going up and "Another call joined the case" on the timeline.
 
 ## Run it with Docker
 

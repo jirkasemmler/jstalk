@@ -83,3 +83,28 @@ describe('TimelineList divider and muting', () => {
     expect(screen.getByText('Down.')).toBeInTheDocument();
   });
 });
+
+describe('TimelineItem call backs and answered by anyone (spec 4.3, AC10)', () => {
+  const byId = (id: string) => allCalls.find((c) => c.id === id)!;
+
+  it('shows an answered call back with operator and note', () => {
+    render(wrap(byId('c-back')));
+    expect(screen.getByText('Call back, answered')).toBeInTheDocument();
+    expect(screen.getByText(eva.name)).toBeInTheDocument();
+    expect(screen.getByText('“sent her the price”')).toBeInTheDocument();
+  });
+
+  it('shows an unanswered call back, not as a missed or incoming call', () => {
+    render(wrap(byId('c-noans')));
+    expect(screen.getByText('Call back, no answer')).toBeInTheDocument();
+    expect(screen.getByText(tomas.name)).toBeInTheDocument();
+    expect(screen.queryByText(/^(Missed|Answered|No answer)$/)).toBeNull();
+  });
+
+  it('an incoming answered call without an operator shows the duration only', () => {
+    render(wrap(byId('c-any')));
+    expect(screen.getByText('Answered')).toBeInTheDocument();
+    expect(screen.getByText('2 min')).toBeInTheDocument();
+    expect(screen.getByRole('listitem').textContent).not.toContain(',');
+  });
+});
