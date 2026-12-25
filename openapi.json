@@ -420,7 +420,7 @@
                 "addNote": true,
                 "logPromise": true,
                 "reopen": false,
-                "callBack": false
+                "callBack": true
               }
             }
           ]
@@ -495,7 +495,7 @@
             "addNote": true,
             "logPromise": true,
             "reopen": false,
-            "callBack": false
+            "callBack": true
           }
         }
       },
@@ -594,7 +594,7 @@
           "addNote": true,
           "logPromise": true,
           "reopen": false,
-          "callBack": false
+          "callBack": true
         }
       },
       "CustomersResponse": {
@@ -714,7 +714,7 @@
               "addNote": true,
               "logPromise": true,
               "reopen": false,
-              "callBack": false
+              "callBack": true
             }
           },
           "lastClosedCase": null,
@@ -816,7 +816,7 @@
             "addNote": true,
             "logPromise": true,
             "reopen": false,
-            "callBack": false
+            "callBack": true
           }
         }
       },
@@ -1111,7 +1111,7 @@
               "addNote": true,
               "logPromise": true,
               "reopen": false,
-              "callBack": false
+              "callBack": true
             }
           }
         }
