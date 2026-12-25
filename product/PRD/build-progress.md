@@ -2,7 +2,7 @@
 
 Live progress of the build. Only the orchestrator edits this file, right after each event, in its main checkout, so you can watch it change. It's committed at each checkpoint. Legend per task: **spec** written · **spec ok** reviewed · **code** pull request open · **review ok** · **merged**.
 
-Status: next version (step 4), 4.0 and 4.4 merged, 4.1 to 4.3 in progress · Last update: 10:53
+Status: next version (step 4) complete, waiting for Jiri to accept it · Last update: 12:44
 
 ## Before code
 
@@ -57,18 +57,29 @@ Scope: [build task section 15](build-task.md#15-next-version). Jiri gave the go 
 | Task | spec | spec ok | code | review ok | merged |
 | --- | --- | --- | --- | --- | --- |
 | 4.0 Contract and migration | [x] | [x] | [x] | [x] | [x] |
-| 4.1 Customers overview | [x] | [x] | [ ] | [ ] | [ ] |
-| 4.2 Answered by anyone | [x] | [x] | [ ] | [ ] | [ ] |
-| 4.3 Call back | [x] | [x] | [ ] | [ ] | [ ] |
+| 4.1 Customers overview | [x] | [x] | [x] | [x] | [x] |
+| 4.2 Answered by anyone | [x] | [x] | [x] | [x] | [x] |
+| 4.3 Call back | [x] | [x] | [x] | [x] | [x] |
 | 4.4 Waiting time column | [x] | [x] | [x] | [x] | [x] |
-| 4.5 Voicemail message | [x] | [x] | [ ] | [ ] | [ ] |
+| 4.5 Voicemail message | [x] | [x] | [x] | [x] | [x] |
 
-- [ ] "Done when" list of section 15 checked
+- [x] "Done when" list of section 15 checked
 
 ## Log
 
 Newest first, one line per event: time, task, what happened, link.
 
+- 12:44 (25 Dec) · 4.6 · PR [#45](https://github.com/jirkasemmler/jstalk/pull/45) approved and merged; the next version is complete. Open, not blocking: the CI job Docker images fails on some runners because port 443 is taken (Jiri decides on the fix); journey/1-seeded-demo fails when midnight falls between seeding and the test; upgrading an existing Docker volume or a hosted database is untested, so back up first
+- 12:24 (25 Dec) · final audit · approved by an independent reviewer: "Done when" 4 of 4 and all five feedback items done, checked by hand on a migrated first-version database; CI green on main. 4 minors and one styling leftover go to a last pull request (4.6)
+- 12:13 (25 Dec) · 4.5 · PR #43 approved after the fixes and merged; all six tasks done, final audit of section 15 started
+- 12:03 (25 Dec) · 4.5 · PR #43 approved with 4 minors; 3 fixed before the merge (long tooltip cut off, control center buttons below the fold, dragging over row text opened the customer), 1 accepted (no link in the right-click menu on the row text)
+- 11:56 (25 Dec) · 4.5 · PR [#43](https://github.com/jirkasemmler/jstalk/pull/43) opened with the six follow-ups, CI green; reviewer dispatched
+- 11:41 (25 Dec) · 4.1 · PR #41 approved after the fixes and merged; 4.5 dispatched (last task)
+- 11:27 (25 Dec) · 4.3 · PR #40 approved and merged; 3 small follow-ups go to 4.5
+- 11:27 (25 Dec) · 4.1 · PR #41 approved with 2 minors, fixed before the merge: a click right after typing could be lost, and a search of only an accent matched everybody
+- 11:23 (25 Dec) · 4.1 · PR [#41](https://github.com/jirkasemmler/jstalk/pull/41) ready, CI green; reviewer dispatched. 4.3 · PR [#40](https://github.com/jirkasemmler/jstalk/pull/40) open, implementer finishing
+- 11:13 (25 Dec) · 4.2 · PR #39 approved and merged; 3 minor test improvements go to 4.5
+- 11:12 (25 Dec) · 4.2 · PR [#39](https://github.com/jirkasemmler/jstalk/pull/39) opened, CI green; reviewer dispatched
 - 10:53 (25 Dec) · 4.0 · PR #37 approved (migration checked on 20,000 calls, no data lost), CI green, merged; 4.1, 4.2 and 4.3 dispatched in parallel. Before a hosted deploy: back up the database first
 - 10:50 (25 Dec) · 4.0 · CI on PR #37 failed once in Docker images: Caddy could not bind its port on the runner (known flake, app containers were healthy); failed job rerun
 - 10:50 (25 Dec) · checkpoint 3 · Jiri accepted the build (Done when 13 of 13), as reported by the session that ran steps 1 to 3
