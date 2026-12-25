@@ -100,7 +100,7 @@ test.describe('AC8 (4.5) shortened row text', () => {
     page,
   }) => {
     await openScreen(page, 'worklist');
-    const text = page.getByText(/^Voicemail: “/);
+    const text = page.getByRole('table').getByText(/^Voicemail: “/);
     expect(await text.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
     const full = await text.textContent();
 
