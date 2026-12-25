@@ -2,7 +2,7 @@
 
 Live progress of the build. Only the orchestrator edits this file, right after each event, in its main checkout, so you can watch it change. It's committed at each checkpoint. Legend per task: **spec** written · **spec ok** reviewed · **code** pull request open · **review ok** · **merged**.
 
-Status: next version (step 4) done and audited, last small fixes in progress · Last update: 12:24
+Status: next version (step 4) complete, waiting for Jiri to accept it · Last update: 12:44
 
 ## Before code
 
@@ -69,6 +69,7 @@ Scope: [build task section 15](build-task.md#15-next-version). Jiri gave the go 
 
 Newest first, one line per event: time, task, what happened, link.
 
+- 12:44 (25 Dec) · 4.6 · PR [#45](https://github.com/jirkasemmler/jstalk/pull/45) approved and merged; the next version is complete. Open, not blocking: the CI job Docker images fails on some runners because port 443 is taken (Jiri decides on the fix); journey/1-seeded-demo fails when midnight falls between seeding and the test; upgrading an existing Docker volume or a hosted database is untested, so back up first
 - 12:24 (25 Dec) · final audit · approved by an independent reviewer: "Done when" 4 of 4 and all five feedback items done, checked by hand on a migrated first-version database; CI green on main. 4 minors and one styling leftover go to a last pull request (4.6)
 - 12:13 (25 Dec) · 4.5 · PR #43 approved after the fixes and merged; all six tasks done, final audit of section 15 started
 - 12:03 (25 Dec) · 4.5 · PR #43 approved with 4 minors; 3 fixed before the merge (long tooltip cut off, control center buttons below the fold, dragging over row text opened the customer), 1 accepted (no link in the right-click menu on the row text)
