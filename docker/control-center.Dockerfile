@@ -5,8 +5,8 @@
 FROM node:24-bookworm-slim AS build
 WORKDIR /app
 COPY . .
-# --ignore-scripts: better-sqlite3 ships prebuilt binaries but the lockfile lacks its gypfile:false
-# flag, so a plain npm ci would try to compile it with node-gyp (no Python or compiler here).
+# --ignore-scripts: no dependency needs its install script (see allowScripts in package.json), and
+# better-sqlite3 ships prebuilt binaries. There is no Python or compiler here to build it.
 RUN npm ci --ignore-scripts
 RUN npm run build -w apps/control-center
 
