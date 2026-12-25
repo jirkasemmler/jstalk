@@ -15,7 +15,7 @@ function matcher(
   const name = fold(search);
   // The separators of contract rule R1. The pattern needs a digit, so `-` alone matches no number.
   const cleaned = search.replace(/[ \-./()]/g, '');
-  const digits = /^\+?\d+$/.test(cleaned) ? cleaned : null;
+  const digits = /^\+?\d+$/.test(cleaned) ? cleaned.replace('+', '') : null;
   return (customer) =>
     (customer.name !== null && fold(customer.name).includes(name)) ||
     (digits !== null && customer.phoneNumber.includes(digits));

@@ -1,7 +1,9 @@
 import { CustomersResponseSchema, type CustomerListItem } from '@jstalk/contract';
+import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { getDb } from '@/server/db/client';
 import * as schema from '@/server/db/schema';
+import { nextSeq } from '@/server/db/sequence';
 import { seed } from '@/server/seed/seed';
 import { apiKeyHeaders, request, signIn } from '../../helpers';
 
@@ -73,8 +75,41 @@ describe('GET /api/v1/customers', () => {
     expect(await found('+48 601')).toEqual(['Anna Kowalska']);
     expect(await found('(+48) 601-234.567')).toEqual(['Anna Kowalska']);
     expect(await found('777000222')).toEqual(['+420777000222']);
-    // A leading + means the start of the number.
-    expect(await found('+601')).toEqual([]);
+    // Only the digits count, so the + does not anchor the text to the start of the number.
+    expect(await found('+601')).toEqual(['Anna Kowalska']);
+  });
+
+  it('4.1 AC2 · +48 also finds a number stored without the +', async () => {
+    // Contract R1 keeps `0048…` as it is (Q1), so it is a number of its own.
+    getDb()
+      .insert(schema.customers)
+      .values({ id: 'cus_00', phoneNumber: '0048601999888', name: 'Zero Zero', createdAt: NOW })
+      .run();
+    expect(await found('+48 601')).toEqual(['Anna Kowalska', 'Zero Zero']);
+    getDb().delete(schema.customers).where(eq(schema.customers.id, 'cus_00')).run();
+  });
+
+  it('4.1 · an outgoing call counts as the last call', async () => {
+    const lastCall = NOW - 60_000;
+    getDb()
+      .insert(schema.calls)
+      .values({
+        id: 'call_out',
+        seq: nextSeq(getDb()),
+        customerId: 'cus_zz',
+        direction: 'outgoing',
+        type: 'no_answer',
+        startedAt: lastCall,
+        operatorId: getDb().select().from(schema.user).get()!.id,
+        createdAt: lastCall,
+      })
+      .run();
+    const [first] = await list();
+    expect(first).toMatchObject({
+      name: 'Paweł Zając',
+      lastCallAt: new Date(lastCall).toISOString(),
+    });
+    getDb().delete(schema.calls).where(eq(schema.calls.id, 'call_out')).run();
   });
 
   it('4.1 AC2 · no match, a lone separator and letters with digits', async () => {
