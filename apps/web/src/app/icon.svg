@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- A "j" drawn as a phone handset. The lit dot: someone called and still waits. -->
+  <rect width="32" height="32" rx="7" fill="#0e5a6b"/>
+  <path d="M15.4 12H24v8.5a7.5 7.5 0 0 1-7.5 7.5H9.4A1.4 1.4 0 0 1 8 26.6v-5.2A1.4 1.4 0 0 1 9.4 20h3.2a1.4 1.4 0 0 1 1.4 1.4V24h2.5a3.5 3.5 0 0 0 3.5-3.5V16h-4.6a1.4 1.4 0 0 1-1.4-1.4v-1.2a1.4 1.4 0 0 1 1.4-1.4z" fill="#fff"/>
+  <circle cx="22" cy="7" r="3.2" fill="#ffc94d"/>
+</svg>

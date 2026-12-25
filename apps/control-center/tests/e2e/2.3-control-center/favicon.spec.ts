@@ -1,0 +1,14 @@
+import { expect, test } from '@playwright/test';
+
+test('the control center links its icons, and they load', async ({ page }) => {
+  await page.goto('/');
+  const icons = page.locator('link[rel="icon"], link[rel="apple-touch-icon"]');
+  await expect(icons).toHaveCount(3);
+  for (const href of await icons.evaluateAll((links) =>
+    links.map((link) => (link as HTMLLinkElement).href),
+  )) {
+    const response = await page.request.get(href, { maxRedirects: 0 });
+    expect(response.status(), href).toBe(200);
+    expect(response.headers()['content-type'], href).toMatch(/^image\//);
+  }
+});
