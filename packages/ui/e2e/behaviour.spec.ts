@@ -1,8 +1,12 @@
-import { expect, test } from '@playwright/test';
-import { openScreen, openShowcase } from './helpers';
+import { expect, test, type Page } from '@playwright/test';
+import { openShowcase } from './helpers';
 import { longVoicemail, maxVoicemail, unbrokenText, unbrokenUrl } from '../showcase/fixtures';
 
 test.use({ viewport: { width: 1280, height: 800 } });
+
+/** The case rows in a page 1024 wide: Take, a 1000-character voicemail message and a promise. */
+const narrowRows = (page: Page) => page.locator('#caserow--widths [data-page-width="1024"]');
+const hashOf = (page: Page) => new URL(page.url()).hash;
 
 test.describe('AC9 dialogs', () => {
   for (const label of ['close case dialog', 'hand over dialog', 'promise dialog', 'note dialog']) {
@@ -85,14 +89,15 @@ test.describe('Select with a long list', () => {
 
 test.describe('AC10 CaseRow link and Take', () => {
   test('Take does not navigate, the rest of the row does', async ({ page }) => {
-    await openScreen(page, 'worklist');
-    await page.getByRole('button', { name: 'Take' }).click();
-    await expect(page.getByTestId('take-count')).toHaveText('1'); // onTake called once
-    expect(new URL(page.url()).hash).toBe('#/screen/worklist');
+    await openShowcase(page);
+    const rows = narrowRows(page);
+    await rows.getByRole('button', { name: 'Take' }).click();
+    await expect(page.getByText('Take was clicked.')).toHaveCount(1); // onTake called once
+    expect(hashOf(page)).toBe('');
     // The stretched link covers the whole row, so click by position like a person would.
-    const cell = await page.getByRole('cell', { name: 'Missed call' }).first().boundingBox();
+    const cell = await rows.getByRole('cell', { name: 'Missed call' }).boundingBox();
     await page.mouse.click(cell!.x + cell!.width / 2, cell!.y + cell!.height / 2);
-    await expect(page.locator('[data-screen="timeline"]')).toBeVisible();
+    await expect.poll(() => hashOf(page)).toBe('#caserow--states');
   });
 });
 
@@ -100,8 +105,8 @@ test.describe('AC8 (4.5) shortened row text', () => {
   test('hovering opens the tooltip with the full text, clicking opens the customer', async ({
     page,
   }) => {
-    await openScreen(page, 'worklist');
-    const text = page.getByRole('table').getByText(/^Voicemail: “/);
+    await openShowcase(page);
+    const text = narrowRows(page).getByText(/^Voicemail: “/);
     expect(await text.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
     const full = await text.textContent();
 
@@ -109,12 +114,12 @@ test.describe('AC8 (4.5) shortened row text', () => {
     await text.hover();
     await expect(page.getByRole('tooltip')).toHaveText(full!);
     await text.click();
-    await expect(page.locator('[data-screen="timeline"]')).toBeVisible();
+    await expect.poll(() => hashOf(page)).toBe('#caserow--states');
   });
 
-  test('dragging over the text selects it and keeps the work list', async ({ page }) => {
-    await openScreen(page, 'worklist');
-    const text = page.getByRole('table').getByText(/^Voicemail: “/);
+  test('dragging over the text selects it and does not open the customer', async ({ page }) => {
+    await openShowcase(page);
+    const text = narrowRows(page).getByText(/^Voicemail: “/);
     const box = (await text.boundingBox())!;
     const y = box.y + box.height / 2;
 
@@ -124,9 +129,9 @@ test.describe('AC8 (4.5) shortened row text', () => {
     await page.mouse.up();
 
     expect(await page.evaluate(() => window.getSelection()!.toString().length)).toBeGreaterThan(5);
-    await expect(page.locator('[data-screen="worklist"]')).toBeVisible();
+    expect(hashOf(page)).toBe('');
     await text.click();
-    await expect(page.locator('[data-screen="timeline"]')).toBeVisible();
+    await expect.poll(() => hashOf(page)).toBe('#caserow--states');
   });
 
   for (const height of [768, 800]) {
@@ -136,10 +141,8 @@ test.describe('AC8 (4.5) shortened row text', () => {
       }) => {
         expect(maxVoicemail.text).toHaveLength(1000);
         await page.setViewportSize({ width: 1024, height });
-        await openScreen(page, 'worklist');
-        const text = page.getByRole('table').getByText(/^Voicemail: “/);
-        // Room to scroll the row anywhere in the window.
-        await page.addStyleTag({ content: `body { padding-block: ${height}px; }` });
+        await openShowcase(page);
+        const text = narrowRows(page).getByText(/^Voicemail: “/);
         await text.evaluate((el, where) => {
           const { top, height: h } = el.getBoundingClientRect();
           const target = { top: 8, middle: (innerHeight - h) / 2, bottom: innerHeight - h - 8 };
@@ -158,8 +161,8 @@ test.describe('AC8 (4.5) shortened row text', () => {
 
   for (const reason of ['Missed call', /^Promised: /]) {
     test(`the tooltip opens on "${reason}" too`, async ({ page }) => {
-      await openScreen(page, 'worklist');
-      await page.getByText(reason).first().hover();
+      await openShowcase(page);
+      await narrowRows(page).getByText(reason).first().hover();
       await expect(page.getByRole('tooltip')).toBeVisible();
     });
   }
@@ -184,17 +187,19 @@ test('AC7 (4.5) the showcase has the long row and the voicemail with a message',
 });
 
 test.describe('AC11 keyboard focus', () => {
-  for (const target of ['worklist', 'timeline', 'control']) {
+  for (const target of ['CaseRow', 'CaseBox', 'AppHeader', 'DemoPanel', 'Select', 'Field']) {
     test(`every tab stop on ${target} shows the ring`, async ({ page }) => {
-      await openScreen(page, target);
+      await openShowcase(page);
+      const doc = page.locator(`#component-${target}`);
+      await doc.getByRole('heading', { name: target, exact: true }).getByRole('link').focus();
       const seen = new Set<string>();
       for (let i = 0; i < 40; i++) {
         await page.keyboard.press('Tab');
         // Buttons transition their colours, so let the outline settle first.
         await page.waitForTimeout(250);
-        const info = await page.evaluate(() => {
+        const info = await doc.evaluate((root) => {
           const el = document.activeElement as HTMLElement | null;
-          if (!el || el === document.body) return null;
+          if (!el || !root.contains(el)) return null;
           const cs = getComputedStyle(el);
           return {
             id: `${el.tagName}:${[...document.querySelectorAll('*')].indexOf(el)}:${el.textContent?.trim().slice(0, 20) ?? ''}`,

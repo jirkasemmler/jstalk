@@ -109,7 +109,18 @@ const scale = [
   ['text-base', 'text-base', '15 / 22'],
   ['text-md', 'text-md font-semibold', '17 / 24'],
   ['text-lg', 'font-display text-lg font-semibold', '20 / 28, Bricolage'],
+  ['text-wait', 'font-display-num text-wait font-bold', '20 / 24, Bricolage'],
   ['text-xl', 'font-display-num text-xl font-semibold', '28 / 32, Bricolage'],
+] as const;
+
+/** The steps the components use. One step is `--spacing`, 4 px. */
+const spacing = [
+  ['1', 'w-1', 'smallest gap, in tight lists'],
+  ['2', 'w-2', 'inside a control'],
+  ['3', 'w-3', 'cells, between controls'],
+  ['4', 'w-4', 'between form fields'],
+  ['6', 'w-6', 'page and dialog padding'],
+  ['8', 'w-8', 'between blocks of a page'],
 ] as const;
 
 export function Tokens() {
@@ -120,7 +131,7 @@ export function Tokens() {
           {swatchGroups.map(([group, names]) => (
             <div key={group}>
               <h3 className="mb-2 text-base font-semibold">{group}</h3>
-              <ul className="grid grid-cols-6 gap-3">
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                 {names.map((n) => (
                   <li key={n} className="flex flex-col gap-1">
                     <span className={`h-10 rounded-md border border-border-subtle ${fill[n]}`} />
@@ -173,7 +184,7 @@ export function Tokens() {
         components=""
         wide
       >
-        <div className="grid grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {Object.entries({
             '10 min': waits.m10,
             '29 min': waits.m29,
@@ -202,26 +213,38 @@ export function Tokens() {
       >
         <div className="flex flex-col gap-2">
           {scale.map(([name, cls, spec]) => (
-            <p key={name} className="flex items-baseline gap-6">
-              <span className="num w-56 text-sm text-text-muted">
+            <p key={name} className="flex flex-wrap items-baseline gap-x-6 lg:flex-nowrap">
+              <span className="num w-56 shrink-0 text-sm text-text-muted">
                 {name} ({spec})
               </span>
               <span className={cls}>Eva Nováková, Tomáš Svoboda, Ola Wiśniewska +420602345678</span>
             </p>
           ))}
-          <p className="flex items-baseline gap-6">
-            <span className="num w-56 text-sm text-text-muted">text-wait-lg (32 / 36)</span>
+          <p className="flex flex-wrap items-baseline gap-x-6 lg:flex-nowrap">
+            <span className="num w-56 shrink-0 text-sm text-text-muted">
+              text-wait-lg (32 / 36)
+            </span>
             <span className="font-display-num text-wait-lg font-bold">2 h 05 min 9 h 59 min</span>
           </p>
         </div>
       </State>
-      <State
-        id="tokens--shape"
-        label="Spacing unit 4 px, radii 3 / 6 / 10, elevation, motion"
-        components=""
-        wide
-      >
-        <div className="flex items-end gap-6">
+      <State id="tokens--spacing" label="Spacing: steps of 4 px" components="" wide>
+        <ul className="flex flex-col gap-2">
+          {spacing.map(([step, width, use]) => (
+            <li key={step} className="flex items-center gap-4 text-sm">
+              <span className="num w-20 shrink-0 text-text-muted">
+                {step} ({Number(step) * 4} px)
+              </span>
+              <span className="w-8 shrink-0">
+                <span className={`block h-4 bg-accent ${width}`} />
+              </span>
+              <span>{use}</span>
+            </li>
+          ))}
+        </ul>
+      </State>
+      <State id="tokens--shape" label="Radii 3 / 6 / 10, elevation, motion" components="" wide>
+        <div className="flex flex-wrap items-end gap-6">
           <span className="rounded-sm border border-border-strong bg-surface-raised px-4 py-6 text-sm">
             radius-sm 3
           </span>

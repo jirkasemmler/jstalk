@@ -1,67 +1,65 @@
 import { expect, test } from '@playwright/test';
-import { openScreen, openShowcase, screens, widths } from './helpers';
+import { openShowcase, widths } from './helpers';
 
 for (const size of widths) {
   test.describe(`AC14 laptop width ${size.width}`, () => {
     test.use({ viewport: size });
 
-    for (const name of screens) {
-      test(`${name}: no horizontal scroll and nothing overflows`, async ({ page }) => {
-        await openScreen(page, name);
-        const overflow = await page.evaluate(() => {
-          const bad: string[] = [];
-          if (document.documentElement.scrollWidth > window.innerWidth)
-            bad.push('page scrolls horizontally');
-          document
-            .querySelectorAll<HTMLElement>('main td, main section, main button, main h1, main h2')
-            .forEach((el) => {
-              if (el.closest('.truncate')) return;
-              if (el.scrollWidth > el.clientWidth + 1)
-                bad.push(`${el.tagName} ${el.textContent?.slice(0, 30)}`);
-            });
-          return bad;
-        });
-        expect(overflow).toEqual([]);
+    test('no horizontal scroll and no component overflows', async ({ page }) => {
+      await openShowcase(page);
+      const overflow = await page.evaluate(() => {
+        const bad: string[] = [];
+        if (document.documentElement.scrollWidth > window.innerWidth)
+          bad.push('page scrolls horizontally');
+        document
+          .querySelectorAll<HTMLElement>(
+            ['td', 'section', 'button', 'header', 'h1', 'h2', '[role="group"]']
+              .map((el) => `[data-state] ${el}`)
+              .join(),
+          )
+          .forEach((el) => {
+            if (el.closest('.truncate')) return;
+            if (el.scrollWidth > el.clientWidth + 1)
+              bad.push(`${el.tagName} ${el.textContent?.slice(0, 30)}`);
+          });
+        return bad;
+      });
+      expect(overflow).toEqual([]);
+    });
+
+    for (const width of [1280, 1024]) {
+      test(`case rows in a page ${width} wide: wait and promise on one line, calls placement`, async ({
+        page,
+      }) => {
+        await openShowcase(page);
+        const rows = page.locator(`#caserow--widths [data-page-width="${width}"]`);
+        const box = await rows
+          .locator('[data-level]', { hasText: '9 h 59 min' })
+          .evaluate((cell) => {
+            const text = cell.querySelector('span[aria-hidden]') as HTMLElement;
+            const line = parseFloat(getComputedStyle(text).lineHeight);
+            return {
+              lines: Math.round(text.getBoundingClientRect().height / line),
+              fits: cell.scrollWidth <= cell.clientWidth + 1,
+            };
+          });
+        expect(box).toEqual({ lines: 1, fits: true });
+
+        const promise = rows.getByText(
+          'Promised: Check whether the fabric sample is in stock, by tomorrow',
+        );
+        const lh = await promise.evaluate((el) => ({
+          h: el.getBoundingClientRect().height,
+          line: parseFloat(getComputedStyle(el).lineHeight),
+        }));
+        expect(lh.h).toBeLessThanOrEqual(lh.line + 1);
+
+        const callsColumn = rows.locator('td', { hasText: /^3 calls$/ });
+        const inCustomerCell = rows.getByText(/^, 3 calls$/);
+        await expect(callsColumn).toBeVisible({ visible: width === 1280 });
+        await expect(inCustomerCell).toBeVisible({ visible: width === 1024 });
       });
     }
-
-    test('work list: widest wait fits on one line, promise on one line, calls placement', async ({
-      page,
-    }) => {
-      await openScreen(page, 'worklist');
-      const widest = page.locator('[data-level]', { hasText: '9 h 59 min' }).first();
-      const box = await widest.evaluate((el) => {
-        const aria = el.querySelector('span[aria-hidden]') as HTMLElement;
-        const cell = el as HTMLElement;
-        const line = parseFloat(getComputedStyle(aria).lineHeight);
-        return {
-          lines: Math.round(aria.getBoundingClientRect().height / line),
-          fits: cell.scrollWidth <= cell.clientWidth + 1,
-        };
-      });
-      expect(box).toEqual({ lines: 1, fits: true });
-
-      const promise = page.getByText(
-        'Promised: Check whether the fabric sample is in stock, by tomorrow',
-      );
-      const lh = await promise.evaluate((el) => ({
-        h: el.getBoundingClientRect().height,
-        line: parseFloat(getComputedStyle(el).lineHeight),
-      }));
-      expect(lh.h).toBeLessThanOrEqual(lh.line + 1);
-
-      const callsColumnShown = await page
-        .locator('td', { hasText: /^3 calls$/ })
-        .first()
-        .isVisible();
-      const inCustomerCell = await page.getByText(/\+48601234567, 3 calls/).isVisible();
-      if (size.width >= 1280) {
-        expect(callsColumnShown).toBe(true);
-      } else {
-        expect(callsColumnShown).toBe(false);
-        expect(inCustomerCell).toBe(true);
-      }
-    });
 
     test('waiting time column: one line, bars in line, space before the customer', async ({
       page,

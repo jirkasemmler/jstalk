@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { openScreen, openShowcase, screens, widths } from './helpers';
+import { openShowcase, widths } from './helpers';
 
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
@@ -15,16 +15,6 @@ for (const size of widths) {
         r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`),
       ).toEqual([]);
     });
-
-    for (const name of screens) {
-      test(`screen ${name} has no violations`, async ({ page }) => {
-        await openScreen(page, name);
-        const r = await new AxeBuilder({ page }).withTags(tags).analyze();
-        expect(
-          r.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(' | ')}`),
-        ).toEqual([]);
-      });
-    }
 
     for (const label of [
       'close case dialog',

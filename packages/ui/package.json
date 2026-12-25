@@ -17,7 +17,7 @@
     "showcase:build": "vite build --config showcase/vite.config.ts",
     "showcase:shots": "npm run showcase:build && playwright test --config playwright.config.ts --project=shots",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run && node scripts/check-source.mjs && node scripts/check-smoke.mjs",
+    "test": "vitest run && node scripts/check-source.mjs && node scripts/check-smoke.mjs && node scripts/check-showcase-base.mjs",
     "test:a11y": "npm run showcase:build && playwright test --config playwright.config.ts --project=e2e"
   },
   "dependencies": {
