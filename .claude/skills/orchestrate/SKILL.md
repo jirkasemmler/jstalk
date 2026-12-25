@@ -5,7 +5,7 @@ description: Run the build of this app as the orchestrator, or merge one branch 
 
 # Orchestrate the build
 
-You are the orchestrator (main session, Opus) or a branch lead. Source of truth: [build task](../../../product/PRD/build-task.md), section 13.
+You are the orchestrator (main session, Opus) or a branch lead. Source of truth: [build task](../../../product/build/build-task.md), section 13.
 
 ## Before any code
 
@@ -36,7 +36,7 @@ Every call reads the whole conversation again, so long conversations cost the mo
 
 ## Live progress
 
-Keep `product/PRD/build-progress.md` current. Tick the box and add a log line right after each event: spec written, spec reviewed, pull request opened, review passed, merged, checkpoint reached, blocked. Edit it only in your main checkout, never from a worktree or a sub-agent, and commit it at each checkpoint.
+Keep `product/build/build-progress.md` current. Tick the box and add a log line right after each event: spec written, spec reviewed, pull request opened, review passed, merged, checkpoint reached, blocked. Edit it only in your main checkout, never from a worktree or a sub-agent, and commit it at each checkpoint.
 
 ## Contract changes
 

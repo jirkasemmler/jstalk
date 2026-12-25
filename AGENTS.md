@@ -7,7 +7,7 @@ Rules for every agent working in this repository. Keep this file short: role-spe
 A standalone tool for support operators of a small online store. It answers one question: **who called us and is still waiting for an answer?** Calls are simulated by a separate control center app.
 
 - Product: [PRD](product/PRD/PRD.md) · [breadboard](product/PRD/breadboard.md) · [sketches](product/PRD/sketches.md)
-- What to build, and the source of truth for scope: [build task](product/PRD/build-task.md). Where it differs from the PRD, the build task wins.
+- What to build, and the source of truth for scope: [build task](product/build/build-task.md). Where it differs from the PRD, the build task wins.
 
 ## Stack
 

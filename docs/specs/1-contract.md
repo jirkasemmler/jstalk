@@ -1,6 +1,6 @@
 # 1 · Foundation and contract
 
-Spec for step 1 of the [build task](../../product/PRD/build-task.md) (sections 1–7, 9, 11–13). Status: draft 2, revised after review.
+Spec for step 1 of the [build task](../../product/build/build-task.md) (sections 1–7, 9, 11–13). Status: draft 2, revised after review.
 
 This is the shared contract. Leaf specs cite its case rules (R1…), error codes and schema names. Where it states a rule, leaves implement it as written; a change goes through a contract pull request.
 

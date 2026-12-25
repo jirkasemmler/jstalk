@@ -2,7 +2,7 @@
 
 Draft 9 · 21 December 2026 · first version finished; [section 15](#15-next-version) adds the scope of the next version
 
-This task describes the whole application, so an AI agent can build it in one shot. It is based on the [PRD 0.18](PRD.md), the [breadboard](breadboard.md) and the [fat-marker sketches](sketches.md). Where this task differs from them, this task wins: it holds the latest decisions.
+This task describes the whole application, so an AI agent can build it in one shot. It is based on the [PRD 0.18](../PRD/PRD.md), the [breadboard](../PRD/breadboard.md) and the [fat-marker sketches](../PRD/sketches.md). Where this task differs from them, this task wins: it holds the latest decisions.
 
 ## Goal
 
@@ -277,7 +277,7 @@ flowchart TD
 
 ### Live progress
 
-`product/PRD/build-progress.md` is a checklist of every task and step (spec, spec reviewed, code, review, merged) plus a short log. Only the orchestrator edits it, right after each event, in its main checkout, so Jiri can watch it change in real time. It is committed at each checkpoint.
+`product/build/build-progress.md` is a checklist of every task and step (spec, spec reviewed, code, review, merged) plus a short log. Only the orchestrator edits it, right after each event, in its main checkout, so Jiri can watch it change in real time. It is committed at each checkpoint.
 
 ### Models
 
@@ -310,7 +310,7 @@ The look of both apps comes from one shared package, `packages/ui`, built first 
 
 ## 15. Next version
 
-Scope: items 1 to 5 of the [feedback for the next version](feedback-next-version.md). Sections 1 to 14 describe the finished first version and stay valid, except where this section differs: **this section wins over sections 2, 3, 5, 6, 8, 12 and 13**. The no-gos stay.
+Scope: items 1 to 5 of the [feedback for the next version](../feedback/feedback-next-version.md). Sections 1 to 14 describe the finished first version and stay valid, except where this section differs: **this section wins over sections 2, 3, 5, 6, 8, 12 and 13**. The no-gos stay.
 
 ### What changes
 
