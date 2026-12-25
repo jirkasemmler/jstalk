@@ -57,6 +57,17 @@ variable "data_disk_size_gb" {
   default     = 10
 }
 
+variable "disk_type" {
+  description = "Type of the boot and data disks. pd-standard is slower and cheaper; it is the type the Compute Engine free tier covers."
+  type        = string
+  default     = "pd-balanced"
+
+  validation {
+    condition     = contains(["pd-standard", "pd-balanced", "pd-ssd"], var.disk_type)
+    error_message = "disk_type must be pd-standard, pd-balanced or pd-ssd."
+  }
+}
+
 variable "app_time_zone" {
   description = "IANA time zone the app uses for \"today\"."
   type        = string

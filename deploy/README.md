@@ -4,7 +4,7 @@ This manual takes you from an empty GCP project to a running demo, through redep
 
 Things to know before you start:
 
-- **The VM runs all the time** and costs money while it exists. The build task estimates a few dollars a month; the VM, the two disks and the static IP are billed continuously, so check the GCP pricing calculator for your region and machine type.
+- **The VM runs all the time** and costs money while it exists. The defaults (`e2-small`, balanced disks, Frankfurt) cost about 19 USD a month before tax at the list prices of December 2026. For a cheaper setup, see "Free tier" below. Stopping the VM saves little: the disks stay billed, and so does a static IP that no running VM uses.
 - **The Terraform state holds secrets**: the generated `BETTER_AUTH_SECRET` and control center API key. Anyone who can read the state, or read the VM instance in GCP, sees them. Keep the state private (see "State" below).
 - **Deleting the data disk re-seeds the demo.** The SQLite file and Caddy's certificates live on it.
 
@@ -23,7 +23,7 @@ cd deploy/terraform
 cp terraform.tfvars.example terraform.tfvars
 ```
 
-Fill in `terraform.tfvars`. The numeric repository id comes from `gh api repos/OWNER/NAME --jq .id`. Optional variables (`region`, `zone`, `machine_type`, `data_disk_size_gb`, `app_time_zone`, `allow_iap_ssh`) are listed in `variables.tf`.
+Fill in `terraform.tfvars`. The numeric repository id comes from `gh api repos/OWNER/NAME --jq .id`. Optional variables (`region`, `zone`, `machine_type`, `data_disk_size_gb`, `disk_type`, `app_time_zone`, `allow_iap_ssh`) are listed in `variables.tf`.
 
 ```
 gcloud config set project YOUR_PROJECT_ID
@@ -33,6 +33,23 @@ terraform apply
 ```
 
 Read the plan before you apply. `apply` enables the project services, creates everything below and starts the VM. The first boot installs Docker and prepares the disk, but starts no app yet: nothing is deployed until step 4.
+
+### Free tier
+
+Google's free tier covers one `e2-micro` VM and 30 GB of standard disk in `us-west1`, `us-central1` or `us-east1`, with 1 GB of outgoing traffic a month ([current limits](https://docs.cloud.google.com/free/docs/free-cloud-features)). The two disks are 30 GB together with the defaults. In `terraform.tfvars`:
+
+```
+region       = "us-east1"
+zone         = "us-east1-b"
+machine_type = "e2-micro"
+disk_type    = "pd-standard"
+```
+
+The trade-offs are 1 GB of memory, a slower disk and a longer round trip from Europe. Changing the region, zone or disk type later replaces the disks and loses the data.
+
+### Offline tests
+
+`terraform test` also loads `terraform.tfvars`, so its checks of the default values fail when you have set other ones. Run the tests in a checkout without that file.
 
 ### State
 
@@ -51,7 +68,7 @@ terraform output dns_records
 | `DOMAIN`         | A    | `static_ip` |
 | `control.DOMAIN` | A    | `static_ip` |
 
-Caddy gets its certificates on its own once the names resolve and ports 80 and 443 are reachable. Check with `dig +short DOMAIN`.
+Caddy gets its certificates on its own once the names resolve and ports 80 and 443 are reachable. Check with `dig +short DOMAIN`. If the domain has a wildcard record, both names resolve before you create the records, so check that the answer is the static IP and not just that there is one.
 
 ## 3. GitHub settings
 

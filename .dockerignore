@@ -11,6 +11,10 @@ data
 *.db
 *.db-shm
 *.db-wal
+**/.terraform
+**/*.tfstate
+**/*.tfstate.*
+**/terraform.tfvars
 .env
 .env.*
 !.env.example

@@ -127,7 +127,7 @@ resource "random_password" "api_key" {
 
 resource "google_compute_disk" "data" {
   name = "jstalk-data"
-  type = "pd-balanced"
+  type = var.disk_type
   zone = var.zone
   size = var.data_disk_size_gb
 
@@ -146,7 +146,7 @@ resource "google_compute_instance" "vm" {
     initialize_params {
       image = "debian-cloud/debian-12"
       size  = 20
-      type  = "pd-balanced"
+      type  = var.disk_type
     }
   }
 
