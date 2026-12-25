@@ -28,6 +28,10 @@ const callable = (owner: { id: string; name: string }) => {
 // Run with SCREENSHOTS=1 to retake the PNGs.
 async function shot(page: Page, name: string) {
   if (!process.env.SCREENSHOTS) return;
+  // The timeline is shot without the toasts, which take longer than the default wait to leave.
+  if (name === 'timeline') {
+    await expect(page.getByText('Call back recorded')).toHaveCount(0, { timeout: 10_000 });
+  }
   await page.waitForTimeout(400); // let the dialog's open animation finish
   for (const width of [1280, 1024]) {
     await page.setViewportSize({ width, height: 800 });
@@ -60,7 +64,6 @@ test('AC7 · call back against the real API: no answer, then answered', async ({
     // Still open, owned by the operator who called.
     await expect(box.getByText('You', { exact: true })).toBeVisible();
   }
-  await expect(page.getByText('Call back recorded')).toHaveCount(0);
   await shot(page, 'timeline');
   await expect(calls).toHaveCount(3);
   await expect(page.getByText(/took ownership/)).toHaveCount(1);
