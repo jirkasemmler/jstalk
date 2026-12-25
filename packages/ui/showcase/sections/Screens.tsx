@@ -234,7 +234,7 @@ export function ControlCenterScreen() {
         <PageHeader title="JSTalk control center" badge={<Badge variant="demo">Demo</Badge>} />
         <DemoPanel>
           <Field label="From number" required>
-            <Input type="tel" defaultValue="+48601234567" />
+            <Input type="tel" placeholder="+48601234567" />
           </Field>
           <Field label="Operator" hint="Answered calls only">
             <Select
@@ -247,7 +247,7 @@ export function ControlCenterScreen() {
             />
           </Field>
           <Field label="Duration (s)" hint="Answered calls only">
-            <Input type="number" defaultValue="45" />
+            <Input type="number" placeholder="45" />
           </Field>
           <Field label="Note" hint="Answered calls only" counter="0 / 1000">
             <Textarea size="compact" />
