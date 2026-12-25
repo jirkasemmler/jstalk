@@ -698,7 +698,11 @@ export function Domain() {
         wide
       >
         <Stack gap={4}>
-          {[{}, { submitting: true }, { error: 'The case is closed.' }].map((state, n) => (
+          {[
+            {},
+            { submitting: true, initialResult: 'answered' as const },
+            { error: 'The case is closed.' },
+          ].map((state, n) => (
             <CallBackDialog
               key={n}
               {...dialogBase}

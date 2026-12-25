@@ -120,6 +120,12 @@ test.describe('AC8 (4.5) shortened row text', () => {
   }
 });
 
+test('the submitting call back dialog spins on the pressed button only', async ({ page }) => {
+  await openShowcase(page);
+  const busy = page.locator('#callbackdialog--states button[aria-busy="true"]');
+  await expect(busy).toHaveText('Customer answered');
+});
+
 test.describe('AC11 keyboard focus', () => {
   for (const target of ['worklist', 'timeline', 'control']) {
     test(`every tab stop on ${target} shows the ring`, async ({ page }) => {
