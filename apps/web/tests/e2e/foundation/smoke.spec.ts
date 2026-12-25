@@ -5,9 +5,9 @@ test('the work list page renders for a signed-in operator', async ({ page }) => 
   await expect(page.getByRole('heading', { name: 'Work list', level: 1 })).toBeVisible();
 });
 
-test('AC16 · Swagger UI renders and lists the 13 operations', async ({ page }) => {
+test('AC16 · Swagger UI renders and lists the 15 operations', async ({ page }) => {
   await page.goto('/api/docs');
   await expect(page.getByRole('heading', { name: /JSTalk API/ })).toBeVisible();
-  await expect(page.locator('.opblock')).toHaveCount(13);
+  await expect(page.locator('.opblock')).toHaveCount(15);
   await expect(page.locator('.opblock-summary-path', { hasText: '/api/v1/calls' })).toBeVisible();
 });
