@@ -53,6 +53,12 @@ The root `package.json` overrides some dependencies of three development tools. 
 - **Prism** (`npm run mock`): `json-schema-ref-parser` is replaced by its maintained successor, and `postman-collection` by the empty stand-in in [`tools/postman-collection`](../tools/postman-collection/index.cjs), because we never read Postman files.
 - **ESLint 10**: the plugins inside `eslint-config-next` don't list it as supported yet, so the `eslint` override tells npm to accept it.
 
+## Dependency install scripts
+
+npm asks which dependencies may run their own scripts during `npm install`. `allowScripts` in the root `package.json` refuses all of them, because none is needed: `better-sqlite3`, `esbuild` and `fsevents` ship ready-made binaries, and `@scarf/scarf` only reports usage statistics. If a new dependency brings the warning back, check whether it needs its script, then run `npm install-scripts approve <package>` or `npm install-scripts deny <package>`.
+
+Change dependencies with npm 11.21 or newer. Older versions, such as npm 10 from Node 22, write some flags in `package-lock.json` differently; if `npm install` changes only that file, don't commit it.
+
 ## Working specs
 
 Task specs used during the build live in [`specs/`](specs/). They are kept for history and are not the final documentation.

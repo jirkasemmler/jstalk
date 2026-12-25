@@ -39,5 +39,11 @@
     "@esbuild-kit/esm-loader": "npm:tsx@^4.20.0",
     "eslint": "$eslint",
     "json-schema-ref-parser": "npm:@apidevtools/json-schema-ref-parser@^11.9.3"
+  },
+  "allowScripts": {
+    "@scarf/scarf": false,
+    "better-sqlite3": false,
+    "esbuild": false,
+    "fsevents": false
   }
 }
