@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, type MouseEvent, type ReactNode } from 'react';
+import { useId, useRef, type MouseEvent, type ReactNode } from 'react';
 import { cn } from '../../lib/cn';
 import { AppLink } from '../../lib/link';
 import { Button } from '../base/Button';
@@ -101,6 +101,8 @@ export function CaseRow({
     : latestVoicemail
       ? `Voicemail: “${latestVoicemail.text}”`
       : reasonText[openReason];
+  // Where the mouse went down on the text, to tell a click from a drag that selects it.
+  const pressedAt = useRef({ x: 0, y: 0 });
   // The text lies above the row's stretched link, so that hovering it opens the tooltip. A click
   // on it is passed on to that link, and a modified click opens a new tab as on the link itself.
   const openFromText = (event: MouseEvent<HTMLElement>) => {
@@ -108,6 +110,9 @@ export function CaseRow({
       window.open(href, '_blank', 'noopener');
       return;
     }
+    const { x, y } = pressedAt.current;
+    // A click from the keyboard or a script has no `detail` and no press to compare with.
+    if (event.detail > 0 && Math.hypot(event.clientX - x, event.clientY - y) > 4) return;
     event.currentTarget.closest('tr')?.querySelector<HTMLElement>('[data-row-open]')?.click();
   };
   const stretch = 'rounded-sm text-md font-semibold text-text-primary after:absolute after:inset-0';
@@ -149,11 +154,15 @@ export function CaseRow({
         </div>
       </TableCell>
       <TableCell className="min-w-0">
-        <Tooltip content={<span className="break-words">{detail}</span>}>
+        {/* Wide enough for a 1000-character message to fit above or below any row. */}
+        <Tooltip content={<span className="break-words">{detail}</span>} className="max-w-144">
           <span
             id={detailId}
             className="relative z-10 block cursor-pointer truncate text-base text-text-secondary"
             tabIndex={-1}
+            onMouseDown={(event) => {
+              pressedAt.current = { x: event.clientX, y: event.clientY };
+            }}
             onClick={openFromText}
             onAuxClick={(event) => {
               if (event.button === 1) openFromText(event);

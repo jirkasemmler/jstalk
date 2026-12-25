@@ -199,6 +199,12 @@ export const longVoicemail = {
   at: at('09:12'),
 };
 
+/** A message of the longest allowed length. */
+export const maxVoicemail = {
+  ...longVoicemail,
+  text: `${longVoicemail.text} `.repeat(6).slice(0, 1000),
+};
+
 export const allCalls: TimelineItemView[] = [
   {
     kind: 'call',
