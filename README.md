@@ -76,4 +76,4 @@ Claude, Codex, Grok and Mistral researched the problem and challenged my PRD. I 
 | [`docker`](docker/), [`deploy`](deploy/) | Containers, and the Google Cloud deployment |
 | [`.claude`](.claude/) | Roles and skills of the AI agents |
 
-API documentation: [Swagger UI](https://jstalk.jirisemmler.eu/api/docs) and [OpenAPI JSON](https://jstalk.jirisemmler.eu/api/openapi.json).
+API documentation: [Swagger UI](https://jstalk.jirisemmler.eu/api/docs) and [OpenAPI JSON](https://jstalk.jirisemmler.eu/api/openapi.json). Design system: [live showcase](https://jstalk.jirisemmler.eu/api/docs/ui).
