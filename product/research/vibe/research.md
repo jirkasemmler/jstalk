@@ -1,6 +1,6 @@
 # Zmeškané hovory: průzkum problému a konkurence
 
-*Deep research, Vibe (GLM), 19. prosince 2026. Doplněk k fázi 1 (výběr vertikály) a podklad pro fázi 2 (volba slicu).*
+*Deep research, Mistral, 19. prosince 2026. Doplněk k fázi 1 (výběr vertikály) a podklad pro fázi 2 (volba slicu).*
 *Zdroj zadání: Product Builder Assignment – December 2026 (PDF), doručeno Effie 17. 12. 2026.*
 
 ## Otázka výzkumu

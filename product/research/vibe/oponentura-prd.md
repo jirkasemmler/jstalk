@@ -1,6 +1,6 @@
 # Oponentura PRD 0.15 · From an inbound call to a resolved customer question
 
-*Vibe (GLM), 19. prosince 2026. Oponentura [PRD 0.15](../../PRD/PRD.md) na vyžádání, se zaměřením na koncepční mezery a protimluvy. Nehodnotím styl ani formulace, jen vnitřní logiku dokumentu. Odkazy typu § odkazují na kapitoly PRD.*
+*Mistral, 19. prosince 2026. Oponentura [PRD 0.15](../../PRD/PRD.md) na vyžádání, se zaměřením na koncepční mezery a protimluvy. Nehodnotím styl ani formulace, jen vnitřní logiku dokumentu. Odkazy typu § odkazují na kapitoly PRD.*
 
 ## Souhrn
 

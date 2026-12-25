@@ -1,6 +1,6 @@
 # AI usage of the build
 
-The app was built on 20 and 21 December 2026 in one Claude Code session: an orchestrator and 48 sub-agents, following section 13 of the [build task](../product/PRD/build-task.md). Jiri approved the specs and the design before any code, and step 2 before integration.
+The app was built on 20 and 21 December 2026 in one Claude Code session: an orchestrator and 48 sub-agents, following section 13 of the [build task](../product/build/build-task.md). Jiri approved the specs and the design before any code, and step 2 before integration.
 
 The session used about **405 million tokens**. Of these, 96.5% is cached context that was read again, which is billed at a much lower rate than new tokens. New tokens come to about 14.2 million: 12.6 million input and 1.6 million output.
 

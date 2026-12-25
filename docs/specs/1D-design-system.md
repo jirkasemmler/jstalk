@@ -1,6 +1,6 @@
 # 1D: Design system (`packages/ui`)
 
-Status: spec for review, revision 2 after plan review (token plan and spec, no code yet). 20 December 2026. Source of truth for scope: [build task](../../product/PRD/build-task.md) section 14, with sections 3, 5, 6, 7 for what the screens show. Data shapes follow [the contract spec](1-contract.md) (R-numbers cited below).
+Status: spec for review, revision 2 after plan review (token plan and spec, no code yet). 20 December 2026. Source of truth for scope: [build task](../../product/build/build-task.md) section 14, with sections 3, 5, 6, 7 for what the screens show. Data shapes follow [the contract spec](1-contract.md) (R-numbers cited below).
 
 ## Purpose
 
