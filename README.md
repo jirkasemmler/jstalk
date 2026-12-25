@@ -28,12 +28,12 @@ I tested CloudTalk, Aircall and Quo with real calls. Dialpad is from its public 
 | **Quo** (formerly OpenPhone) | One thread | None, shared inbox | Marked as done by hand |
 | **Dialpad** | Grouping not documented | Not documented | Marked as read; queue callbacks end with a disposition |
 
-**The gap:** grouping calls and closing them by hand already exist. JSTalk puts three other things at the centre: how long a customer has been waiting, who owns the question, and an explicit confirmation that it was answered.
+**The gap:** all of them track calls and actions. I found none that asks whether the customer got an answer.
 
 ## What I built
 
 - A missed call or voicemail puts the **customer** on the list, not the call. Repeat calls join the same case.
-- A case has **at most one owner**. The owner can log a promise, call back or hand the case over with its whole history.
+- Each waiting customer has **one owner**, who can log a promise, call back or hand the case over with its whole history.
 - A call never closes a case. **An operator does**, and can reopen it.
 - The top of the list compares what the call log says with who is really waiting.
 
