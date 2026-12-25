@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The operator app's mark on the hatched demo panel of the control center. -->
+  <clipPath id="panel"><rect x="2" y="2" width="28" height="28" rx="5"/></clipPath>
+  <rect width="32" height="32" rx="7" fill="#16202b"/>
+  <g clip-path="url(#panel)">
+    <path fill="#fff" d="M2 2h28v28H2z"/>
+    <path d="M-2 11 8 1M-2 20 8 10M-2 29 8 19M-2 38 8 28" stroke="#16202b" stroke-width="3"/>
+    <path fill="#fff" d="M6 2h24v28H6z"/>
+  </g>
+  <path d="M17.4 12H26v8.5a7.5 7.5 0 0 1-7.5 7.5h-7.1a1.4 1.4 0 0 1-1.4-1.4v-5.2a1.4 1.4 0 0 1 1.4-1.4h3.2a1.4 1.4 0 0 1 1.4 1.4V24h2.5a3.5 3.5 0 0 0 3.5-3.5V16h-4.6a1.4 1.4 0 0 1-1.4-1.4v-1.2a1.4 1.4 0 0 1 1.4-1.4z" fill="#0e5a6b"/>
+  <circle cx="24" cy="7" r="3.2" fill="#b37000"/>
+</svg>
