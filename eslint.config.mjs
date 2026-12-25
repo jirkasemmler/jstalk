@@ -14,6 +14,7 @@ const config = [
       '**/node_modules/**',
       '**/.next/**',
       '**/dist/**',
+      'apps/web/public/api/**',
       '**/coverage/**',
       '**/data/**',
       '**/playwright-report/**',

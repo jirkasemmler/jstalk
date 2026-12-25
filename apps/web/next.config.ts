@@ -10,6 +10,10 @@ loadEnvConfig(repoRoot, process.env.NODE_ENV !== 'production');
 
 const mockUrl = process.env.API_MOCK_URL?.trim().replace(/\/$/, '');
 
+// The design system showcase is static: `build:showcase` puts it in public/api/docs/ui. Its files are
+// served from there; only the bare address needs pointing at the page.
+const showcase = { source: '/api/docs/ui', destination: '/api/docs/ui/index.html' };
+
 const nextConfig: NextConfig = {
   // Next generates AGENTS.md files for agents by default; this repo's AGENTS.md is the only one.
   agentRules: false,
@@ -30,11 +34,11 @@ const nextConfig: NextConfig = {
     if (mockUrl && process.env.NODE_ENV === 'development') {
       return {
         beforeFiles: [{ source: '/api/v1/:path*', destination: `${mockUrl}/api/v1/:path*` }],
-        afterFiles: [],
+        afterFiles: [showcase],
         fallback: [],
       };
     }
-    return [];
+    return [showcase];
   },
 };
 

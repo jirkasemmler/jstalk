@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "next dev -p 3000",
-    "build": "next build",
+    "build": "npm run build:showcase && next build",
+    "build:showcase": "SHOWCASE_BASE=/api/docs/ui/ npm run showcase:build -w @jstalk/ui -- --outDir ../../../apps/web/public/api/docs/ui",
     "start": "next start -p 3000",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "next build && playwright test",
+    "test:e2e": "npm run build && playwright test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx --env-file-if-exists=../../.env src/server/db/migrate-cli.ts",
     "db:seed": "tsx --env-file-if-exists=../../.env src/server/seed/cli.ts"

@@ -7,7 +7,7 @@ A work list for the support operators of a small online store. It answers one qu
 - [Operator app](https://jstalk.jirisemmler.eu/): sign in with a demo account from [Run it locally](#run-it-locally).
 - [Control center](https://control.jstalk.jirisemmler.eu/): simulates calls to the operator app. "Call log says" counts today's calls only, so record a few to see it change.
 - [API documentation](https://jstalk.jirisemmler.eu/api/docs): Swagger UI, open without sign-in. The same API as an [OpenAPI JSON file](https://jstalk.jirisemmler.eu/api/openapi.json).
-- Design system showcase: coming soon. Locally, run `npm run showcase` and open <http://localhost:6006>.
+- [Design system showcase](https://jstalk.jirisemmler.eu/api/docs/ui): every component with live examples and props, open without sign-in. Locally, run `npm run showcase` and open <http://localhost:6006>.
 
 ## Demo video
 

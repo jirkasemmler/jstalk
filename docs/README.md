@@ -37,6 +37,11 @@ JSTalk answers one question for the support operators of a small online store: *
 - OpenAPI 3.1 specification: committed as [`openapi.json`](../openapi.json), served at `/api/openapi.json`.
 - Swagger UI: `/api/docs` in the running operator app.
 
+## Design system
+
+- Showcase of every component, with live examples and props: [`/api/docs/ui`](https://jstalk.jirisemmler.eu/api/docs/ui) in the running operator app, open without sign-in.
+- Working on it: [`packages/ui/README.md`](../packages/ui/README.md).
+
 ## Running and deployment
 
 - Running, testing and developing: [`development.md`](development.md).
