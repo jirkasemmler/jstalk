@@ -114,7 +114,7 @@ export function Base() {
       </State>
       <State
         id="textarea--states"
-        label="Textarea: empty, filled with counter, invalid"
+        label="Textarea: empty, filled with counter, invalid, compact"
         components="Textarea"
       >
         <Stack gap={3}>
@@ -126,6 +126,9 @@ export function Base() {
           </Field>
           <Field label="Disabled">
             <Textarea disabled defaultValue="Locked" />
+          </Field>
+          <Field label="Compact">
+            <Textarea size="compact" />
           </Field>
         </Stack>
       </State>
