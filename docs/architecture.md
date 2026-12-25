@@ -38,20 +38,7 @@ flowchart TB
 
 The containers can be replaced at any time; the highlighted database file cannot. This design allows one server and one `web` container, because SQLite is a local file.
 
-## Containers
-
-JSTalk runs as three containers, started by one `docker-compose.yml` on the server and on a laptop. Only `caddy` publishes ports; the other two are reachable only through it.
-
-| Container | What it does | Image | Port | Data it keeps |
-| --- | --- | --- | --- | --- |
-| `web` | Operator app (Next.js) and the REST API under `/api/v1`. On each start it migrates the database, then seeds it if it is empty. | Built from `docker/web.Dockerfile` (Node 24) | 3000, internal | SQLite database in `/data` |
-| `control-center` | Static page that simulates calls. It writes its API address and key to `config.js` on start. | Built from `docker/control-center.Dockerfile` (static files served by Caddy) | 8080, internal | None |
-| `caddy` | Routes both host names to the right container and manages the HTTPS certificates. | `caddy:2.10-alpine`, used as published | 80 and 443, public | Certificates in `/data` |
-
-- **Start order:** `caddy` waits until the health checks of the other two pass.
-- **Restarts:** all three use `restart: unless-stopped`, so they return after a crash or a server reboot.
-- **Local difference:** `docker-compose.override.yml` builds the images on the laptop and sets development secrets. The server never uses that file.
-- **Outside Docker:** the deploy agent is a system service on the server, not a container.
+The containers, their images and ports are described in the [main README](../README.md#containers).
 
 ## Where the data is
 
