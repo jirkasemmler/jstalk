@@ -85,7 +85,7 @@ The operator app is on <http://localhost>, the API docs on <http://localhost/api
 
 ## Tests
 
-Install the browser for the end-to-end tests once with `npx playwright install chromium`. Integration tests (Vitest) call the API against a real SQLite database. End-to-end tests (Playwright) run in a browser against the built app: the UI specs use route fixtures ([ADR 0012](docs/adr/0012-ui-e2e-route-fixtures.md)), and `apps/web/tests/e2e/journey/` runs the full demo journey, a repeat call and the seeded demo facts against the real API with seed data. Set `SCREENSHOTS=1` to also refresh the screenshots. CI runs all of it on every pull request.
+Install the browser for the end-to-end tests once with `npx playwright install chromium`. Integration tests (Vitest) call the API against a real SQLite database. End-to-end tests (Playwright) run in a browser against the built app: the UI specs use route fixtures ([ADR 0012](docs/adr/0012-ui-e2e-route-fixtures.md)), and `apps/web/tests/e2e/journey/` runs the demo journey (take, promise, hand over, close, reopen), a repeat call and the seeded demo facts against the real API with seed data. The later additions have their own specs: call back in [`4.3-call-back/`](apps/web/tests/e2e/4.3-call-back/), the voicemail message in [`4.5-voicemail/`](apps/web/tests/e2e/4.5-voicemail/) and the control center's [`voicemail-message.spec.ts`](apps/control-center/tests/e2e/2.3-control-center/voicemail-message.spec.ts), and an answered call by Anyone in [`answered-by-anyone.spec.ts`](apps/control-center/tests/e2e/2.3-control-center/answered-by-anyone.spec.ts). Set `SCREENSHOTS=1` to also refresh the screenshots. CI runs all of it on every pull request.
 
 ## Documentation
 

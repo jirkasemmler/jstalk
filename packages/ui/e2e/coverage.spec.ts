@@ -32,6 +32,7 @@ const expectedIds = [
   'timelineitem--calls',
   'timelineitem--events',
   'timelineitem--long',
+  'timelineitem--unbroken',
   'timelinelist--states',
   'dialogs--open',
   'closecasedialog--states',

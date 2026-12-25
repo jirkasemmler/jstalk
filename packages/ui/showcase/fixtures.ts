@@ -421,3 +421,45 @@ export const headerNav = (current?: 'worklist' | 'customers') => [
   { label: 'Work list', href: '#/screen/worklist', current: current === 'worklist' },
   { label: 'Customers', href: '#/screen/customers', current: current === 'customers' },
 ];
+
+/** A link with nothing to break at, as a customer or an operator would paste it. */
+export const unbrokenUrl = `https://shop.example/orders/${'a1b2c3d4'.repeat(24)}`;
+/** Typed on two lines: the break stays, and the link wraps. */
+export const unbrokenText = `See the photo:\n${unbrokenUrl}`;
+export const unbrokenPromise: CasePromise = { ...olaPromise, text: unbrokenText };
+/** The link in a voicemail message, a note on a call and a note event. */
+export const unbrokenTimeline: TimelineItemView[] = [
+  {
+    kind: 'call',
+    id: 'u-voicemail',
+    at: at('09:20'),
+    section: 'open_case',
+    call: {
+      direction: 'incoming',
+      type: 'voicemail',
+      durationSeconds: null,
+      operator: null,
+      note: unbrokenText,
+    },
+  },
+  {
+    kind: 'call',
+    id: 'u-answered',
+    at: at('09:15'),
+    section: 'open_case',
+    call: {
+      direction: 'incoming',
+      type: 'answered',
+      durationSeconds: 240,
+      operator: tomas,
+      note: unbrokenUrl,
+    },
+  },
+  {
+    kind: 'event',
+    id: 'u-note',
+    at: at('09:10'),
+    section: 'open_case',
+    event: { type: 'note', operator: eva, targetOperator: null, text: unbrokenText },
+  },
+];

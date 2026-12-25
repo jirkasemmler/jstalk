@@ -4,7 +4,7 @@ JSTalk answers one question for the support operators of a small online store: *
 
 ## How the apps fit together
 
-- **`apps/web`**: the operator app (Next.js). Operators sign in, see the work list of waiting customers, open a customer timeline and act on the open case. It also serves the REST API under `/api/v1`, which holds all the behaviour. The request proxy only checks that a session cookie exists; the page layouts validate the session on the server, and every API endpoint checks access itself. Screens reload their data on open, after each action and when the window regains focus, with no polling.
+- **`apps/web`**: the operator app (Next.js). Operators sign in, see the work list of waiting customers, find anyone on the Customers page, open a customer timeline and act on the open case, including a simulated call back. It also serves the REST API under `/api/v1`, which holds all the behaviour. The request proxy only checks that a session cookie exists; the page layouts validate the session on the server, and every API endpoint checks access itself. Screens reload their data on open, after each action and when the window regains focus, with no polling.
 - **`apps/control-center`**: a separate demo app that plays the phone system. It records calls through `POST /api/v1/calls` with an API key, like a real call log feed would.
 - **`packages/contract`**: the API contract as Zod schemas, shared by both apps. The OpenAPI document is generated from it.
 - **`packages/ui`**: the design system both apps are built from.

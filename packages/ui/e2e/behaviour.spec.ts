@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openScreen, openShowcase } from './helpers';
-import { longVoicemail, maxVoicemail } from '../showcase/fixtures';
+import { longVoicemail, maxVoicemail, unbrokenText, unbrokenUrl } from '../showcase/fixtures';
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -261,5 +261,42 @@ test.describe('AC18 fonts', () => {
     expect(atkinsonExt.length).toBeGreaterThan(0);
     expect(origins.size).toBeGreaterThan(0);
     expect([...origins]).toEqual([new URL(page.url()).origin]);
+  });
+});
+
+test.describe('long unbroken text at 1024', () => {
+  test.use({ viewport: { width: 1024, height: 768 } });
+
+  test('timeline and case box show it in full and keep line breaks', async ({ page }) => {
+    await openShowcase(page);
+    const state = page.locator('#timelineitem--unbroken');
+    const texts = state.locator('li span, section p').filter({ hasText: unbrokenUrl });
+    // A voicemail, a call note, a note event, a promise and a closing outcome.
+    await expect(texts).toHaveCount(5);
+    for (const text of await texts.all()) {
+      // The frames hide what overflows, so compare the drawn text with the frame itself.
+      const measured = await text.evaluate((el) => {
+        const frame = el.closest('li, section')!.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        return {
+          cutOff: [...range.getClientRects()].filter((r) => r.right > frame.right + 0.5).length,
+          shown: (el as HTMLElement).innerText,
+        };
+      });
+      expect(measured.cutOff, measured.shown.slice(0, 40)).toBe(0);
+      if (measured.shown.includes('See the photo:')) {
+        expect(measured.shown).toContain(unbrokenText);
+      }
+    }
+  });
+
+  test('a dialog wraps it too', async ({ page }) => {
+    await openShowcase(page);
+    await page.getByRole('button', { name: 'Open promise dialog' }).click();
+    const field = page.getByRole('dialog').getByRole('textbox');
+    await field.fill(unbrokenText);
+    await expect(field).toHaveValue(unbrokenText);
+    expect(await field.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
   });
 });

@@ -111,7 +111,7 @@ function OpenBox(p: Extract<CaseBoxProps, { state: 'open' }> & Common) {
       </div>
       <div className="flex flex-col gap-4 px-5 py-4">
         {p.latestPromise ? (
-          <p className="max-w-prose text-base text-text-primary">
+          <p className="max-w-prose whitespace-pre-line wrap-break-word text-base text-text-primary">
             <span className="font-semibold">{p.latestPromise.operator.name} promised:</span>{' '}
             {p.latestPromise.text}
           </p>
@@ -161,7 +161,7 @@ function NoneBox(p: Extract<CaseBoxProps, { state: 'none' }> & Common) {
     >
       <p className="text-md font-semibold text-text-primary">No open case</p>
       {p.lastClosed ? (
-        <p className="max-w-prose text-base text-text-secondary">
+        <p className="max-w-prose whitespace-pre-line wrap-break-word text-base text-text-secondary">
           Last case closed {formatWhen(p.lastClosed.closedAt, ctx, p.now)}
           {p.lastClosed.closedBy ? ` by ${p.lastClosed.closedBy.name}` : ''}
           {p.lastClosed.outcome ? `. Outcome: ${p.lastClosed.outcome}` : '.'}
