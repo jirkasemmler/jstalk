@@ -2,7 +2,7 @@
 
 Live progress of the build. Only the orchestrator edits this file, right after each event, in its main checkout, so you can watch it change. It's committed at each checkpoint. Legend per task: **spec** written · **spec ok** reviewed · **code** pull request open · **review ok** · **merged**.
 
-Status: next version (step 4), 4.0 and 4.4 starting · Last update: 23:50
+Status: next version (step 4), 4.0 and 4.4 merged, 4.1 to 4.3 in progress · Last update: 10:53
 
 ## Before code
 
@@ -48,7 +48,7 @@ Status: next version (step 4), 4.0 and 4.4 starting · Last update: 23:50
 - [x] ADRs checked against the code
 - [x] `docs/README.md` complete
 - [x] "Done when" list checked
-- [ ] **Checkpoint 3: Jiri accepted the build**
+- [x] **Checkpoint 3: Jiri accepted the build**
 
 ## Step 4 · Next version
 
@@ -56,11 +56,11 @@ Scope: [build task section 15](build-task.md#15-next-version). Jiri gave the go 
 
 | Task | spec | spec ok | code | review ok | merged |
 | --- | --- | --- | --- | --- | --- |
-| 4.0 Contract and migration | [x] | [x] | [ ] | [ ] | [ ] |
+| 4.0 Contract and migration | [x] | [x] | [x] | [x] | [x] |
 | 4.1 Customers overview | [x] | [x] | [ ] | [ ] | [ ] |
 | 4.2 Answered by anyone | [x] | [x] | [ ] | [ ] | [ ] |
 | 4.3 Call back | [x] | [x] | [ ] | [ ] | [ ] |
-| 4.4 Waiting time column | [x] | [x] | [ ] | [ ] | [ ] |
+| 4.4 Waiting time column | [x] | [x] | [x] | [x] | [x] |
 | 4.5 Voicemail message | [x] | [x] | [ ] | [ ] | [ ] |
 
 - [ ] "Done when" list of section 15 checked
@@ -69,6 +69,13 @@ Scope: [build task section 15](build-task.md#15-next-version). Jiri gave the go 
 
 Newest first, one line per event: time, task, what happened, link.
 
+- 10:53 (25 Dec) · 4.0 · PR #37 approved (migration checked on 20,000 calls, no data lost), CI green, merged; 4.1, 4.2 and 4.3 dispatched in parallel. Before a hosted deploy: back up the database first
+- 10:50 (25 Dec) · 4.0 · CI on PR #37 failed once in Docker images: Caddy could not bind its port on the runner (known flake, app containers were healthy); failed job rerun
+- 10:50 (25 Dec) · checkpoint 3 · Jiri accepted the build (Done when 13 of 13), as reported by the session that ran steps 1 to 3
+- 10:46 (25 Dec) · 4.0 · PR [#37](https://github.com/jirkasemmler/jstalk/pull/37) opened; reviewer dispatched
+- 10:44 (25 Dec) · 4.0 · stalled since 22 Dec 00:00: the implementer ended its turn while its browser suites ran in the background, and the orchestrator did not follow up; implementer resumed
+- 00:09 (22 Dec) · 4.4 · PR [#36](https://github.com/jirkasemmler/jstalk/pull/36) approved and merged. Follow-ups: row tooltip never opens on hover (added to 4.5); journey/1-seeded-demo fails when midnight falls between seeding and the test (on main too)
+- 23:55 (21 Dec) · 4.0, 4.4 · PR #35 (scope and specs) merged; implementer (4.0) and designer (4.4) dispatched in their own worktrees
 - 23:50 (21 Dec) · step 4 · specs approved after two rounds (PR [#35](https://github.com/jirkasemmler/jstalk/pull/35)); next: 4.0 and 4.4 in parallel
 - 23:41 (21 Dec) · step 4 · feedback merged (PR [#34](https://github.com/jirkasemmler/jstalk/pull/34)); build task section 15 and six specs written by the orchestrator; reviewer dispatched
 - 11:05 · checkpoint 3 · reached, waiting for Jiri to accept the build
