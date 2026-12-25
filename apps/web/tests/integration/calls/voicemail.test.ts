@@ -26,7 +26,12 @@ describe('voicemail with a message', () => {
     const long = `Where is my order? ${'x'.repeat(981)}`;
     expect(long).toHaveLength(1000);
 
-    const first = await post({ type: 'voicemail', from, note: `  ${long}  ` });
+    const first = await post({
+      type: 'voicemail',
+      from,
+      note: `  ${long}  `,
+      startedAt: '2026-12-21T07:00:00.000Z',
+    });
     expect(first.status).toBe(201);
     const opened = await first.json();
     expect(opened.caseEffect).toBe('opened');
@@ -34,7 +39,14 @@ describe('voicemail with a message', () => {
     const [row] = db.select().from(calls).where(eq(calls.id, opened.call.id)).all();
     expect(row!.note).toBe(long);
 
-    const joined = await (await post({ type: 'voicemail', from, note: 'Second message' })).json();
+    const joined = await (
+      await post({
+        type: 'voicemail',
+        from,
+        note: 'Second message',
+        startedAt: '2026-12-21T08:00:00.000Z',
+      })
+    ).json();
     expect(joined).toMatchObject({ caseEffect: 'joined', caseId: opened.caseId });
 
     const { items } = await timelineOf(opened.customer.id);

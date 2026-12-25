@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openScreen, openShowcase } from './helpers';
+import { longVoicemail } from '../showcase/fixtures';
 
 test.use({ viewport: { width: 1280, height: 800 } });
 
@@ -124,6 +125,18 @@ test('the submitting call back dialog spins on the pressed button only', async (
   await openShowcase(page);
   const busy = page.locator('#callbackdialog--states button[aria-busy="true"]');
   await expect(busy).toHaveText('Customer answered');
+});
+
+test('AC7 (4.5) the showcase has the long row and the voicemail with a message', async ({
+  page,
+}) => {
+  await openShowcase(page);
+  await expect(
+    page.locator('#caserow--states').getByText(`Voicemail: “${longVoicemail.text}”`),
+  ).toBeVisible();
+  await expect(
+    page.locator('#timelineitem--calls').getByText(`“${longVoicemail.text}”`),
+  ).toBeVisible();
 });
 
 test.describe('AC11 keyboard focus', () => {

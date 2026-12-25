@@ -27,11 +27,11 @@ for (const width of [1280, 1024]) {
     // Loading the operators leaves focus on the select. A fresh page has none.
     await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await page.mouse.move(width - 10, 10);
-    await page.screenshot({ path: `${dir}/empty-${width}.png` });
+    await page.screenshot({ fullPage: true, path: `${dir}/empty-${width}.png` });
 
     await callButton(page, 'Answered call').click();
     await page.mouse.move(width - 10, 10);
-    await page.screenshot({ path: `${dir}/errors-${width}.png` });
+    await page.screenshot({ fullPage: true, path: `${dir}/errors-${width}.png` });
 
     await fromField(page).fill('+48601234567');
     await chooseOperator(page, 'Eva Nováková');
@@ -41,7 +41,7 @@ for (const width of [1280, 1024]) {
     await expect(page.getByText('Answered call from +48601234567 recorded.')).toBeVisible();
     await page.mouse.move(width - 10, 10);
     await page.waitForTimeout(800);
-    await page.screenshot({ path: `${dir}/recorded-${width}.png` });
+    await page.screenshot({ fullPage: true, path: `${dir}/recorded-${width}.png` });
 
     await page.unroute('**/api/v1/calls');
     await page.route('**/api/v1/calls', (route) =>
@@ -51,6 +51,6 @@ for (const width of [1280, 1024]) {
     await expect(page.getByRole('alert').first()).toBeVisible();
     await page.mouse.move(width - 10, 10);
     await page.waitForTimeout(300);
-    await page.screenshot({ path: `${dir}/api-key-${width}.png` });
+    await page.screenshot({ fullPage: true, path: `${dir}/api-key-${width}.png` });
   });
 }
