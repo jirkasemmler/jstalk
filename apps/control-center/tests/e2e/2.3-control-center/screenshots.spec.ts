@@ -24,6 +24,8 @@ for (const width of [1280, 1024]) {
     const dir = 'tests/e2e/2.3-control-center/screenshots';
     await page.goto('/');
     await expectOperatorsLoaded(page);
+    // Loading the operators leaves focus on the select. A fresh page has none.
+    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await page.mouse.move(width - 10, 10);
     await page.screenshot({ path: `${dir}/empty-${width}.png` });
 
