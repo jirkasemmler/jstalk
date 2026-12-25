@@ -7,6 +7,7 @@ export type DialogState =
   | { kind: 'none' }
   | { kind: 'promise' }
   | { kind: 'note'; caseId: string }
+  | { kind: 'callBack'; caseId: string }
   | { kind: 'close'; caseId: string }
   | { kind: 'handover'; caseId: string; ownerId: string | null; operators: OperatorRef[] };
 

@@ -96,7 +96,13 @@ export const olaTimeline: TimelineItemView[] = [
     id: 'k1',
     at: at('09:48'),
     section: 'earlier',
-    call: { type: 'answered', durationSeconds: 180, operator: tomas, note: null },
+    call: {
+      direction: 'incoming',
+      type: 'answered',
+      durationSeconds: 180,
+      operator: tomas,
+      note: null,
+    },
   },
 ];
 
@@ -106,7 +112,13 @@ export const petrTimeline: TimelineItemView[] = [
     id: 'p3',
     at: at('09:40'),
     section: 'open_case',
-    call: { type: 'answered', durationSeconds: 18, operator: eva, note: 'call me in 15 min' },
+    call: {
+      direction: 'incoming',
+      type: 'answered',
+      durationSeconds: 18,
+      operator: eva,
+      note: 'call me in 15 min',
+    },
   },
   {
     kind: 'event',
@@ -120,7 +132,13 @@ export const petrTimeline: TimelineItemView[] = [
     id: 'p1',
     at: at('09:20'),
     section: 'open_case',
-    call: { type: 'missed', durationSeconds: null, operator: null, note: null },
+    call: {
+      direction: 'incoming',
+      type: 'missed',
+      durationSeconds: null,
+      operator: null,
+      note: null,
+    },
   },
   {
     kind: 'event',
@@ -135,6 +153,7 @@ export const petrTimeline: TimelineItemView[] = [
     at: '2026-12-03T11:02:00+01:00',
     section: 'earlier',
     call: {
+      direction: 'incoming',
       type: 'answered',
       durationSeconds: 120,
       operator: tomas,
@@ -181,21 +200,78 @@ export const allCalls: TimelineItemView[] = [
     id: 'c-ans',
     at: at('09:40'),
     section: 'open_case',
-    call: { type: 'answered', durationSeconds: 18, operator: eva, note: 'call me in 15 min' },
+    call: {
+      direction: 'incoming',
+      type: 'answered',
+      durationSeconds: 18,
+      operator: eva,
+      note: 'call me in 15 min',
+    },
   },
   {
     kind: 'call',
     id: 'c-mis',
     at: at('09:30'),
     section: 'open_case',
-    call: { type: 'missed', durationSeconds: null, operator: null, note: null },
+    call: {
+      direction: 'incoming',
+      type: 'missed',
+      durationSeconds: null,
+      operator: null,
+      note: null,
+    },
   },
   {
     kind: 'call',
     id: 'c-voi',
     at: at('09:12'),
     section: 'open_case',
-    call: { type: 'voicemail', durationSeconds: null, operator: null, note: null },
+    call: {
+      direction: 'incoming',
+      type: 'voicemail',
+      durationSeconds: null,
+      operator: null,
+      note: null,
+    },
+  },
+  {
+    kind: 'call',
+    id: 'c-any',
+    at: at('09:08'),
+    section: 'open_case',
+    call: {
+      direction: 'incoming',
+      type: 'answered',
+      durationSeconds: 95,
+      operator: null,
+      note: null,
+    },
+  },
+  {
+    kind: 'call',
+    id: 'c-back',
+    at: at('09:05'),
+    section: 'open_case',
+    call: {
+      direction: 'outgoing',
+      type: 'answered',
+      durationSeconds: null,
+      operator: eva,
+      note: 'sent her the price',
+    },
+  },
+  {
+    kind: 'call',
+    id: 'c-noans',
+    at: at('09:01'),
+    section: 'open_case',
+    call: {
+      direction: 'outgoing',
+      type: 'no_answer',
+      durationSeconds: null,
+      operator: tomas,
+      note: null,
+    },
   },
 ];
 
@@ -206,6 +282,7 @@ export const noneAllowed = {
   addNote: false,
   logPromise: false,
   reopen: false,
+  callBack: false,
 };
 export const unownedAllowed = {
   ...noneAllowed,
@@ -213,6 +290,7 @@ export const unownedAllowed = {
   close: true,
   addNote: true,
   logPromise: true,
+  callBack: true,
 };
 export const ownedAllowed = {
   ...noneAllowed,
@@ -220,6 +298,7 @@ export const ownedAllowed = {
   close: true,
   addNote: true,
   logPromise: true,
+  callBack: true,
 };
 
 /** Petr's case, closed on 19 Dec at 15:10 by Tomáš: no open case, every item is earlier. */
@@ -243,6 +322,7 @@ export const petrClosedTimeline: TimelineItemView[] = [
     at: d19('15:00'),
     section: 'earlier',
     call: {
+      direction: 'incoming',
       type: 'answered',
       durationSeconds: 120,
       operator: tomas,
@@ -261,7 +341,13 @@ export const petrClosedTimeline: TimelineItemView[] = [
     id: 'pc2',
     at: d19('14:40'),
     section: 'earlier',
-    call: { type: 'missed', durationSeconds: null, operator: null, note: null },
+    call: {
+      direction: 'incoming',
+      type: 'missed',
+      durationSeconds: null,
+      operator: null,
+      note: null,
+    },
   },
   {
     kind: 'event',
@@ -288,6 +374,12 @@ export const longTexts: TimelineItemView[] = [
     id: 'long-call',
     at: at('09:10'),
     section: 'open_case',
-    call: { type: 'answered', durationSeconds: 240, operator: tomas, note: longText },
+    call: {
+      direction: 'incoming',
+      type: 'answered',
+      durationSeconds: 240,
+      operator: tomas,
+      note: longText,
+    },
   },
 ];

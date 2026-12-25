@@ -13,6 +13,7 @@ const ENDPOINTS: Array<[method: string, path: string, feed: boolean]> = [
   ['POST', '/api/v1/cases/case_1/take', false],
   ['POST', '/api/v1/cases/case_1/promises', false],
   ['POST', '/api/v1/cases/case_1/notes', false],
+  ['POST', '/api/v1/cases/case_1/call-backs', false],
   ['POST', '/api/v1/cases/case_1/handover', false],
   ['POST', '/api/v1/cases/case_1/close', false],
   ['POST', '/api/v1/cases/case_1/reopen', false],
@@ -28,8 +29,8 @@ beforeAll(async () => {
 });
 
 describe('authentication of /api/v1', () => {
-  it('lists all 13 endpoints', () => {
-    expect(ENDPOINTS).toHaveLength(13);
+  it('lists all 14 endpoints', () => {
+    expect(ENDPOINTS).toHaveLength(14);
   });
 
   it.each(ENDPOINTS)('AC6 · %s %s answers 401 without credentials', async (method, path) => {

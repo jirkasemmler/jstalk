@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { CloseCaseDialog, HandoverDialog, NoteDialog, PromiseDialog } from '../src';
+import { CallBackDialog, CloseCaseDialog, HandoverDialog, NoteDialog, PromiseDialog } from '../src';
 import { eva, operators, tomas } from '../showcase/fixtures';
 
 const common = { open: true, onOpenChange: vi.fn(), customerLabel: 'Anna Kowalska' };
@@ -117,5 +117,33 @@ describe('AC8 dialogs', () => {
       <NoteDialog {...common} maxLength={10} onConfirm={vi.fn()} error="The case is closed." />,
     );
     expect(screen.getByText('The case is closed.')).toBeInTheDocument();
+  });
+});
+
+describe('CallBackDialog (spec 4.3)', () => {
+  const make = (onConfirm: (result: string, note?: string) => void) => (
+    <CallBackDialog {...common} phoneNumber="+48601234567" maxLength={1000} onConfirm={onConfirm} />
+  );
+
+  it('says who is called and that the call is simulated', () => {
+    render(make(vi.fn()));
+    expect(
+      screen.getByRole('dialog', { name: 'Call back Anna Kowalska' }),
+    ).toHaveAccessibleDescription('Calling +48601234567. The call is simulated: no phone rings.');
+  });
+
+  it.each([
+    ['No answer', 'no_answer'],
+    ['Customer answered', 'answered'],
+  ])('%s reports %s with the trimmed note, or none', async (button, result) => {
+    const onConfirm = vi.fn();
+    render(make(onConfirm));
+    await userEvent.click(screen.getByRole('button', { name: button }));
+    await userEvent.type(screen.getByRole('textbox'), '  later  ');
+    await userEvent.click(screen.getByRole('button', { name: button }));
+    expect(onConfirm.mock.calls).toEqual([
+      [result, undefined],
+      [result, 'later'],
+    ]);
   });
 });

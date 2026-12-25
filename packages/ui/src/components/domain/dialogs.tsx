@@ -29,6 +29,7 @@ function Shell({
   confirmLabel,
   confirmDisabled,
   onSubmit,
+  actions,
   children,
   open,
   onOpenChange,
@@ -38,11 +39,22 @@ function Shell({
 }: Omit<ShellProps, 'customerLabel'> & {
   title: string;
   description: string;
-  confirmLabel: string;
-  confirmDisabled: boolean;
-  onSubmit: () => void;
   children: ReactNode;
-}) {
+} & (
+    | {
+        confirmLabel: string;
+        confirmDisabled: boolean;
+        onSubmit: () => void;
+        actions?: never;
+      }
+    | {
+        /** Own buttons next to Cancel, for a dialog with more than one outcome. */
+        actions: ReactNode;
+        confirmLabel?: never;
+        confirmDisabled?: never;
+        onSubmit?: never;
+      }
+  )) {
   // The button that opened the dialog gets focus back when it closes.
   const [opener] = useState(() =>
     typeof document === 'undefined' ? null : (document.activeElement as HTMLElement | null),
@@ -58,7 +70,7 @@ function Shell({
         <form
           onSubmit={(e: FormEvent) => {
             e.preventDefault();
-            if (!confirmDisabled && !submitting) onSubmit();
+            if (!confirmDisabled && !submitting) onSubmit?.();
           }}
           className="flex flex-col gap-4"
         >
@@ -66,9 +78,11 @@ function Shell({
           {error ? <Alert title="Could not save">{error}</Alert> : null}
           <DialogFooter>
             {inline ? cancel : <DialogClose asChild>{cancel}</DialogClose>}
-            <Button type="submit" loading={submitting} disabled={confirmDisabled}>
-              {confirmLabel}
-            </Button>
+            {actions ?? (
+              <Button type="submit" loading={submitting} disabled={confirmDisabled}>
+                {confirmLabel}
+              </Button>
+            )}
           </DialogFooter>
         </form>
       </DialogContent>
@@ -276,6 +290,76 @@ export function HandoverDialog(
       ownerId={props.ownerId}
       viewerId={props.viewerId}
       initialOperatorId={props.initialOperatorId}
+      onConfirm={props.onConfirm}
+    />,
+  );
+}
+
+type CallBackResult = 'answered' | 'no_answer';
+type CallBackConfirm = (result: CallBackResult, note?: string) => void;
+
+function CallBackBody({
+  props,
+  phoneNumber,
+  maxLength,
+  onConfirm,
+}: {
+  props: ShellProps;
+  phoneNumber: string;
+  maxLength: number;
+  onConfirm: CallBackConfirm;
+}) {
+  const [text, setText] = useState('');
+  // Only the pressed button shows the spinner.
+  const [picked, setPicked] = useState<CallBackResult>();
+  const outcome = (result: CallBackResult, label: string, variant: 'primary' | 'secondary') => (
+    <Button
+      variant={variant}
+      loading={props.submitting && picked === result}
+      disabled={props.submitting}
+      onClick={() => {
+        setPicked(result);
+        onConfirm(result, text.trim() || undefined);
+      }}
+    >
+      {label}
+    </Button>
+  );
+  return (
+    <Shell
+      {...props}
+      title={`Call back ${props.customerLabel}`}
+      description={`Calling ${phoneNumber}. The call is simulated: no phone rings.`}
+      actions={
+        <>
+          {outcome('no_answer', 'No answer', 'secondary')}
+          {outcome('answered', 'Customer answered', 'primary')}
+        </>
+      }
+    >
+      <Field label="Note (optional)" counter={`${text.length} / ${maxLength}`}>
+        <Textarea
+          value={text}
+          maxLength={maxLength}
+          onChange={(e) => setText(e.target.value)}
+          disabled={props.submitting}
+          autoFocus
+        />
+      </Field>
+    </Shell>
+  );
+}
+
+export function CallBackDialog(
+  props: ShellProps & { phoneNumber: string; maxLength: number; onConfirm: CallBackConfirm },
+) {
+  if (!props.open && !props.inline) return null;
+  return renderIfOpen(
+    props,
+    <CallBackBody
+      props={props}
+      phoneNumber={props.phoneNumber}
+      maxLength={props.maxLength}
       onConfirm={props.onConfirm}
     />,
   );

@@ -1,9 +1,10 @@
 import { and, eq, isNull } from 'drizzle-orm';
-import type { CaseResponse } from '@jstalk/contract';
+import type { CallBackRequest, CaseResponse } from '@jstalk/contract';
 import { appendCaseEvent, findOpenCase, isOpenCaseConflict, openCase } from '@/server/case-core';
 import type { Db } from '@/server/db/client';
-import { cases, customers, user, type CaseRow } from '@/server/db/schema';
-import { writeTransaction, type Tx } from '@/server/db/sequence';
+import { newId } from '@/server/db/ids';
+import { calls, cases, customers, user, type CaseRow } from '@/server/db/schema';
+import { nextSeq, writeTransaction, type Tx } from '@/server/db/sequence';
 import { ApiError } from '@/server/http/errors';
 import { findLastClosedCase, loadCaseDetail } from '@/server/queries/case-detail';
 
@@ -43,6 +44,13 @@ function claim(tx: Tx, caseId: string, operatorId: string): boolean {
     .returning({ id: cases.id })
     .all();
   return updated.length === 1;
+}
+
+/** An operator who promises or calls back on an unowned case becomes its owner first (R9). */
+function takeIfUnowned(tx: Tx, row: CaseRow, operatorId: string, now: number) {
+  if (row.ownerId === null && claim(tx, row.id, operatorId)) {
+    appendCaseEvent(tx, { caseId: row.id, type: 'taken', operatorId, createdAt: now });
+  }
 }
 
 /** R8 · Promise for a customer with no open case: opens a case owned by the operator. */
@@ -106,14 +114,7 @@ export function logCasePromise(
 ): CaseResponse {
   return writeTransaction(db, (tx) => {
     const row = loadOpenCase(tx, caseId);
-    if (row.ownerId === null && claim(tx, row.id, operator.id)) {
-      appendCaseEvent(tx, {
-        caseId: row.id,
-        type: 'taken',
-        operatorId: operator.id,
-        createdAt: now,
-      });
-    }
+    takeIfUnowned(tx, row, operator.id, now);
     appendCaseEvent(tx, {
       caseId: row.id,
       type: 'promise',
@@ -121,6 +122,38 @@ export function logCasePromise(
       text,
       createdAt: now,
     });
+    return respond(tx, row.id);
+  });
+}
+
+/**
+ * Spec 4.3 · A simulated call to the waiting customer. It writes one outgoing call and never opens
+ * or closes a case. The `seq` is taken after the `taken` event, so the call shows above it.
+ */
+export function recordCallBack(
+  db: Db,
+  operator: ActingOperator,
+  caseId: string,
+  { result, note }: CallBackRequest,
+  now: number,
+): CaseResponse {
+  return writeTransaction(db, (tx) => {
+    const row = loadOpenCase(tx, caseId);
+    takeIfUnowned(tx, row, operator.id, now);
+    tx.insert(calls)
+      .values({
+        id: newId('call'),
+        seq: nextSeq(tx),
+        customerId: row.customerId,
+        direction: 'outgoing',
+        type: result,
+        startedAt: now,
+        operatorId: operator.id,
+        note: note ?? null,
+        caseId: row.id,
+        createdAt: now,
+      })
+      .run();
     return respond(tx, row.id);
   });
 }

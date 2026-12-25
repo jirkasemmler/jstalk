@@ -1,6 +1,6 @@
 # 0014 · The API says which case actions are allowed, and any operator may act
 
-Status: accepted · Date: 2026-12-21
+Status: accepted · Date: 2026-12-21 · Call back added 2026-12-25
 
 ## Context
 
@@ -8,9 +8,10 @@ The case box and the work list show buttons for Take, Hand over, Close, Add note
 
 ## Decision
 
-- Every case the API returns carries `allowedActions` (`take`, `handOver`, `close`, `addNote`, `logPromise`, `reopen`), computed by one helper, `computeAllowedActions` in `apps/web/src/server/queries/case-detail.ts`. The customer response also carries `canLogPromise` and `canReopen`, for the state with no open case. Screens show a button exactly when its flag is true. The one thing the UI works out itself is greying the current owner and the signed-in operator in the handover picker.
-- **Any signed-in operator may act on any open case**, not only its owner: close, add a note and log a promise. Take needs a case nobody owns. Hand over needs a case that has an owner, and the target can be neither that owner nor the operator doing it.
+- Every case the API returns carries `allowedActions` (`take`, `handOver`, `close`, `addNote`, `logPromise`, `reopen`, `callBack`), computed by one helper, `computeAllowedActions` in `apps/web/src/server/queries/case-detail.ts`. The customer response also carries `canLogPromise` and `canReopen`, for the state with no open case. Screens show a button exactly when its flag is true. The one thing the UI works out itself is greying the current owner and the signed-in operator in the handover picker.
+- **Any signed-in operator may act on any open case**, not only its owner: close, add a note, log a promise and call back. Take needs a case nobody owns. Hand over needs a case that has an owner, and the target can be neither that owner nor the operator doing it.
 - **A promise logged on an open case nobody owns makes that operator the owner**, with a `taken` event before the `promise` event. The operator who promised something owes the answer, so the customer stays on their list (PRD user story 3).
+- **A call back takes an unowned case the same way** ([spec 4.3](../specs/4.3-call-back.md)), with a `taken` event before the call. Otherwise the customer stays under "Nobody owns" and two colleagues may call them. A call back never opens or closes a case.
 
 ## Alternatives considered
 

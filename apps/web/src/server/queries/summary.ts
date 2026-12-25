@@ -14,12 +14,13 @@ export function loadSummary(db: Db, now: number, timeZone: string): SummaryRespo
       COALESCE(SUM(CASE WHEN m.type <> 'answered' AND EXISTS (
         SELECT 1 FROM calls a
         WHERE a.customer_id = m.customer_id
+          AND a.direction = 'incoming'
           AND a.type = 'answered'
           AND a.started_at > m.started_at
           AND a.started_at <= ${now}
       ) THEN 1 ELSE 0 END), 0) AS resolved
     FROM calls m
-    WHERE m.started_at >= ${start} AND m.started_at <= ${now}
+    WHERE m.direction = 'incoming' AND m.started_at >= ${start} AND m.started_at <= ${now}
   `);
 
   const reality = db.get<{ waiting: number; unowned: number }>(sql`
