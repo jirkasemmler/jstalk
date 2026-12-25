@@ -26,6 +26,18 @@ async function open(page: Page) {
   return requests;
 }
 
+test('the call buttons are on screen in a 1024x768 window, without scrolling', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await stubOperators(page);
+  await page.goto('/');
+  await expectOperatorsLoaded(page);
+
+  for (const name of ['Missed call', 'Answered call', 'Voicemail'] as const) {
+    await expect(callButton(page, name)).toBeInViewport({ ratio: 1 });
+  }
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test('4.5 AC5 only Voicemail sends the message, trimmed, and clears it', async ({ page }) => {
   const requests = await open(page);
   await expect(page.getByText('Voicemail only')).toBeVisible();

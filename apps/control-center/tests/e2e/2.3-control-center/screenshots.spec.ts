@@ -14,7 +14,7 @@ test.skip(!process.env.SHOTS, 'screenshots are written on demand');
 
 for (const width of [1280, 1024]) {
   test(`screenshots at ${width}`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 });
+    await page.setViewportSize({ width, height: width === 1024 ? 768 : 800 });
     await page.route('**/api/v1/operators', (route) =>
       route.fulfill({ json: { operators: OPERATORS } }),
     );
@@ -24,8 +24,12 @@ for (const width of [1280, 1024]) {
     const dir = 'tests/e2e/2.3-control-center/screenshots';
     await page.goto('/');
     await expectOperatorsLoaded(page);
-    // Loading the operators leaves focus on the select. A fresh page has none.
-    await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    // Loading the operators leaves focus on the select. A fresh page has none. The focus comes
+    // back a moment after the list closes, so wait for it before removing it.
+    const operator = page.getByRole('combobox', { name: 'Operator' });
+    await expect(operator).toBeFocused();
+    await operator.blur();
+    await expect(operator).not.toBeFocused();
     await page.mouse.move(width - 10, 10);
     await page.screenshot({ fullPage: true, path: `${dir}/empty-${width}.png` });
 

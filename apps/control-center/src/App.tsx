@@ -35,6 +35,8 @@ const FROM_ERROR = 'Enter a number with 6 to 15 digits, optionally starting with
 const ANSWERED_ONLY = 'Answered calls only';
 /** The select rejects an empty value, so "Anyone" needs its own. It is never sent. */
 const ANYONE = '__anyone__';
+/** Keeps the call buttons on screen in a 1024x768 window. Both can still be dragged taller. */
+const SHORT_TEXTAREA = 'h-14 min-h-14';
 
 export function App() {
   const config = useMemo(() => loadConfig(), []);
@@ -219,6 +221,7 @@ export function App() {
             counter={`${note.length} / ${TEXT_LIMITS.callNote}`}
           >
             <Textarea
+              className={SHORT_TEXTAREA}
               maxLength={TEXT_LIMITS.callNote}
               value={note}
               onChange={(e) => setNote(e.target.value)}
@@ -231,6 +234,7 @@ export function App() {
             counter={`${voicemail.length} / ${TEXT_LIMITS.callNote}`}
           >
             <Textarea
+              className={SHORT_TEXTAREA}
               maxLength={TEXT_LIMITS.callNote}
               value={voicemail}
               onChange={(e) => setVoicemail(e.target.value)}
