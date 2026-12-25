@@ -13,6 +13,15 @@ const callLabel: Record<CallType, string> = {
   answered: 'Answered',
   missed: 'Missed',
   voicemail: 'Voicemail',
+  no_answer: 'No answer',
+};
+
+/** The badge and icon of each call type; `no_answer` borrows the missed one. */
+const callTone: Record<CallType, 'answered' | 'missed' | 'voicemail'> = {
+  answered: 'answered',
+  missed: 'missed',
+  voicemail: 'voicemail',
+  no_answer: 'missed',
 };
 
 export function eventSentence(item: Extract<TimelineItemView, { kind: 'event' }>['event']): string {
@@ -59,7 +68,7 @@ export function TimelineItem({
       </time>
       {item.kind === 'call' ? (
         <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-1">
-          <Badge variant={item.call.type} icon={item.call.type}>
+          <Badge variant={callTone[item.call.type]} icon={callTone[item.call.type]}>
             {callLabel[item.call.type]}
           </Badge>
           {item.call.type === 'answered' ? (

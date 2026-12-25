@@ -23,7 +23,7 @@ describe('openapi.json', () => {
         ([method, op]) => ({ method, path, op }),
       ),
     );
-    expect(operations).toHaveLength(13);
+    expect(operations).toHaveLength(15);
     for (const { op, path } of operations) {
       const feed = path === '/api/v1/calls' || path === '/api/v1/operators';
       expect(op.security).toEqual(

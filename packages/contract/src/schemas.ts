@@ -1,5 +1,5 @@
 import type { ZodType } from 'zod';
-import { MAX_CALL_DURATION_SECONDS, TEXT_LIMITS } from './limits';
+import { MAX_CALL_DURATION_SECONDS, MAX_SEARCH_LENGTH, TEXT_LIMITS } from './limits';
 import { z } from './zod';
 
 /** Every named schema with its OpenAPI example. The example must parse with the schema itself (AC20). */
@@ -56,6 +56,7 @@ export const AllowedActionsExample = {
   addNote: true,
   logPromise: true,
   reopen: false,
+  callBack: false,
 };
 export const AllowedActionsSchema = named(
   'AllowedActions',
@@ -66,6 +67,7 @@ export const AllowedActionsSchema = named(
     addNote: z.boolean(),
     logPromise: z.boolean(),
     reopen: z.boolean(),
+    callBack: z.boolean(),
   }),
   AllowedActionsExample,
 );
@@ -107,11 +109,14 @@ export const CaseDetailSchema = named(
 );
 export type CaseDetail = z.infer<typeof CaseDetailSchema>;
 
-const callType = z.enum(['answered', 'missed', 'voicemail']);
+const callDirection = z.enum(['incoming', 'outgoing']);
+/** `no_answer` is for outgoing calls only. */
+const callType = z.enum(['answered', 'missed', 'voicemail', 'no_answer']);
 
 export const CallExample = {
   id: 'call_1',
   customerId: 'cus_anna',
+  direction: 'incoming' as const,
   type: 'missed' as const,
   startedAt: '2026-12-21T07:15:00.000Z',
   durationSeconds: null as number | null,
@@ -124,6 +129,7 @@ export const CallSchema = named(
   z.object({
     id: z.string(),
     customerId: z.string(),
+    direction: callDirection,
     type: callType,
     startedAt: iso(),
     durationSeconds: z.number().int().min(0).nullable(),
@@ -140,11 +146,27 @@ export type Call = z.infer<typeof CallSchema>;
 const MissedCallRequestSchema = named(
   'MissedCallRequest',
   z.strictObject({
-    type: z.enum(['missed', 'voicemail']),
+    type: z.literal('missed'),
     from: z.string().min(1),
     startedAt: iso().optional(),
   }),
   { type: 'missed' as const, from: '+48 601 234 567' },
+);
+
+const VoicemailRequestSchema = named(
+  'VoicemailRequest',
+  z.strictObject({
+    type: z.literal('voicemail'),
+    from: z.string().min(1),
+    /** The caller's message. */
+    note: trimmed(TEXT_LIMITS.callNote).optional(),
+    startedAt: iso().optional(),
+  }),
+  {
+    type: 'voicemail' as const,
+    from: '+48 601 234 567',
+    note: 'Has my order been shipped?',
+  },
 );
 
 const AnsweredCallRequestSchema = named(
@@ -152,7 +174,8 @@ const AnsweredCallRequestSchema = named(
   z.strictObject({
     type: z.literal('answered'),
     from: z.string().min(1),
-    operatorId: z.string().min(1),
+    /** Left out when nobody knows who picked up. */
+    operatorId: z.string().min(1).optional(),
     durationSeconds: z.number().int().min(0).max(MAX_CALL_DURATION_SECONDS),
     note: trimmed(TEXT_LIMITS.callNote).optional(),
     startedAt: iso().optional(),
@@ -168,7 +191,11 @@ const AnsweredCallRequestSchema = named(
 
 export const RecordCallRequestSchema = named(
   'RecordCallRequest',
-  z.discriminatedUnion('type', [MissedCallRequestSchema, AnsweredCallRequestSchema]),
+  z.discriminatedUnion('type', [
+    MissedCallRequestSchema,
+    VoicemailRequestSchema,
+    AnsweredCallRequestSchema,
+  ]),
   { type: 'missed' as const, from: '+48 601 234 567' },
 );
 export type RecordCallRequest = z.infer<typeof RecordCallRequestSchema>;
@@ -202,6 +229,16 @@ export const CloseRequestSchema = named(
 );
 export type CloseRequest = z.infer<typeof CloseRequestSchema>;
 
+export const CallBackRequestSchema = named(
+  'CallBackRequest',
+  z.strictObject({
+    result: z.enum(['answered', 'no_answer']),
+    note: trimmed(TEXT_LIMITS.callNote).optional(),
+  }),
+  { result: 'no_answer' as const, note: 'Try again after lunch' },
+);
+export type CallBackRequest = z.infer<typeof CallBackRequestSchema>;
+
 /** Body of take and reopen: none, empty or `{}`. */
 export const EmptyRequestSchema = named('EmptyRequest', z.strictObject({}), {});
 
@@ -229,6 +266,17 @@ export const CaseResponseSchema = named('CaseResponse', z.object({ case: CaseDet
 });
 export type CaseResponse = z.infer<typeof CaseResponseSchema>;
 
+export const LatestVoicemailExample = {
+  text: 'Has my order been shipped?',
+  at: '2026-12-21T07:15:00.000Z',
+};
+export const LatestVoicemailSchema = named(
+  'LatestVoicemail',
+  z.object({ text: z.string(), at: iso() }),
+  LatestVoicemailExample,
+);
+export type LatestVoicemail = z.infer<typeof LatestVoicemailSchema>;
+
 export const CaseListItemExample = {
   id: 'case_anna',
   customer: CustomerRefExample,
@@ -237,6 +285,7 @@ export const CaseListItemExample = {
   latestPromise: null as CasePromise | null,
   openReason: 'missed' as const,
   owner: null as OperatorRef | null,
+  latestVoicemail: null as LatestVoicemail | null,
   allowedActions: CaseDetailExample.allowedActions,
 };
 export const CaseListItemSchema = named(
@@ -249,6 +298,7 @@ export const CaseListItemSchema = named(
     latestPromise: CasePromiseSchema.nullable(),
     openReason: caseOpenReason,
     owner: OperatorRefSchema.nullable(),
+    latestVoicemail: LatestVoicemailSchema.nullable(),
     allowedActions: AllowedActionsSchema,
   }),
   CaseListItemExample,
@@ -289,7 +339,13 @@ const TimelineCallItemExample = {
   at: '2026-12-21T07:15:00.000Z',
   caseId: 'case_anna' as string | null,
   section: 'open_case' as const,
-  call: { type: 'missed' as const, durationSeconds: null, operator: null, note: null },
+  call: {
+    direction: 'incoming' as const,
+    type: 'missed' as const,
+    durationSeconds: null,
+    operator: null,
+    note: null,
+  },
 };
 
 const TimelineEventItemExample = {
@@ -316,6 +372,7 @@ const TimelineCallItemSchema = named(
     caseId: z.string().nullable(),
     section: z.enum(['open_case', 'earlier']),
     call: z.object({
+      direction: callDirection,
       type: callType,
       durationSeconds: z.number().int().min(0).nullable(),
       operator: OperatorRefSchema.nullable(),
@@ -397,5 +454,36 @@ export const OperatorsResponseSchema = named(
   { operators: [OperatorRefExample, { id: 'op_tomas', name: 'Tomáš Svoboda' }] },
 );
 export type OperatorsResponse = z.infer<typeof OperatorsResponseSchema>;
+
+export const CustomerListItemExample = {
+  id: 'cus_anna',
+  phoneNumber: '+48601234567',
+  name: 'Anna Kowalska' as string | null,
+  lastCallAt: '2026-12-21T07:15:00.000Z' as string | null,
+  hasOpenCase: true,
+};
+export const CustomerListItemSchema = named(
+  'CustomerListItem',
+  z.object({
+    id: z.string(),
+    phoneNumber: z.string(),
+    name: z.string().nullable(),
+    lastCallAt: iso().nullable(),
+    hasOpenCase: z.boolean(),
+  }),
+  CustomerListItemExample,
+);
+export type CustomerListItem = z.infer<typeof CustomerListItemSchema>;
+
+export const CustomersResponseSchema = named(
+  'CustomersResponse',
+  z.object({ customers: z.array(CustomerListItemSchema) }),
+  { customers: [CustomerListItemExample] },
+);
+export type CustomersResponse = z.infer<typeof CustomersResponseSchema>;
+
+export const CustomersQuerySchema = z.object({
+  search: z.string().trim().max(MAX_SEARCH_LENGTH).optional(),
+});
 
 export const IdParamsSchema = z.object({ id: z.string().min(1) });

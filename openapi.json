@@ -60,6 +60,7 @@
           "call": {
             "id": "call_1",
             "customerId": "cus_anna",
+            "direction": "incoming",
             "type": "missed",
             "startedAt": "2026-12-21T07:15:00.000Z",
             "durationSeconds": null,
@@ -85,12 +86,20 @@
           "customerId": {
             "type": "string"
           },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "incoming",
+              "outgoing"
+            ]
+          },
           "type": {
             "type": "string",
             "enum": [
               "answered",
               "missed",
-              "voicemail"
+              "voicemail",
+              "no_answer"
             ]
           },
           "startedAt": {
@@ -123,6 +132,7 @@
         "required": [
           "id",
           "customerId",
+          "direction",
           "type",
           "startedAt",
           "durationSeconds",
@@ -133,6 +143,7 @@
         "example": {
           "id": "call_1",
           "customerId": "cus_anna",
+          "direction": "incoming",
           "type": "missed",
           "startedAt": "2026-12-21T07:15:00.000Z",
           "durationSeconds": null,
@@ -247,6 +258,9 @@
             "$ref": "#/components/schemas/MissedCallRequest"
           },
           {
+            "$ref": "#/components/schemas/VoicemailRequest"
+          },
+          {
             "$ref": "#/components/schemas/AnsweredCallRequest"
           }
         ],
@@ -254,7 +268,7 @@
           "propertyName": "type",
           "mapping": {
             "missed": "#/components/schemas/MissedCallRequest",
-            "voicemail": "#/components/schemas/MissedCallRequest",
+            "voicemail": "#/components/schemas/VoicemailRequest",
             "answered": "#/components/schemas/AnsweredCallRequest"
           }
         },
@@ -269,8 +283,7 @@
           "type": {
             "type": "string",
             "enum": [
-              "missed",
-              "voicemail"
+              "missed"
             ]
           },
           "from": {
@@ -290,6 +303,40 @@
         "example": {
           "type": "missed",
           "from": "+48 601 234 567"
+        }
+      },
+      "VoicemailRequest": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "voicemail"
+            ]
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "type",
+          "from"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "type": "voicemail",
+          "from": "+48 601 234 567",
+          "note": "Has my order been shipped?"
         }
       },
       "AnsweredCallRequest": {
@@ -327,7 +374,6 @@
         "required": [
           "type",
           "from",
-          "operatorId",
           "durationSeconds"
         ],
         "additionalProperties": false,
@@ -366,13 +412,15 @@
               "latestPromise": null,
               "openReason": "missed",
               "owner": null,
+              "latestVoicemail": null,
               "allowedActions": {
                 "take": true,
                 "handOver": false,
                 "close": true,
                 "addNote": true,
                 "logPromise": true,
-                "reopen": false
+                "reopen": false,
+                "callBack": false
               }
             }
           ]
@@ -409,6 +457,9 @@
           "owner": {
             "$ref": "#/components/schemas/OperatorRef"
           },
+          "latestVoicemail": {
+            "$ref": "#/components/schemas/LatestVoicemail"
+          },
           "allowedActions": {
             "$ref": "#/components/schemas/AllowedActions"
           }
@@ -421,6 +472,7 @@
           "latestPromise",
           "openReason",
           "owner",
+          "latestVoicemail",
           "allowedActions"
         ],
         "example": {
@@ -435,13 +487,15 @@
           "latestPromise": null,
           "openReason": "missed",
           "owner": null,
+          "latestVoicemail": null,
           "allowedActions": {
             "take": true,
             "handOver": false,
             "close": true,
             "addNote": true,
             "logPromise": true,
-            "reopen": false
+            "reopen": false,
+            "callBack": false
           }
         }
       },
@@ -476,6 +530,29 @@
           "createdAt": "2026-12-21T09:30:00.000Z"
         }
       },
+      "LatestVoicemail": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "text",
+          "at"
+        ],
+        "example": {
+          "text": "Has my order been shipped?",
+          "at": "2026-12-21T07:15:00.000Z"
+        }
+      },
       "AllowedActions": {
         "type": "object",
         "properties": {
@@ -496,6 +573,9 @@
           },
           "reopen": {
             "type": "boolean"
+          },
+          "callBack": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -504,7 +584,8 @@
           "close",
           "addNote",
           "logPromise",
-          "reopen"
+          "reopen",
+          "callBack"
         ],
         "example": {
           "take": false,
@@ -512,7 +593,74 @@
           "close": true,
           "addNote": true,
           "logPromise": true,
-          "reopen": false
+          "reopen": false,
+          "callBack": false
+        }
+      },
+      "CustomersResponse": {
+        "type": "object",
+        "properties": {
+          "customers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomerListItem"
+            }
+          }
+        },
+        "required": [
+          "customers"
+        ],
+        "example": {
+          "customers": [
+            {
+              "id": "cus_anna",
+              "phoneNumber": "+48601234567",
+              "name": "Anna Kowalska",
+              "lastCallAt": "2026-12-21T07:15:00.000Z",
+              "hasOpenCase": true
+            }
+          ]
+        }
+      },
+      "CustomerListItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "phoneNumber": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lastCallAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "hasOpenCase": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "phoneNumber",
+          "name",
+          "lastCallAt",
+          "hasOpenCase"
+        ],
+        "example": {
+          "id": "cus_anna",
+          "phoneNumber": "+48601234567",
+          "name": "Anna Kowalska",
+          "lastCallAt": "2026-12-21T07:15:00.000Z",
+          "hasOpenCase": true
         }
       },
       "CustomerResponse": {
@@ -565,7 +713,8 @@
               "close": true,
               "addNote": true,
               "logPromise": true,
-              "reopen": false
+              "reopen": false,
+              "callBack": false
             }
           },
           "lastClosedCase": null,
@@ -666,7 +815,8 @@
             "close": true,
             "addNote": true,
             "logPromise": true,
-            "reopen": false
+            "reopen": false,
+            "callBack": false
           }
         }
       },
@@ -700,6 +850,7 @@
               "caseId": "case_anna",
               "section": "open_case",
               "call": {
+                "direction": "incoming",
                 "type": "missed",
                 "durationSeconds": null,
                 "operator": null,
@@ -772,12 +923,20 @@
           "call": {
             "type": "object",
             "properties": {
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "incoming",
+                  "outgoing"
+                ]
+              },
               "type": {
                 "type": "string",
                 "enum": [
                   "answered",
                   "missed",
-                  "voicemail"
+                  "voicemail",
+                  "no_answer"
                 ]
               },
               "durationSeconds": {
@@ -798,6 +957,7 @@
               }
             },
             "required": [
+              "direction",
               "type",
               "durationSeconds",
               "operator",
@@ -820,6 +980,7 @@
           "caseId": "case_anna",
           "section": "open_case",
           "call": {
+            "direction": "incoming",
             "type": "missed",
             "durationSeconds": null,
             "operator": null,
@@ -949,7 +1110,8 @@
               "close": true,
               "addNote": true,
               "logPromise": true,
-              "reopen": false
+              "reopen": false,
+              "callBack": false
             }
           }
         }
@@ -992,6 +1154,31 @@
         "additionalProperties": false,
         "example": {
           "text": "Customer prefers email."
+        }
+      },
+      "CallBackRequest": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "string",
+            "enum": [
+              "answered",
+              "no_answer"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false,
+        "example": {
+          "result": "no_answer",
+          "note": "Try again after lunch"
         }
       },
       "HandoverRequest": {
@@ -1247,6 +1434,77 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/CasesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error or invalid JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "validation_error",
+                    "message": "The body is not valid.",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "unauthenticated",
+                    "message": "Sign in to use this endpoint.",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customers": {
+      "get": {
+        "operationId": "listCustomers",
+        "summary": "All customers, most recent call first, with a search by name or number",
+        "tags": [
+          "Customers"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "required": false,
+            "name": "search",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The customers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomersResponse"
                 }
               }
             }
@@ -1804,6 +2062,121 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/NoteRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The updated case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CaseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error or invalid JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "validation_error",
+                    "message": "The body is not valid.",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "unauthenticated",
+                    "message": "Sign in to use this endpoint.",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "not_found",
+                    "message": "Not found.",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The action conflicts with the state of the case",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "case_closed",
+                    "message": "The case is closed.",
+                    "details": {}
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cases/{id}/call-backs": {
+      "post": {
+        "operationId": "recordCallBack",
+        "summary": "Record a call back on an open case",
+        "tags": [
+          "Cases"
+        ],
+        "security": [
+          {
+            "sessionCookie": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CallBackRequest"
               }
             }
           }

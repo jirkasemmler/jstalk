@@ -26,6 +26,7 @@ export const NO_ACTIONS: AllowedActions = {
   addNote: false,
   logPromise: false,
   reopen: false,
+  callBack: false,
 };
 
 export const ANNA = { id: CUSTOMER_ID, phoneNumber: '+48601234567', name: 'Anna Kowalska' };
@@ -91,7 +92,14 @@ export function callItem(
     at: ago(minutesAgo),
     caseId: section === 'open_case' ? CASE_ID : 'case_old',
     section,
-    call: { type: 'missed', durationSeconds: null, operator: null, note: null, ...call },
+    call: {
+      direction: 'incoming',
+      type: 'missed',
+      durationSeconds: null,
+      operator: null,
+      note: null,
+      ...call,
+    },
   };
 }
 

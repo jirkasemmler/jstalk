@@ -47,6 +47,7 @@ export function loadTimeline(db: Db, customerId: string): TimelineResponse {
         caseId: call.caseId,
         section: inOpenCase ? 'open_case' : 'earlier',
         call: {
+          direction: call.direction,
           type: call.type,
           durationSeconds: call.durationSeconds,
           operator: ref(call.operatorId),

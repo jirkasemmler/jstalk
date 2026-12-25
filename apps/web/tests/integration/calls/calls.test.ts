@@ -228,8 +228,7 @@ describe('call fields (R7, R15)', () => {
       expect((await answered({ durationSeconds })).status).toBe(201);
     }
     const noOperator = await post({ type: 'answered', from: phone(), durationSeconds: 5 });
-    expect(noOperator.status).toBe(400);
-    expect((await noOperator.json()).error.code).toBe('validation_error');
+    expect(noOperator.status).toBe(201);
   });
 
   it('AC17 · note bounds', async () => {

@@ -3,7 +3,7 @@
  * docs/specs/1-contract.md section 2.4, so API objects pass straight in, but this
  * package does not import the contract package.
  */
-export type CallType = 'answered' | 'missed' | 'voicemail';
+export type CallType = 'answered' | 'missed' | 'voicemail' | 'no_answer';
 export type OpenReason = 'missed' | 'voicemail' | 'promise';
 export type CaseEventType =
   'opened' | 'call_joined' | 'taken' | 'promise' | 'note' | 'handed_over' | 'closed' | 'reopened';

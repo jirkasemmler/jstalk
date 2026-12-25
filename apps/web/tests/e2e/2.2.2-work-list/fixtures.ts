@@ -21,6 +21,7 @@ const NO_ACTIONS = {
   addNote: false,
   logPromise: false,
   reopen: false,
+  callBack: false,
 };
 
 export function item(
@@ -32,6 +33,7 @@ export function item(
     latestPromise: null,
     openReason: 'missed',
     owner: null,
+    latestVoicemail: null,
     allowedActions: { ...NO_ACTIONS, take: over.owner == null },
     ...over,
   };

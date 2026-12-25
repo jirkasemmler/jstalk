@@ -105,7 +105,10 @@ export const calls = sqliteTable(
     customerId: text('customer_id')
       .notNull()
       .references(() => customers.id),
-    type: text('type', { enum: ['answered', 'missed', 'voicemail'] }).notNull(),
+    direction: text('direction', { enum: ['incoming', 'outgoing'] })
+      .notNull()
+      .default('incoming'),
+    type: text('type', { enum: ['answered', 'missed', 'voicemail', 'no_answer'] }).notNull(),
     startedAt: integer('started_at').notNull(),
     durationSeconds: integer('duration_seconds'),
     operatorId: text('operator_id').references(() => user.id),
@@ -117,8 +120,10 @@ export const calls = sqliteTable(
     index('calls_customer_started_idx').on(t.customerId, t.startedAt),
     check(
       'calls_answered_fields',
-      sql`(${t.type} = 'answered' AND ${t.durationSeconds} IS NOT NULL AND ${t.durationSeconds} >= 0 AND ${t.operatorId} IS NOT NULL)
-        OR (${t.type} <> 'answered' AND ${t.durationSeconds} IS NULL AND ${t.operatorId} IS NULL AND ${t.note} IS NULL)`,
+      sql`(${t.direction} = 'incoming' AND ${t.type} = 'answered' AND ${t.durationSeconds} IS NOT NULL AND ${t.durationSeconds} >= 0)
+        OR (${t.direction} = 'incoming' AND ${t.type} = 'missed' AND ${t.durationSeconds} IS NULL AND ${t.operatorId} IS NULL AND ${t.note} IS NULL)
+        OR (${t.direction} = 'incoming' AND ${t.type} = 'voicemail' AND ${t.durationSeconds} IS NULL AND ${t.operatorId} IS NULL)
+        OR (${t.direction} = 'outgoing' AND ${t.type} IN ('answered', 'no_answer') AND ${t.durationSeconds} IS NULL AND ${t.operatorId} IS NOT NULL)`,
     ),
   ],
 );
