@@ -143,4 +143,20 @@ describe('GET /api/v1/customers', () => {
     expect(response.status).toBe(400);
     expect((await response.json()).error.code).toBe('validation_error');
   });
+
+  // Last, because it changes the seeded data.
+  it('4.1 · a call back newer than the last incoming call is the last call', async () => {
+    const [petr] = await list('Petr');
+    const customer = await (
+      await request('GET', `/api/v1/customers/${petr!.id}`, { cookie })
+    ).json();
+    const response = await request('POST', `/api/v1/cases/${customer.openCase.id}/call-backs`, {
+      cookie,
+      body: { result: 'no_answer' },
+    });
+    expect(response.status).toBe(201);
+    // The clock is frozen at NOW, later than every seeded incoming call.
+    const [first] = await list();
+    expect(first).toMatchObject({ name: 'Petr Dvořák', lastCallAt: new Date(NOW).toISOString() });
+  });
 });
