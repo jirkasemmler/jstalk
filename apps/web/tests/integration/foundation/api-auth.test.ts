@@ -30,8 +30,8 @@ beforeAll(async () => {
 });
 
 describe('authentication of /api/v1', () => {
-  it('lists all 14 endpoints', () => {
-    expect(ENDPOINTS).toHaveLength(14);
+  it('lists all 15 endpoints', () => {
+    expect(ENDPOINTS).toHaveLength(15);
   });
 
   it.each(ENDPOINTS)('AC6 · %s %s answers 401 without credentials', async (method, path) => {
