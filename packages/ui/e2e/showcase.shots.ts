@@ -1,6 +1,6 @@
 import { test } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
-import { openScreen, openShowcase, screens, widths } from './helpers';
+import { openShowcase, widths } from './helpers';
 
 const out = 'showcase/screenshots';
 mkdirSync(out, { recursive: true });
@@ -9,14 +9,7 @@ for (const size of widths) {
   test.describe(`screenshots ${size.width}`, () => {
     test.use({ viewport: size });
 
-    for (const name of screens) {
-      test(`screen ${name}`, async ({ page }) => {
-        await openScreen(page, name);
-        await page.screenshot({ path: `${out}/screen-${name}-${size.width}.png`, fullPage: true });
-      });
-    }
-
-    for (const section of ['tokens', 'base', 'domain', 'screens']) {
+    for (const section of ['tokens', 'base', 'domain', 'providers']) {
       test(`section ${section}`, async ({ page }) => {
         await openShowcase(page);
         await page

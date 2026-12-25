@@ -418,8 +418,8 @@ export const customerList = [
 
 /** The header navigation, with the page the operator is on. None on a customer timeline. */
 export const headerNav = (current?: 'worklist' | 'customers') => [
-  { label: 'Work list', href: '#/screen/worklist', current: current === 'worklist' },
-  { label: 'Customers', href: '#/screen/customers', current: current === 'customers' },
+  { label: 'Work list', href: '#appheader--navigation', current: current === 'worklist' },
+  { label: 'Customers', href: '#appheader--variants', current: current === 'customers' },
 ];
 
 /** A link with nothing to break at, as a customer or an operator would paste it. */
