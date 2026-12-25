@@ -9,5 +9,6 @@ github_repository_id = "123456789"
 # zone              = "europe-west3-a"
 # machine_type      = "e2-small"
 # data_disk_size_gb = 10
+# disk_type         = "pd-balanced"
 # app_time_zone     = "Europe/Prague"
 # allow_iap_ssh     = true

@@ -320,3 +320,25 @@ run "vm_metadata_and_scope" {
     error_message = "The data disk must be attached with device name jstalk-data."
   }
 }
+
+run "disk_type_default" {
+  command = plan
+
+  assert {
+    condition     = google_compute_disk.data.type == "pd-balanced" && google_compute_instance.vm.boot_disk[0].initialize_params[0].type == "pd-balanced"
+    error_message = "Both disks must be pd-balanced by default."
+  }
+}
+
+run "disk_type_standard" {
+  command = plan
+
+  variables {
+    disk_type = "pd-standard"
+  }
+
+  assert {
+    condition     = google_compute_disk.data.type == "pd-standard" && google_compute_instance.vm.boot_disk[0].initialize_params[0].type == "pd-standard"
+    error_message = "disk_type must set the type of both disks."
+  }
+}
