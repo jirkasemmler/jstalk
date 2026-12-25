@@ -4,7 +4,7 @@ A work list for the support operators of a small online store. It answers one qu
 
 **Live links:**
 
-- [Operator app](https://jstalk.jirisemmler.eu/): sign in with a demo account from [Run it locally](#run-it-locally).
+- [Operator app](https://jstalk.jirisemmler.eu/): sign in as `eva@jstalk.test` / `eva-demo-2026` or `tomas@jstalk.test` / `tomas-demo-2026`.
 - [Control center](https://control.jstalk.jirisemmler.eu/): simulates calls to the operator app. "Call log says" counts today's calls only, so record a few to see it change.
 - [API documentation](https://jstalk.jirisemmler.eu/api/docs): Swagger UI, open without sign-in. The same API as an [OpenAPI JSON file](https://jstalk.jirisemmler.eu/api/openapi.json).
 - Design system showcase: coming soon. Locally, run `npm run showcase` and open <http://localhost:6006>.
@@ -59,7 +59,7 @@ npm install && npm run dev
 docker compose up
 ```
 
-Sign in as `eva@jstalk.test` / `eva-demo-2026` or `tomas@jstalk.test` / `tomas-demo-2026`. Ports, commands and tests: [docs/development.md](docs/development.md).
+Sign in with the same demo accounts as in the live app. Ports, commands and tests: [docs/development.md](docs/development.md).
 
 ## The slice we built
 
@@ -128,7 +128,7 @@ The repository holds the code, the way to run it, and the product work behind it
 | [`product/research`](product/research/) | Research by the AI agents, their PRD reviews, and the competitor analysis. |
 | [`product/build`](product/build/) | What the AI agents built from: the build task, the orchestrator prompt and the progress log. |
 | [`product/feedback`](product/feedback/) | Feedback on the first version, which became the second round. |
-| [`tools`](tools/) | A small stand-in for an npm package with known vulnerabilities, which the mock API server depends on. |
+| [`tools`](tools/) | A small local replacement for an npm package that the mock API server installs but never uses. |
 | [`.claude`](.claude/) | Agent roles and skills for Claude Code. The rules for all agents are in [AGENTS.md](AGENTS.md). |
 
 ## App architecture
