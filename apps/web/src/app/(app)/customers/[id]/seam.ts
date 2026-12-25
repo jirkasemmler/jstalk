@@ -18,6 +18,7 @@ export interface CustomerSeam {
 export interface CaseHandlers {
   onAddNote?: () => void;
   onLogPromise?: () => void;
+  onCallBack?: () => void;
   onHandOver?: () => void;
   onClose?: () => void;
   onReopen?: () => void;

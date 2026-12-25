@@ -31,6 +31,7 @@ for (const size of widths) {
       'hand over dialog',
       'promise dialog',
       'note dialog',
+      'call back dialog',
     ]) {
       test(`open ${label} has no violations`, async ({ page }) => {
         await openShowcase(page);

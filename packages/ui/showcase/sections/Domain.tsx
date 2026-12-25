@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import {
   Button,
+  CallBackDialog,
   CallLogVsReality,
   CaseBox,
   CaseRow,
@@ -50,11 +51,12 @@ const handlers = {
   onClose: noop,
   onAddNote: noop,
   onLogPromise: noop,
+  onCallBack: noop,
   onReopen: noop,
 };
 
 /** R15 limits, as the screens pass them from TEXT_LIMITS. */
-const LIMITS = { promise: 500, note: 2000, outcome: 1000 };
+const LIMITS = { promise: 500, note: 2000, outcome: 1000, callNote: 1000 };
 
 function WaitStates() {
   const rows: [string, string][] = [
@@ -447,7 +449,7 @@ export function Domain() {
       </State>
       <State
         id="timelineitem--calls"
-        label="TimelineItem: answered with note, missed, voicemail"
+        label="TimelineItem: answered with note, missed, voicemail, answered by anyone, both call backs"
         components="TimelineItem"
         wide
       >
@@ -531,6 +533,17 @@ export function Domain() {
                 customerLabel="Anna Kowalska"
                 opensCase
                 maxLength={LIMITS.promise}
+                onConfirm={() => p.onOpenChange(false)}
+              />
+            )}
+          </DialogDemo>
+          <DialogDemo name="call back dialog">
+            {(p) => (
+              <CallBackDialog
+                {...p}
+                customerLabel="Anna Kowalska"
+                phoneNumber={anna.phoneNumber}
+                maxLength={LIMITS.callNote}
                 onConfirm={() => p.onOpenChange(false)}
               />
             )}
@@ -639,6 +652,25 @@ export function Domain() {
             onConfirm={noop}
             error="The note could not be saved."
           />
+        </Stack>
+      </State>
+      <State
+        id="callbackdialog--states"
+        label="CallBackDialog: empty, submitting, error"
+        components="CallBackDialog"
+        wide
+      >
+        <Stack gap={4}>
+          {[{}, { submitting: true }, { error: 'The case is closed.' }].map((state, n) => (
+            <CallBackDialog
+              key={n}
+              {...dialogBase}
+              {...state}
+              phoneNumber={anna.phoneNumber}
+              maxLength={LIMITS.callNote}
+              onConfirm={noop}
+            />
+          ))}
         </Stack>
       </State>
     </Group>

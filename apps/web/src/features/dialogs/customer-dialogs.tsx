@@ -2,6 +2,7 @@
 
 import { CaseResponseSchema, ERROR_CODES, TEXT_LIMITS, type CaseResponse } from '@jstalk/contract';
 import {
+  CallBackDialog,
   CloseCaseDialog,
   HandoverDialog,
   NoteDialog,
@@ -42,6 +43,8 @@ export function CustomerDialogs({ seam }: { seam: CustomerSeam }) {
       return <PromiseFlow seam={seam} close={close} />;
     case 'note':
       return <NoteFlow seam={seam} caseId={state.caseId} close={close} />;
+    case 'callBack':
+      return <CallBackFlow seam={seam} caseId={state.caseId} close={close} />;
     case 'close':
       return <CloseFlow seam={seam} caseId={state.caseId} close={close} />;
     case 'handover':
@@ -140,6 +143,29 @@ function NoteFlow({ seam, caseId, close }: FlowProps & { caseId: string }) {
         if (await submit(post(`/api/v1/cases/${encodeURIComponent(caseId)}/notes`, { text }))) {
           close();
           toast.success('Note added');
+          await seam.refresh();
+        }
+      }}
+    />
+  );
+}
+
+function CallBackFlow({ seam, caseId, close }: FlowProps & { caseId: string }) {
+  const { submit, submitting, error } = useSubmit(seam);
+  return (
+    <CallBackDialog
+      open
+      onOpenChange={(open) => !open && !submitting && close()}
+      customerLabel={label(seam)}
+      phoneNumber={seam.data.customer.phoneNumber}
+      submitting={submitting}
+      error={error}
+      maxLength={TEXT_LIMITS.callNote}
+      onConfirm={async (result, note) => {
+        const path = `/api/v1/cases/${encodeURIComponent(caseId)}/call-backs`;
+        if (await submit(post(path, { result, note }))) {
+          close();
+          toast.success('Call back recorded');
           await seam.refresh();
         }
       }}

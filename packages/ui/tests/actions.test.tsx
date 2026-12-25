@@ -20,6 +20,7 @@ const all = {
   addNote: true,
   logPromise: true,
   reopen: true,
+  callBack: true,
 };
 const h = {
   onTake: vi.fn(),
@@ -28,6 +29,7 @@ const h = {
   onAddNote: vi.fn(),
   onLogPromise: vi.fn(),
   onReopen: vi.fn(),
+  onCallBack: vi.fn(),
 };
 
 function open(allowedActions: typeof all, owner = eva) {
@@ -60,11 +62,17 @@ describe('AC7 buttons follow allowedActions', () => {
   });
   it('shows everything except Take for a colleague case', () => {
     render(open({ ...all, take: false }, tomas));
-    expect(names().sort()).toEqual(['Add note', 'Close case', 'Hand over', 'Log a promise']);
+    expect(names().sort()).toEqual([
+      'Add note',
+      'Call back',
+      'Close case',
+      'Hand over',
+      'Log a promise',
+    ]);
   });
-  it('shows all five when all are true', () => {
+  it('shows all six when all are true', () => {
     render(open(all));
-    expect(names()).toHaveLength(5);
+    expect(names()).toHaveLength(6);
   });
   it('renders a true flag without a handler as a disabled button', () => {
     render(

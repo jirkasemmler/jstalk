@@ -27,6 +27,7 @@ export type AllowedActions = {
   addNote: boolean;
   logPromise: boolean;
   reopen: boolean;
+  callBack: boolean;
 };
 export type TimelineItemView =
   | {
@@ -35,6 +36,7 @@ export type TimelineItemView =
       at: string;
       section: 'open_case' | 'earlier';
       call: {
+        direction: 'incoming' | 'outgoing';
         type: CallType;
         durationSeconds: number | null;
         operator: OperatorRef | null;

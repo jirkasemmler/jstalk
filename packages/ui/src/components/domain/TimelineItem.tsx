@@ -7,22 +7,49 @@ import { Badge } from '../base/Badge';
 import { Button } from '../base/Button';
 import { EmptyState } from '../base/layout';
 import { Skeleton } from '../base/Skeleton';
-import type { CallType, TimelineItemView } from '../../types';
+import type { TimelineItemView } from '../../types';
 
-const callLabel: Record<CallType, string> = {
-  answered: 'Answered',
-  missed: 'Missed',
-  voicemail: 'Voicemail',
-  no_answer: 'No answer',
-};
+type CallView = Extract<TimelineItemView, { kind: 'call' }>['call'];
 
-/** The badge and icon of each call type; `no_answer` borrows the missed one. */
-const callTone: Record<CallType, 'answered' | 'missed' | 'voicemail'> = {
-  answered: 'answered',
-  missed: 'missed',
-  voicemail: 'voicemail',
-  no_answer: 'missed',
-};
+const incomingLabel = { answered: 'Answered', missed: 'Missed', voicemail: 'Voicemail' } as const;
+
+/**
+ * The badge of a call and the line next to it. A call back says so in its text, so it is told apart
+ * from an incoming call without colour. `no_answer` exists only for call backs.
+ */
+function describeCall({ direction, type, durationSeconds, operator }: CallView) {
+  if (direction === 'outgoing' || type === 'no_answer') {
+    const answered = type === 'answered';
+    return {
+      variant: answered ? 'answered' : 'neutral',
+      icon: answered ? 'outgoing' : 'noAnswer',
+      label: answered ? 'Call back, answered' : 'Call back, no answer',
+      detail: operator?.name ?? '',
+    } as const;
+  }
+  const duration = durationSeconds !== null ? formatDuration(durationSeconds) : null;
+  return {
+    variant: type,
+    icon: type,
+    label: incomingLabel[type],
+    detail: type === 'answered' ? [duration, operator?.name].filter(Boolean).join(', ') : '',
+  } as const;
+}
+
+function CallContent({ call }: { call: CallView }) {
+  const { variant, icon, label, detail } = describeCall(call);
+  return (
+    <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-1">
+      <Badge variant={variant} icon={icon}>
+        {label}
+      </Badge>
+      {detail ? <span className="num text-base text-text-primary">{detail}</span> : null}
+      {call.note ? (
+        <span className="max-w-prose text-base text-text-secondary">“{call.note}”</span>
+      ) : null}
+    </div>
+  );
+}
 
 export function eventSentence(item: Extract<TimelineItemView, { kind: 'event' }>['event']): string {
   const who = item.operator?.name;
@@ -67,22 +94,7 @@ export function TimelineItem({
         {time}
       </time>
       {item.kind === 'call' ? (
-        <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-3 gap-y-1">
-          <Badge variant={callTone[item.call.type]} icon={callTone[item.call.type]}>
-            {callLabel[item.call.type]}
-          </Badge>
-          {item.call.type === 'answered' ? (
-            <span className="num text-base text-text-primary">
-              {item.call.durationSeconds !== null
-                ? formatDuration(item.call.durationSeconds)
-                : null}
-              {item.call.operator ? `, ${item.call.operator.name}` : null}
-            </span>
-          ) : null}
-          {item.call.note ? (
-            <span className="max-w-prose text-base text-text-secondary">“{item.call.note}”</span>
-          ) : null}
-        </div>
+        <CallContent call={item.call} />
       ) : (
         <p className="flex max-w-prose items-baseline gap-2 text-base text-text-primary">
           <span aria-hidden className="mt-1.5 size-2 shrink-0 rounded-full bg-text-secondary" />
