@@ -383,3 +383,17 @@ export const longTexts: TimelineItemView[] = [
     },
   },
 ];
+
+/** Most recent call first, as the API orders them: with and without an open case, name and call. */
+export const customerList = [
+  { ...ola, lastCallAt: at('09:49'), hasOpenCase: true },
+  { ...unnamed, lastCallAt: at('09:12'), hasOpenCase: true },
+  { ...marek, lastCallAt: at('15:05', '2026-12-18'), hasOpenCase: false },
+  { ...petr, lastCallAt: null, hasOpenCase: false },
+];
+
+/** The header navigation, with the page the operator is on. None on a customer timeline. */
+export const headerNav = (current?: 'worklist' | 'customers') => [
+  { label: 'Work list', href: '#/screen/worklist', current: current === 'worklist' },
+  { label: 'Customers', href: '#/screen/customers', current: current === 'customers' },
+];

@@ -49,7 +49,7 @@ A fresh database is seeded automatically on first start: Anna's three missed cal
 
 ## Walk the demo journey
 
-1. Sign in as Eva at <http://localhost:3000>. The work list shows the seeded customers. Look at the strip: the call log counts Petr's missed call as resolved, but Reality still counts him as waiting.
+1. Sign in as Eva at <http://localhost:3000>. The work list shows the seeded customers. Look at the strip: the call log counts Petr's missed call as resolved, but Reality still counts him as waiting. **Customers** in the header lists everyone, also Marek, who isn't waiting, with a search by name or part of a number; a row opens the history.
 2. Open the control center at <http://localhost:5173>, enter a new number in **From number** and press **Missed call**.
 3. Back in the operator app, the new customer appears under **Nobody owns** (the list refreshes when you return to the tab). Press **Take**.
 4. Open the customer and note its address (`/customers/<id>`). Press **Log a promise**, write what you promised and save.

@@ -388,6 +388,8 @@ test('AC15 · keyboard: focus order, rings, Enter opens, Enter and Space take', 
   await expect(block(page, 'Colleagues').getByText('Ola Wiśniewska')).toBeVisible();
 
   const order = [
+    page.getByRole('banner').getByRole('link', { name: 'Work list' }),
+    page.getByRole('banner').getByRole('link', { name: 'Customers' }),
     page.getByRole('button', { name: 'Sign out' }),
     row(page, 'Anna Kowalska').getByRole('link'),
     row(page, 'Anna Kowalska').getByRole('button', { name: 'Take' }),
@@ -403,17 +405,17 @@ test('AC15 · keyboard: focus order, rings, Enter opens, Enter and Space take', 
     expect(await ring(target)).not.toBe('none');
   }
 
-  await order[2]!.focus();
+  await order[4]!.focus();
   await page.keyboard.press('Enter');
   await expect.poll(() => mock.takes.length).toBe(1);
   await expect(page).toHaveURL(/\/$/);
-  await expect(order[2]!).toBeEnabled();
-  await order[2]!.focus();
+  await expect(order[4]!).toBeEnabled();
+  await order[4]!.focus();
   await page.keyboard.press('Space');
   await expect.poll(() => mock.takes.length).toBe(2);
   await expect(page).toHaveURL(/\/$/);
 
-  await order[1]!.focus();
+  await order[3]!.focus();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/\/customers\/cus_anna$/);
 });

@@ -7,6 +7,7 @@ import { apiKeyHeaders, createOperator, request, signIn } from '../../helpers';
 const ENDPOINTS: Array<[method: string, path: string, feed: boolean]> = [
   ['POST', '/api/v1/calls', true],
   ['GET', '/api/v1/cases', false],
+  ['GET', '/api/v1/customers', false],
   ['GET', '/api/v1/customers/cus_1', false],
   ['GET', '/api/v1/customers/cus_1/timeline', false],
   ['POST', '/api/v1/customers/cus_1/promises', false],
@@ -29,8 +30,8 @@ beforeAll(async () => {
 });
 
 describe('authentication of /api/v1', () => {
-  it('lists all 14 endpoints', () => {
-    expect(ENDPOINTS).toHaveLength(14);
+  it('lists all 15 endpoints', () => {
+    expect(ENDPOINTS).toHaveLength(15);
   });
 
   it.each(ENDPOINTS)('AC6 · %s %s answers 401 without credentials', async (method, path) => {

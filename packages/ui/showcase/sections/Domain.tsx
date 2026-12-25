@@ -8,6 +8,7 @@ import {
   CaseTable,
   CloseCaseDialog,
   Cluster,
+  CustomerTable,
   HandoverDialog,
   NoteDialog,
   OwnerBadge,
@@ -22,6 +23,7 @@ import {
   allEvents,
   longTexts,
   anna,
+  customerList,
   eva,
   longPromise,
   marek,
@@ -248,6 +250,26 @@ export function Domain() {
           />
           <CallLogVsReality {...summary} loading />
           <CallLogVsReality {...summary} error="The server did not answer." onRetry={noop} />
+        </Stack>
+      </State>
+      <State
+        id="customertable--states"
+        label="Customers: waiting or not, no name, no calls, and loading"
+        components="CustomerTable"
+        wide
+      >
+        <Stack gap={3}>
+          <CustomerTable
+            label="Customers, filled"
+            customers={customerList}
+            hrefFor={() => '#domain'}
+          />
+          <CustomerTable
+            label="Customers, loading"
+            customers={[]}
+            hrefFor={() => '#domain'}
+            loading
+          />
         </Stack>
       </State>
       <State

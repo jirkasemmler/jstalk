@@ -48,6 +48,7 @@ export { WaitTime } from './components/domain/WaitTime';
 export { OwnerBadge } from './components/domain/OwnerBadge';
 export { CallLogVsReality } from './components/domain/CallLogVsReality';
 export { CaseRow, CaseTable, callCountText } from './components/domain/CaseRow';
+export { CustomerTable } from './components/domain/CustomerTable';
 export { CaseBox, type CaseBoxProps } from './components/domain/CaseBox';
 export { TimelineItem, TimelineList, eventSentence } from './components/domain/TimelineItem';
 export {
