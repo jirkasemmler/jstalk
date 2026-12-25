@@ -17,7 +17,8 @@ function matcher(
   const cleaned = search.replace(/[ \-./()]/g, '');
   const digits = /^\+?\d+$/.test(cleaned) ? cleaned.replace('+', '') : null;
   return (customer) =>
-    (customer.name !== null && fold(customer.name).includes(name)) ||
+    // A lone combining accent folds to nothing, which every name would include.
+    (name !== '' && customer.name !== null && fold(customer.name).includes(name)) ||
     (digits !== null && customer.phoneNumber.includes(digits));
 }
 

@@ -154,3 +154,33 @@ test('4.1 · the list refreshes when the window gets focus', async ({ page }) =>
   await page.evaluate(() => window.dispatchEvent(new Event('focus')));
   await expect(table(page).getByRole('link')).toHaveText(['Marek Nowy']);
 });
+
+// Page loads are slow here, so the typing pause ends while the next page is still on its way.
+for (const { link, url } of [
+  { link: 'Anna Kowalska', url: /\/customers\/cus_[^/?]+$/ },
+  { link: 'Work list', url: /\/$/ },
+]) {
+  test(`4.1 · ${link} clicked while typing is followed, and Back keeps the text`, async ({
+    page,
+  }) => {
+    await signInAs(page, 'eva');
+    await page.goto('/customers');
+    await expect(table(page).getByRole('link', { name: 'Anna Kowalska' })).toBeVisible();
+    await page.route(
+      (target) => target.searchParams.has('_rsc'),
+      async (route) => {
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        await route.fallback();
+      },
+    );
+
+    await search(page).fill('ann');
+    await page.getByRole('link', { name: link, exact: true }).click();
+    await expect(page).toHaveURL(url);
+
+    await page.goBack();
+    await expect(page).toHaveURL(/\/customers\?search=ann$/);
+    await expect(search(page)).toHaveValue('ann');
+    await expect(table(page).getByRole('link')).toHaveText(['Anna Kowalska']);
+  });
+}

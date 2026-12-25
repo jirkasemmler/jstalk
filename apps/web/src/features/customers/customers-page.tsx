@@ -19,7 +19,7 @@ const TYPING_PAUSE = 250;
 
 /**
  * The search field's text. The URL (`?search=`) is what gets searched, so Back returns to the
- * same results; the text reaches the URL after a short pause in typing.
+ * same results; the text reaches the URL after a short pause in typing, or on the next click.
  */
 function useSearchText() {
   const search = useSearchParams().get('search') ?? '';
@@ -35,12 +35,21 @@ function useSearchText() {
 
   useEffect(() => {
     if (text === written.current) return;
-    const timer = setTimeout(() => {
+    const write = () => {
+      stop();
       written.current = text;
       const query = text ? `?${new URLSearchParams({ search: text })}` : '';
       window.history.replaceState(null, '', `/customers${query}`);
-    }, TYPING_PAUSE);
-    return () => clearTimeout(timer);
+    };
+    const stop = () => {
+      clearTimeout(timer);
+      window.removeEventListener('click', write, true);
+    };
+    const timer = setTimeout(write, TYPING_PAUSE);
+    // A click ends the pause at once, before a link acts on it: a later `replaceState` would
+    // cancel the navigation, and Back has to find the text. Enter on a link is a click too.
+    window.addEventListener('click', write, true);
+    return stop;
   }, [text]);
 
   return { search, text, setText };

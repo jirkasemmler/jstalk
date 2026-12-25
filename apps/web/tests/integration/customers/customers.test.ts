@@ -119,6 +119,10 @@ describe('GET /api/v1/customers', () => {
     expect(await found('tel 601')).toEqual([]);
   });
 
+  it('4.1 AC2 · a lone combining accent matches no name', async () => {
+    expect(await found('\u0301')).toEqual([]);
+  });
+
   it('4.1 AC2 · an empty search text returns everybody', async () => {
     expect(await found('')).toEqual(EVERYBODY);
     expect(await found('   ')).toEqual(EVERYBODY);
