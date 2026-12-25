@@ -58,7 +58,7 @@ test.describe('customer timeline', () => {
     await open(page);
     await expect(page.getByRole('heading', { level: 1, name: 'Anna Kowalska' })).toBeVisible();
     await expect(page.getByText('+48601234567')).toBeVisible();
-    await page.getByRole('link', { name: 'Work list' }).click();
+    await page.getByRole('main').getByRole('link', { name: 'Work list' }).click();
     await expect(page).toHaveURL(/\/$/);
 
     await customerJson(page, customerResponse({ customer: { ...ANNA, name: null } }));
@@ -420,7 +420,7 @@ test.describe('customer timeline', () => {
     const posts: string[] = [];
     page.on('request', (r) => r.method() === 'POST' && posts.push(r.url()));
     await open(page);
-    const back = page.getByRole('link', { name: 'Work list' });
+    const back = page.getByRole('main').getByRole('link', { name: 'Work list' });
     const take = page.getByRole('button', { name: 'Take ownership' });
     await expect(take).toBeVisible();
     const ring = (l: typeof back) => l.evaluate((el) => getComputedStyle(el).boxShadow);

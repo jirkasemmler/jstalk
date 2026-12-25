@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import {
+  AppHeader,
   Alert,
   Avatar,
   Badge,
@@ -28,7 +29,7 @@ import {
   TextLink,
   Tooltip,
 } from '../../src';
-import { operators } from '../fixtures';
+import { eva, headerNav, operators } from '../fixtures';
 import { Group, State } from '../State';
 
 const manyOperators = Array.from({ length: 40 }, (_, i) => ({
@@ -277,6 +278,21 @@ export function Base() {
           <TextLink href="#textlink--states" data-force-focus>
             Focus visible
           </TextLink>
+        </Stack>
+      </State>
+      <State
+        id="appheader--navigation"
+        label="App header navigation: on the work list, on Customers, on a timeline (none marked)"
+        components="AppHeader"
+        wide
+      >
+        <Stack gap={2}>
+          {(['worklist', 'customers', undefined] as const).map((current) => (
+            // Each header is its own landmark in the app; here they are wrapped so they are not.
+            <section key={current ?? 'none'} aria-label={`Header, ${current ?? 'timeline'}`}>
+              <AppHeader nav={headerNav(current)} operatorName={eva.name} />
+            </section>
+          ))}
         </Stack>
       </State>
       <State

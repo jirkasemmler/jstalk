@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { cn } from '../../lib/cn';
 import { AppLink } from '../../lib/link';
 import { Badge } from './Badge';
 import { Button } from './Button';
@@ -59,10 +60,13 @@ export function PageHeader({
 
 export function AppHeader({
   variant = 'operator',
+  nav,
   operatorName,
   onSignOut,
 }: {
   variant?: 'operator' | 'demo';
+  /** The main navigation. `current` marks the page the operator is on. */
+  nav?: ReadonlyArray<{ label: string; href: string; current?: boolean }>;
   operatorName?: string;
   onSignOut?: () => void;
 }) {
@@ -76,6 +80,26 @@ export function AppHeader({
           JSTalk{variant === 'demo' ? ' control center' : ''}
         </span>
         {variant === 'demo' ? <Badge variant="demo">Demo</Badge> : null}
+        {nav ? (
+          // Plain links, not a list: screens count their own list items (the timeline).
+          <nav aria-label="Main" className="ml-4 flex gap-4">
+            {nav.map((item) => (
+              <AppLink
+                key={item.href}
+                href={item.href}
+                aria-current={item.current ? 'page' : undefined}
+                className={cn(
+                  'rounded-sm border-b-2 px-1 py-1 text-base font-semibold',
+                  item.current
+                    ? 'border-text-inverse text-text-inverse'
+                    : 'border-transparent text-text-inverse-muted hover:text-text-inverse',
+                )}
+              >
+                {item.label}
+              </AppLink>
+            ))}
+          </nav>
+        ) : null}
       </div>
       {operatorName || onSignOut ? (
         <div className="flex items-center gap-4">

@@ -7,6 +7,7 @@ import { apiKeyHeaders, createOperator, request, signIn } from '../../helpers';
 const ENDPOINTS: Array<[method: string, path: string, feed: boolean]> = [
   ['POST', '/api/v1/calls', true],
   ['GET', '/api/v1/cases', false],
+  ['GET', '/api/v1/customers', false],
   ['GET', '/api/v1/customers/cus_1', false],
   ['GET', '/api/v1/customers/cus_1/timeline', false],
   ['POST', '/api/v1/customers/cus_1/promises', false],

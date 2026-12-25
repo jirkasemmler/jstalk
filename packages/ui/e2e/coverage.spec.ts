@@ -21,6 +21,8 @@ const expectedIds = [
   'alert--variants',
   'skeleton--states',
   'chrome--parts',
+  'appheader--navigation',
+  'customertable--states',
   'waittime--levels',
   'ownerbadge--states',
   'calllogvsreality--states',
@@ -42,6 +44,7 @@ const expectedIds = [
   'screen--worklist',
   'screen--timeline',
   'screen--timeline-none',
+  'screen--customers',
   'screen--auth',
   'screen--control',
 ];

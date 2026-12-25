@@ -8,6 +8,7 @@ import {
   CaseBox,
   CaseRow,
   CaseTable,
+  CustomerTable,
   DemoBand,
   DemoPanel,
   EmptyState,
@@ -24,6 +25,8 @@ import {
 } from '../../src';
 import {
   anna,
+  customerList,
+  headerNav,
   eva,
   ola,
   olaPromise,
@@ -50,7 +53,7 @@ export function WorkListScreen() {
       <output hidden data-testid="take-count">
         {takes}
       </output>
-      <AppHeader operatorName={eva.name} onSignOut={noop} />
+      <AppHeader nav={headerNav('worklist')} operatorName={eva.name} onSignOut={noop} />
       <PageShell>
         <PageHeader title="Work list" meta="Sun 20 Dec, updated 10:00" />
         <CallLogVsReality {...summary} waitingCustomers={4} />
@@ -126,7 +129,7 @@ export function WorkListScreen() {
 export function TimelineScreen({ open = true }: { open?: boolean }) {
   return (
     <>
-      <AppHeader operatorName={eva.name} onSignOut={noop} />
+      <AppHeader nav={headerNav()} operatorName={eva.name} onSignOut={noop} />
       <PageShell>
         <PageHeader
           title={(open ? ola : petr).name!}
@@ -168,6 +171,25 @@ export function TimelineScreen({ open = true }: { open?: boolean }) {
           <SectionHeading title="Timeline" aside="newest first" />
           <TimelineList items={open ? olaTimeline : petrClosedTimeline} />
         </Stack>
+      </PageShell>
+    </>
+  );
+}
+
+export function CustomersScreen() {
+  return (
+    <>
+      <AppHeader nav={headerNav('customers')} operatorName={eva.name} onSignOut={noop} />
+      <PageShell>
+        <PageHeader title="Customers" />
+        <Field label="Search" hint="Name or part of a number" className="max-w-100">
+          <Input type="search" />
+        </Field>
+        <CustomerTable
+          label="Customers"
+          customers={customerList}
+          hrefFor={() => '#/screen/timeline'}
+        />
       </PageShell>
     </>
   );
@@ -243,6 +265,7 @@ const screens = {
   worklist: ['Work list', WorkListScreen],
   timeline: ['Customer timeline, open case', () => <TimelineScreen />],
   'timeline-none': ['Customer timeline, no open case', () => <TimelineScreen open={false} />],
+  customers: ['Customers', CustomersScreen],
   auth: ['Sign in', AuthScreen],
   control: ['Control center', ControlCenterScreen],
 } as const;

@@ -152,6 +152,10 @@ test('AC15 · the sign-in page and Sign out work by keyboard, with a focus ring'
   await expect(page).toHaveURL(/\/$/);
 
   const signOut = page.getByRole('button', { name: 'Sign out' });
+  for (const name of ['Work list', 'Customers']) {
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('banner').getByRole('link', { name })).toBeFocused();
+  }
   await page.keyboard.press('Tab');
   await expect(signOut).toBeFocused();
   expect(await ringOf(signOut)).not.toBe('none');
