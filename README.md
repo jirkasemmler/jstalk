@@ -96,7 +96,9 @@ I worked with **Claude**, **Codex**, **Grok** and **Mistral**. They researched t
 
 The [token usage](docs/ai-usage.md) of the first version is recorded too.
 
-<!-- TODO before submitting: add a "Time spent" section with the hours. The assignment asks for it. -->
+## Time spent
+
+About **6 hours** of my own time, including two iterations of the PRD and one feedback session after the first version was built.
 
 ---
 
