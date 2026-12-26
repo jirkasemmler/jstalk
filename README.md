@@ -43,25 +43,9 @@ I tested CloudTalk, Aircall and Quo with real calls on 20 December 2026. Dialpad
 
 **The gap:** all of them track calls and actions. I found none that asks whether the customer got an answer.
 
-## Run it locally
-
-There are two options. Both start the operator app and the control center, which simulates calls, and load some demo data on the first start.
-
-**Option 1: Standalone Node.js server** (Node 22 or newer). Opens at <http://localhost:3000>, with the control center at <http://localhost:5173>.
-
-```bash
-npm install && npm run dev
-```
-
-**Option 2: Docker.** Opens at <http://localhost>, with the control center at <http://control.localhost>.
-
-```bash
-docker compose up
-```
-
-Sign in with the same demo accounts as in the live app. Ports, commands and tests: [docs/development.md](docs/development.md).
-
 ## The slice I built
+
+**JSTalk tracks the waiting customer, not the call:** a customer stays on the work list until an operator confirms that they got an answer.
 
 1. A missed call or voicemail puts the **customer** on the work list. Repeat calls join the same row.
 2. Each waiting customer has **one owner**, who can log a promise, record a call back or hand the customer over.
@@ -89,6 +73,24 @@ Every call, voicemail message and action stays on the customer's timeline, and a
 - One phone number is one customer, with at most one open case.
 - The operator's judgement decides what counts as an answer.
 - The prototype is sized for a few operators and about 50 calls a day.
+
+## Run it locally
+
+There are two options. Both start the operator app and the control center, which simulates calls, and load some demo data on the first start.
+
+**Option 1: Standalone Node.js server** (Node 22 or newer). Opens at <http://localhost:3000>, with the control center at <http://localhost:5173>.
+
+```bash
+npm install && npm run dev
+```
+
+**Option 2: Docker.** Opens at <http://localhost>, with the control center at <http://control.localhost>.
+
+```bash
+docker compose up
+```
+
+Sign in with the same demo accounts as in the live app. Ports, commands and tests: [docs/development.md](docs/development.md).
 
 ## How I used AI
 
