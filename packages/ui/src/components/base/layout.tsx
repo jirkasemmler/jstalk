@@ -57,7 +57,7 @@ export function Cluster({
  */
 export function PageShell({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className="@container w-full">
+    <div className="@container/page w-full">
       <div
         className={cn(
           'mx-auto flex w-full max-w-300 flex-col gap-8 px-6 py-6 @wide:px-8',

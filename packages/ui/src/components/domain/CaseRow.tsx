@@ -26,7 +26,10 @@ export function callCountText(n: number): string {
   return n === 0 ? 'No calls' : n === 1 ? '1 call' : `${n} calls`;
 }
 
-/** Bordered table for one block of cases. Fixed columns keep the wait column aligned. */
+/**
+ * Bordered table for one block of cases. Fixed columns keep the wait column aligned. In a narrow
+ * window (`compact` is the table's own width) the detail moves under the customer.
+ */
 export function CaseTable({
   children,
   label,
@@ -39,7 +42,7 @@ export function CaseTable({
   return (
     <div
       className={cn(
-        'overflow-hidden rounded-lg border border-border-subtle bg-surface-raised',
+        '@container/cases overflow-hidden rounded-lg border border-border-subtle bg-surface-raised',
         className,
       )}
     >
@@ -47,10 +50,8 @@ export function CaseTable({
         <colgroup>
           {/* Fits the widest wait text, "under 1 min", next to the bars. */}
           <col className="w-44" />
-          {/* Includes the cell's 24 px of space from the wait column. */}
-          <col className="w-53 @wide:w-67" />
           <col />
-          <col className="hidden w-20 @wide:table-column" />
+          <col className="hidden w-20 @wide/page:table-column" />
           <col className="w-44" />
         </colgroup>
         <TableBody>{children}</TableBody>
@@ -118,61 +119,73 @@ export function CaseRow({
   const stretch = 'rounded-sm text-md font-semibold text-text-primary after:absolute after:inset-0';
   return (
     <TableRow>
-      <TableCell className="p-0">
-        <WaitTime since={waitingSince} now={now} live={live} size="row" />
+      {/* The colour fills the cell, however tall the customer cell makes the row. */}
+      <TableCell className="relative h-14 p-0">
+        <WaitTime
+          since={waitingSince}
+          now={now}
+          live={live}
+          size="row"
+          className="absolute inset-0"
+        />
       </TableCell>
+      {/* 24 px of space from the wait column. */}
       <TableCell className="min-w-0 pl-6">
-        <div className="truncate">
-          {href ? (
-            <AppLink
-              href={href}
-              onClick={onOpen}
-              className={stretch}
-              aria-describedby={detailId}
-              data-row-open=""
-            >
-              {title}
-            </AppLink>
-          ) : (
-            <button
-              type="button"
-              onClick={onOpen}
-              className={cn(stretch, 'text-left')}
-              aria-describedby={detailId}
-              data-row-open=""
-            >
-              {title}
-            </button>
-          )}
-        </div>
-        <div className="num truncate text-sm text-text-muted">
-          {customer.name ? customer.phoneNumber : null}
-          <span className="@wide:hidden">
-            {customer.name ? ', ' : ''}
-            {callCountText(callCount)}
-          </span>
+        <div className="flex flex-col gap-1 @compact/cases:flex-row @compact/cases:items-center @compact/cases:gap-6">
+          <div className="min-w-0 @compact/cases:w-44 @compact/cases:shrink-0 @wide/page:w-58">
+            <div className="truncate">
+              {href ? (
+                <AppLink
+                  href={href}
+                  onClick={onOpen}
+                  className={stretch}
+                  aria-describedby={detailId}
+                  data-row-open=""
+                >
+                  {title}
+                </AppLink>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onOpen}
+                  className={cn(stretch, 'text-left')}
+                  aria-describedby={detailId}
+                  data-row-open=""
+                >
+                  {title}
+                </button>
+              )}
+            </div>
+            <div className="num truncate text-sm text-text-muted">
+              {customer.name ? customer.phoneNumber : null}
+              <span className="@wide/page:hidden">
+                {customer.name ? ', ' : ''}
+                {callCountText(callCount)}
+              </span>
+            </div>
+          </div>
+          <div className="min-w-0 @compact/cases:flex-1">
+            {/* Wide enough for a 1000-character message to fit above or below any row. */}
+            <Tooltip content={<span className="break-words">{detail}</span>} className="max-w-144">
+              <span
+                id={detailId}
+                className="relative z-10 block cursor-pointer truncate text-base text-text-secondary"
+                tabIndex={-1}
+                onMouseDown={(event) => {
+                  pressedAt.current = { x: event.clientX, y: event.clientY };
+                }}
+                onClick={openFromText}
+                onAuxClick={(event) => {
+                  if (event.button === 1) openFromText(event);
+                }}
+              >
+                {detail}
+              </span>
+            </Tooltip>
+          </div>
         </div>
       </TableCell>
-      <TableCell className="min-w-0">
-        {/* Wide enough for a 1000-character message to fit above or below any row. */}
-        <Tooltip content={<span className="break-words">{detail}</span>} className="max-w-144">
-          <span
-            id={detailId}
-            className="relative z-10 block cursor-pointer truncate text-base text-text-secondary"
-            tabIndex={-1}
-            onMouseDown={(event) => {
-              pressedAt.current = { x: event.clientX, y: event.clientY };
-            }}
-            onClick={openFromText}
-            onAuxClick={(event) => {
-              if (event.button === 1) openFromText(event);
-            }}
-          >
-            {detail}
-          </span>
-        </Tooltip>
-      </TableCell>
-      <TableCell className="num hidden text-base text-text-secondary @wide:table-cell">
+      <TableCell className="num hidden text-base text-text-secondary @wide/page:table-cell">
         {callCountText(callCount)}
       </TableCell>
       <TableCell>

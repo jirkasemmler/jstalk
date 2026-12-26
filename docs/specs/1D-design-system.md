@@ -20,7 +20,7 @@ User story: as a support operator who keeps this tool open all day on a laptop, 
 2. The one display rule the UI owns is how a wait duration maps to a level (neutral, warning, urgent). It is a presentation threshold, not a case rule: `WAIT_THRESHOLDS` (30 and 120 minutes) is exported from this package, and Jiri confirms the numbers at the checkpoint.
 3. Colour carries meaning once: **the urgent red means "has waited too long" and nothing else** (section 1.4).
 4. Every colour, size, radius, shadow and duration comes from a token. No hex or `rgb()` outside `tokens.css`, no Tailwind arbitrary values (`[...]`) and no inline `style=`.
-5. Desktop only, laptop width 1024 to 1920. Light theme only. Mobile layouts and dark mode are out of scope (the build task brief says "a working tool used all day on a desktop"; the brief wins over the skill's default of responsive-to-mobile).
+5. Desktop only. Designed for a laptop width of 1024 to 1920, and usable down to a 640 px window (half a laptop screen, added 26 December 2026). Light theme only. Mobile layouts and dark mode are out of scope (the build task brief says "a working tool used all day on a desktop"; the brief wins over the skill's default of responsive-to-mobile).
 
 ---
 
@@ -229,7 +229,9 @@ The call-log strip is **one joined panel with two unequal halves**, not two card
 - Click anywhere on a row opens the timeline (a stretched link on the customer name); **Take** is a separate button above the link.
 - An empty block shows `EmptyState` (for example "Nobody is waiting without an owner.").
 
-### 2.2 Work list at 1024 × 768
+### 2.2 Work list at 1024 × 768 and narrower
+
+In a window under about 790 px, the reason or promise moves under the customer, on its own line. Everything else follows 1024.
 
 Changes at 1024 (gutter 24, content 976 wide):
 
