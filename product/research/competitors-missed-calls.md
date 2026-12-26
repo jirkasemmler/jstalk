@@ -6,6 +6,8 @@ Markers: **[Fact]** = from a source (with a link), **[Inference]** = my conclusi
 
 > **Level of verification:** we **tested CloudTalk, Aircall and Quo ourselves** on 20 December 2026 (demo or trial, test calls from a mobile phone to our own numbers). For these three the findings are first-hand experience and a grounded opinion, see sections 6, 7, 9 and the conclusion in section 10. We did not test Dialpad, JustCall, RingCentral or Zoom Phone (JustCall rejected the sign-up, Dialpad asked for a payment card). Information about them comes only from documentation and public sources.
 
+> **Note:** this is a record from the research phase. Its proposal that a case closes itself after a conversation was replaced by manual confirmation, see [ADR 0002](../../docs/adr/0002-case-is-a-waiting-customer.md). The README correction in section 11 has been made.
+
 ---
 
 ## 1. Summary in five points

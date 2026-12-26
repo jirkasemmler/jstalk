@@ -9,6 +9,8 @@ JSTalk answers one question for the support operators of a small online store: *
 - **`packages/contract`**: the API contract as Zod schemas, shared by both apps. The OpenAPI document is generated from it.
 - **`packages/ui`**: the design system both apps are built from.
 
+How they run on the server, the containers and where the data is: [`architecture.md`](architecture.md).
+
 ## Architecture decision records
 
 | # | Decision |
