@@ -81,7 +81,11 @@ npm install && npm run dev
 docker compose up
 ```
 
+Ports 80 and 443 must be free.
+
 Sign in with the same demo accounts as in the live app. Ports, commands and tests: [docs/development.md](docs/development.md).
+
+The work list refreshes when you click back into it, so a simulated call doesn't appear by itself.
 
 ## How I used AI
 
