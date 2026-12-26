@@ -29,8 +29,11 @@ function SkeletonRows() {
     <CaseTable label="Loading">
       {[0, 1].map((row) => (
         <TableRow key={row}>
-          {[0, 1, 2, 3, 4].map((cell) => (
-            <TableCell key={cell} className={cell === 3 ? 'hidden @wide:table-cell' : undefined}>
+          {[0, 1, 2, 3].map((cell) => (
+            <TableCell
+              key={cell}
+              className={cell === 2 ? 'hidden @wide/page:table-cell' : undefined}
+            >
               <Skeleton className="h-6 w-full" />
             </TableCell>
           ))}

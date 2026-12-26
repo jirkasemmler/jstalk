@@ -221,7 +221,7 @@ test('AC9 · a click on the name or on the row opens the timeline', async ({ pag
   await page.goto('/');
   // The row's link stretches over the whole row, so Playwright's hit test reports it as
   // "intercepting"; a forced click at the cell's centre is a real mouse click on that stretch.
-  await row(page, 'Anna Kowalska').getByRole('cell').nth(2).click({ force: true });
+  await row(page, 'Anna Kowalska').getByRole('cell').nth(1).click({ force: true });
   await expect(page).toHaveURL(/\/customers\/cus_anna$/);
 });
 

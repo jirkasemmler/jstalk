@@ -73,9 +73,9 @@ export function AppHeader({
   return (
     <header
       data-surface="inverse"
-      className="flex h-12 items-center justify-between bg-surface-inverse px-6 text-text-inverse"
+      className="flex h-12 items-center justify-between gap-4 bg-surface-inverse px-6 text-text-inverse"
     >
-      <div className="flex items-center gap-4">
+      <div className="flex shrink-0 items-center gap-4">
         <span className="font-display text-md font-bold tracking-tight">
           JSTalk{variant === 'demo' ? ' control center' : ''}
         </span>
@@ -102,16 +102,16 @@ export function AppHeader({
         ) : null}
       </div>
       {operatorName || onSignOut ? (
-        <div className="flex items-center gap-4">
+        <div className="flex min-w-0 items-center gap-4">
           {operatorName ? (
-            <span className="text-base text-text-inverse-muted">{operatorName}</span>
+            <span className="truncate text-base text-text-inverse-muted">{operatorName}</span>
           ) : null}
           {onSignOut ? (
             <Button
               variant="ghost"
               size="sm"
               onClick={onSignOut}
-              className="text-text-inverse hover:bg-text-secondary active:bg-text-secondary"
+              className="shrink-0 text-text-inverse hover:bg-text-secondary active:bg-text-secondary"
             >
               Sign out
             </Button>
