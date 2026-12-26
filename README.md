@@ -11,18 +11,9 @@ A work list for the support operators of a small online store. It answers one qu
 
 ## Demo video
 
-<!-- TODO: replace VIDEO_ID with the YouTube video ID, set the chapter times and delete the "Coming soon" line. -->
+[![Watch the JSTalk demo on YouTube](apps/web/tests/e2e/2.2.2-work-list/screenshots/work-list-1280.png)](https://youtu.be/1YIqnkJlqDU)
 
-[![Watch the JSTalk demo on YouTube](apps/web/tests/e2e/2.2.2-work-list/screenshots/work-list-1280.png)](https://www.youtube.com/watch?v=VIDEO_ID)
-
-*Coming soon: the recording will be linked here.*
-
-- `0:00` The problem: what the call log says and who is really waiting
-- `0:00` A missed call puts a new customer on the work list
-- `0:00` An operator takes the customer, logs a promise and calls back
-- `0:00` A short answered call doesn't close the case
-- `0:00` Handover to a colleague, who confirms the answer and closes the case
-- `0:00` Reopening a case when the customer still needs an answer
+[Watch the demo on YouTube](https://youtu.be/1YIqnkJlqDU).
 
 ## The problem
 
@@ -105,7 +96,9 @@ I worked with **Claude**, **Codex**, **Grok** and **Mistral**. They researched t
 
 The [token usage](docs/ai-usage.md) of the first version is recorded too.
 
-<!-- TODO before submitting: add a "Time spent" section with the hours. The assignment asks for it. -->
+## Time spent
+
+About **6 hours** of my own time, including two iterations of the PRD and one feedback session after the first version was built.
 
 ---
 
