@@ -101,7 +101,7 @@ I worked with **Claude**, **Codex**, **Grok** and **Mistral**. They researched t
 5. **Build.** The [tasks](product/build/build-task.md) form a DAG (directed acyclic graph): a task starts only when everything it depends on is done, so independent tasks run in parallel. I approved the specs and the design before any code.
 6. **Second round.** I tried the first version and asked for [five changes](product/feedback/feedback-next-version.md). A new round of agents built them.
 
-More detail: [how AI was used](docs/how-ai-was-used.md) and the [token usage](docs/ai-usage.md) of the first version.
+The [token usage](docs/ai-usage.md) of the first version is recorded too.
 
 <!-- TODO before submitting: add a "Time spent" section with the hours. The assignment asks for it. -->
 
@@ -170,5 +170,4 @@ JSTalk runs as three containers, started by one `docker-compose.yml` on the serv
 
 - [Build task](product/build/build-task.md), [orchestrator prompt](product/build/orchestrator-prompt.md) and [build progress](product/build/build-progress.md).
 - [Rules for the AI agents](AGENTS.md), their [roles](.claude/agents/) and [skills](.claude/skills/).
-- [How AI was used](docs/how-ai-was-used.md), step by step.
 - [AI token usage](docs/ai-usage.md) of the first version.

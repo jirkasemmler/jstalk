@@ -51,8 +51,6 @@ How they run on the server, the containers and where the data is: [`architecture
 
 ## AI usage
 
-How AI was used, from research to the second round: [`how-ai-was-used.md`](how-ai-was-used.md).
-
 How many tokens the build used, by role and model: [`ai-usage.md`](ai-usage.md).
 
 ## Dependency overrides
